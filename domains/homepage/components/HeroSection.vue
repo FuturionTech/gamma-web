@@ -1,77 +1,96 @@
 <template>
-  <!-- SaaS Hero Section with Video Background -->
-  <section class="position-relative min-vh-100 overflow-hidden bg-dark">
-    <!-- Video Background -->
-    <div class="position-absolute top-0 start-0 w-100 h-100">
+  <section class="position-relative min-vh-100 overflow-hidden bg-dark hero-stage">
+    <!-- Video Background with CSS gradient fallback -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 hero-bg-fallback">
       <video
         class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover opacity-50"
         autoplay
         muted
         loop
         playsinline
-
+        preload="metadata"
+        aria-hidden="true"
       >
         <source src="/assets/videos/toronto_drone_footage.mp4" type="video/mp4">
-        <!-- Fallback image -->
-        <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?q=80&w=2065&auto=format&fit=crop" alt="Toronto skyline">
       </video>
-      <!-- Dark Overlay -->
-      <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark" style="opacity: 0.4;"></div>
+      <div class="position-absolute top-0 start-0 w-100 h-100 hero-scrim"></div>
     </div>
 
     <!-- Main Content -->
     <div class="container position-relative" style="z-index: 10;">
       <div class="row min-vh-100 align-items-center hero-content-row">
         <div class="col-12 col-lg-8 col-xl-7 text-center text-lg-start">
-
-          <!-- Badge — desktop only, needs padding to clear fixed navbar -->
-          <div class="d-none d-lg-inline-flex align-items-center mb-4 animate-fade-in">
-            <span class="badge bg-secondary text-white px-4 py-2 rounded-pill">
-              <span class="pulse-dot me-2"></span>
+          <!-- Badge — desktop only -->
+          <div class="d-none d-lg-inline-flex align-items-center mb-4">
+            <span class="hero-eyebrow-pill">
+              <span class="pulse-dot me-2" aria-hidden="true"></span>
               {{ $t('hero.badge') }}
             </span>
           </div>
 
-          <!-- Main Heading -->
-          <h1 class="display-hero text-white mb-4 animate-fade-in-up">
-            {{ $t('hero.title1') }}<br/>
-            <span v-html="$t('hero.title2', { highlight: `<span class='text-secondary'>${$t('hero.titleHighlight')}</span>` })"></span>
+          <!-- Main Heading (pure Vue interpolation — zero v-html hydration mismatch) -->
+          <h1 class="display-hero text-white mb-4">
+            {{ $t('hero.title1') }}<br>
+            <span>{{ title2Prefix }}</span>
+            <span class="hero-highlight">{{ $t('hero.titleHighlight') }}</span>
+            <span v-if="title2Suffix">{{ title2Suffix }}</span>
           </h1>
 
           <!-- Subheading -->
-          <p class="lead text-professional text-white opacity-75 mb-4 mb-lg-5 animate-fade-in-up animation-delay-1" style="max-width: 600px;">
+          <p class="lead text-professional text-white text-opacity-75 mb-4 mb-lg-5" style="max-width: 620px;">
             {{ $t('hero.subtitle') }}
           </p>
 
           <!-- CTA Buttons -->
-          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start mb-4 mb-lg-5 animate-fade-in-up animation-delay-2">
-            <a href="/contact" class="btn btn-secondary btn-lg px-4 px-sm-5 py-3 rounded-pill">
-              {{ $t('hero.ctaPrimary') }}
-              <i class="bi bi-arrow-right ms-2"></i>
-            </a>
-            <a href="/about" class="btn btn-outline-light btn-lg px-4 px-sm-5 py-3 rounded-pill">
+          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start mb-4 mb-lg-5">
+            <NuxtLink to="/contact" class="btn btn-primary btn-lg px-4 px-sm-5 rounded-pill hero-cta-primary">
+              <span>{{ $t('hero.ctaPrimary') }}</span>
+              <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+            </NuxtLink>
+            <NuxtLink to="/about" class="btn btn-outline-light btn-lg px-4 px-sm-5 rounded-pill hero-cta-secondary">
               {{ $t('hero.ctaSecondary') }}
-            </a>
+            </NuxtLink>
           </div>
 
-          <!-- Trust Indicators -->
-          <div class="animate-fade-in-up animation-delay-3">
+          <!-- Trust Indicator -->
+          <div>
             <p class="text-white text-opacity-75 mb-3">{{ $t('hero.tagline') }}</p>
           </div>
         </div>
-
-        <!-- Right Side Floating Elements - Removed fake statistics -->
       </div>
     </div>
 
     <!-- Scroll Indicator -->
-    <a href="#services" class="position-absolute bottom-0 start-50 translate-middle-x pb-4 text-white text-decoration-none animate-bounce" style="z-index: 10;" @click.prevent="scrollToServices">
-      <i class="bi bi-chevron-double-down fs-4"></i>
+    <a
+      href="#services"
+      class="position-absolute bottom-0 start-50 translate-middle-x pb-4 text-white text-decoration-none animate-bounce hero-scroll-link"
+      style="z-index: 10;"
+      aria-label="Scroll to services"
+      @click.prevent="scrollToServices"
+    >
+      <i class="bi bi-chevron-double-down fs-4" aria-hidden="true"></i>
     </a>
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
+const { t } = useI18n()
+
+const SENTINEL = '__GN_HIGHLIGHT__'
+
+const title2Parts = computed(() => {
+  const full = t('hero.title2', { highlight: SENTINEL })
+  const idx = full.indexOf(SENTINEL)
+  if (idx === -1) return { prefix: `${full} `, suffix: '' }
+  return {
+    prefix: full.slice(0, idx),
+    suffix: full.slice(idx + SENTINEL.length),
+  }
+})
+
+const title2Prefix = computed(() => title2Parts.value.prefix)
+const title2Suffix = computed(() => title2Parts.value.suffix)
+
 const scrollToServices = () => {
   const el = document.getElementById('services')
   if (el) {
@@ -83,45 +102,87 @@ const scrollToServices = () => {
 </script>
 
 <style scoped>
-/* Hero content row — enough top padding to clear the fixed navbar on all sizes */
+.hero-stage {
+  background-color: #080b12;
+}
+
+.hero-bg-fallback {
+  background: radial-gradient(circle at 75% 25%, rgba(124, 58, 237, 0.25) 0%, rgba(15, 23, 42, 0.92) 45%, #080b12 100%);
+}
+
+.hero-scrim {
+  background: linear-gradient(180deg, rgba(8, 11, 18, 0.45) 0%, rgba(8, 11, 18, 0.65) 100%);
+}
+
 .hero-content-row {
-  padding-top: 100px;
-  padding-bottom: 2rem;
+  padding-top: 104px;
+  padding-bottom: 4.5rem;
 }
 
 @media (max-width: 991.98px) {
   .hero-content-row {
-    padding-top: 90px;
+    padding-top: 96px;
   }
 }
 
-@media (max-width: 767.98px) {
-  .hero-content-row {
-    padding-top: 80px;
-  }
+.hero-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border-radius: 100px;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #e9d5ff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
-/* Video Background */
+.hero-highlight {
+  color: #a78bfa;
+}
+
+.hero-cta-primary,
+.hero-cta-secondary {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-cta-primary {
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+.hero-cta-primary:hover {
+  background-color: #6d28d9;
+  border-color: #6d28d9;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.4);
+}
+
+.hero-cta-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.hero-scroll-link {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .object-fit-cover {
   object-fit: cover;
   width: 100%;
   height: 100%;
 }
 
-/* Use Bootstrap's secondary color with white text */
-.btn-secondary {
-  font-weight: 600;
-  transition: all 0.3s ease;
-  color: white !important;
-}
-
-.btn-secondary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
-  color: white !important;
-}
-
-/* Pulse Animation */
 .pulse-dot {
   display: inline-block;
   width: 8px;
@@ -132,115 +193,8 @@ const scrollToServices = () => {
 }
 
 @keyframes pulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  }
-  50% {
-    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
-  }
-}
-
-/* Animations */
-.animate-fade-in {
-  animation: fadeIn 1s ease-out forwards;
-  opacity: 0;
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 1s ease-out forwards;
-  opacity: 0;
-}
-
-.animation-delay-1 {
-  animation-delay: 0.2s;
-}
-
-.animation-delay-2 {
-  animation-delay: 0.4s;
-}
-
-.animation-delay-3 {
-  animation-delay: 0.6s;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Floating Cards Animation */
-.floating-card {
-  animation: float 4s ease-in-out infinite;
-}
-
-.floating-card-delayed {
-  animation: float 4s ease-in-out infinite;
-  animation-delay: 1s;
-}
-
-.floating-card-slow {
-  animation: float 5s ease-in-out infinite;
-  animation-delay: 2s;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) translateX(0);
-  }
-  25% {
-    transform: translateY(-10px) translateX(5px);
-  }
-  75% {
-    transform: translateY(10px) translateX(-5px);
-  }
-}
-
-/* Mouse Scroll Indicator */
-.mouse-icon {
-  width: 25px;
-  height: 40px;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  border-radius: 15px;
-  position: relative;
-  margin: 0 auto;
-}
-
-.mouse-wheel {
-  width: 3px;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.8);
-  border-radius: 2px;
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  top: 8px;
-  animation: scroll 2s infinite;
-}
-
-@keyframes scroll {
-  0% {
-    top: 8px;
-    opacity: 1;
-  }
-  100% {
-    top: 20px;
-    opacity: 0;
-  }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
 }
 
 .animate-bounce {
@@ -248,38 +202,15 @@ const scrollToServices = () => {
 }
 
 @keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0) translateX(-50%);
-  }
-  40% {
-    transform: translateY(-10px) translateX(-50%);
-  }
-  60% {
-    transform: translateY(-5px) translateX(-50%);
-  }
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+  40% { transform: translateY(-8px) translateX(-50%); }
+  60% { transform: translateY(-4px) translateX(-50%); }
 }
 
-/* Responsive */
-@media (max-width: 991px) {
-  .display-2 {
-    font-size: 3rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .display-2 {
-    font-size: 2.5rem;
-  }
-
-  .lead {
-    font-size: 1.1rem;
-  }
-
-  .floating-card,
-  .floating-card-delayed,
-  .floating-card-slow {
-    display: none !important;
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot,
+  .animate-bounce {
+    animation: none !important;
   }
 }
 </style>
-

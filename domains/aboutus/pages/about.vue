@@ -6,8 +6,8 @@
         <div class="row align-items-center">
           <div class="col-lg-10 mx-auto text-center">
             <!-- Company Name and Slogan -->
-            <div class="badge bg-white bg-opacity-20 text-white px-4 py-2 rounded-pill mb-3 fw-semibold">
-              <i class="bi bi-geo-alt me-2"></i>{{ $t('about.heroBadge') }}
+            <div class="about-hero-pill px-4 py-2 rounded-pill mb-3 fw-semibold d-inline-flex align-items-center">
+              <i class="bi bi-geo-alt me-2" aria-hidden="true"></i>{{ $t('about.heroBadge') }}
             </div>
 
             <h1 class="display-4 text-white fw-bold mb-2 lh-1">
@@ -34,12 +34,12 @@
 
             <!-- Simple, Clear CTAs -->
             <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
-              <NuxtLink to="/contact" class="btn btn-white px-4 py-2 shadow">
-                <i class="bi bi-calendar-check me-2"></i>
+              <NuxtLink to="/contact" class="btn btn-white px-4 rounded-pill shadow d-inline-flex align-items-center justify-content-center" style="min-height: 44px;">
+                <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>
                 {{ $t('about.ctaPrimary') }}
               </NuxtLink>
-              <NuxtLink to="/services" class="btn btn-outline-light px-4 py-2">
-                <i class="bi bi-grid-3x3-gap me-2"></i>
+              <NuxtLink to="/services" class="btn btn-outline-light px-4 rounded-pill d-inline-flex align-items-center justify-content-center" style="min-height: 44px;">
+                <i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>
                 {{ $t('about.ctaSecondary') }}
               </NuxtLink>
             </div>
@@ -245,8 +245,8 @@
               <p class="text-muted fs-6 mb-4 mx-auto" style="max-width: 560px;">
                 {{ $t('about.growingTeam.description') }}
               </p>
-              <NuxtLink to="/careers" class="btn btn-outline-primary px-4 py-2 rounded-pill">
-                <i class="bi bi-briefcase me-2"></i>{{ $t('about.growingTeam.cta') }}
+              <NuxtLink to="/careers" class="btn btn-outline-primary px-4 rounded-pill d-inline-flex align-items-center justify-content-center" style="min-height: 44px;">
+                <i class="bi bi-briefcase me-2" aria-hidden="true"></i>{{ $t('about.growingTeam.cta') }}
               </NuxtLink>
             </div>
           </div>
@@ -266,12 +266,12 @@
               {{ $t('about.ctaBottom.subtitle') }}
             </p>
             <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
-              <NuxtLink to="/contact" class="btn btn-white btn-lg px-4 py-2 shadow">
-                <i class="bi bi-calendar-check me-2"></i>
+              <NuxtLink to="/contact" class="btn btn-white btn-lg px-4 rounded-pill shadow d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
+                <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>
                 {{ $t('about.ctaBottom.ctaPrimary') }}
               </NuxtLink>
-              <NuxtLink to="/services" class="btn btn-outline-light btn-lg px-4 py-2">
-                <i class="bi bi-grid-3x3-gap me-2"></i>
+              <NuxtLink to="/services" class="btn btn-outline-light btn-lg px-4 rounded-pill d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
+                <i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>
                 {{ $t('about.ctaBottom.ctaSecondary') }}
               </NuxtLink>
             </div>
@@ -332,9 +332,17 @@ useHead({
 
 /* Removed minimum height for more compact hero */
 
-/* Text Gradient */
+/* Hero Pill (Bootstrap 5 lacks bg-opacity-20) */
+.about-hero-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 0.875rem;
+}
+
+/* Text Gradient (brand violet) */
 .text-gradient {
-  background: linear-gradient(135deg, #ffd700, #ffeb3b);
+  background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

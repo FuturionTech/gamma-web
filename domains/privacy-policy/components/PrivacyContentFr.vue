@@ -22,7 +22,7 @@
   </nav>
 
   <!-- Policy Content -->
-  <main class="policy-content">
+  <article class="policy-content">
 
     <!-- Section 1: Introduction -->
     <section id="introduction" class="policy-section">
@@ -278,7 +278,7 @@
       <p style="margin-top: 2rem;">Chez Gamma Neutral Consulting, nous nous engageons à protéger votre vie privée et à maintenir la confiance que vous nous accordez. La sécurité et la confidentialité de vos données sont fondamentales à nos pratiques d'affaires.</p>
     </section>
 
-  </main>
+  </article>
 </template>
 
 <script setup lang="ts">

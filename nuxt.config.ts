@@ -2,13 +2,13 @@
 export default defineNuxtConfig({
     compatibilityDate: '2025-09-18',
     devtools: { enabled: true },
-    ssr: true, // Enabled for SEO — routeRules below keep SPA behavior where needed
+    ssr: true,
     devServer: { port: 3006 },
 
     runtimeConfig: {
       public: {
         siteUrl: process.env.NUXT_PUBLIC_SITE_URL,
-        graphqlEndpoint: process.env.GQL_HOST || 'https://gamma.ngrok.app/graphql'
+        graphqlEndpoint: process.env.GQL_HOST || ''
       },
     },
     site: {
@@ -32,6 +32,7 @@ export default defineNuxtConfig({
     app: {
         pageTransition: { name: 'page', mode: 'out-in' },
         head: {
+            htmlAttrs: { lang: 'en' },
             title: 'Gamma Neutral Consulting Inc.',
             meta: [
                 { name: 'theme-color', content: '#8b5cf6' },
@@ -47,18 +48,15 @@ export default defineNuxtConfig({
                 { rel: 'preconnect', href: 'https://cdnjs.cloudflare.com', crossorigin: '' },
                 { rel: 'dns-prefetch', href: 'https://cdn.jsdelivr.net' },
                 { rel: 'dns-prefetch', href: 'https://cdnjs.cloudflare.com' },
-                {rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css', media: 'print', onload: 'this.media="all"'},
-                {rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css', media: 'print', onload: 'this.media="all"'}
+                { rel: 'stylesheet', href: 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css', media: 'print', onload: 'this.media="all"' },
+                { rel: 'stylesheet', href: 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css', media: 'print', onload: 'this.media="all"' }
             ],
             script: [
-                {src: 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', tagPosition: 'bodyClose'},
-                {src: '/assets/vendor/parallax-js/dist/parallax.min.js', tagPosition: 'bodyClose'},
-                {src: '/assets/vendor/swiper/swiper-bundle.min.js', tagPosition: 'bodyClose'},
-                {src: '/assets/vendor/aos/dist/aos.js', tagPosition: 'bodyClose'},
-                {src: '/assets/vendor/@lottiefiles/lottie-player/dist/lottie-player.js', tagPosition: 'bodyClose'},
-                {src: '/assets/vendor/img-comparison-slider/dist/index.js', tagPosition: 'bodyClose'},
-                {src: '/assets/js/theme.js', tagPosition: 'bodyClose'},
-                {src: '/assets/js/theme-switcher.js', tagPosition: 'bodyClose'},
+                {
+                    innerHTML: "(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}var h=document.documentElement;h.setAttribute('data-bs-theme',t);h.classList.remove('dark-mode','light-mode');h.classList.add(t==='dark'?'dark-mode':'light-mode');}catch(e){}})();",
+                    tagPosition: 'head',
+                },
+                { src: 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js', tagPosition: 'bodyClose' },
             ]
         },
     },
@@ -76,24 +74,22 @@ export default defineNuxtConfig({
         '~/domains/privacy-policy/index.ts',
         '~/domains/services/index.ts',
 
-        'nuxt-swiper',
-        "@nuxt/image",
+        '@nuxt/image',
         'nuxt-simple-sitemap',
-        '@i2d/nuxt-pdf-frame'
     ],
 
     css: [
-        "bootstrap/dist/css/bootstrap.min.css",
-        "~/assets/scss/theme.scss",  // Existing stylesheet
-        "~/assets/vendor/swiper/swiper-bundle.min.css",  // Swiper styles
-        "~/assets/vendor/aos/src/sass/aos.scss",  // AOS animation styles
-        "~/assets/icons/around-icons.min.css",  // Icon font styles
+        'bootstrap/dist/css/bootstrap.min.css',
+        '~/assets/scss/theme.scss',
+        '~/assets/icons/around-icons.min.css',
     ],
 
     vite: {
+        json: {
+            namedExports: false,
+        },
         resolve: {
             alias: {
-                // assets alias
                 '@assets': '/assets',
             },
         },
@@ -113,7 +109,7 @@ export default defineNuxtConfig({
         },
         domains: ['https://arndhub-prod.s3.eu-west-3.amazonaws.com'],
         provider: 'cloudinary',
-        loading:"lazy",
+        loading: 'lazy',
         modifiers: {
           effect: 'sharpen:100',
           quality: 'auto:best',

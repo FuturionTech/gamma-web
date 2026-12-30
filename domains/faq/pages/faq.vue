@@ -46,8 +46,15 @@
                     class="form-control form-control-lg border-0 bg-transparent text-white ps-3 py-3 shadow-none reveal-search-input"
                     :placeholder="$t('faq.searchPlaceholder')"
                   />
-                  <button v-if="searchQuery" @click="searchQuery = ''" class="btn btn-link text-white text-opacity-40 p-2 me-2 border-0 shadow-none">
-                     <i class="bi bi-x-lg"></i>
+                  <button
+                    v-if="searchQuery"
+                    type="button"
+                    @click="searchQuery = ''"
+                    class="btn btn-link text-white text-opacity-75 border-0 shadow-none d-inline-flex align-items-center justify-content-center"
+                    style="width: 44px; height: 44px; min-width: 44px;"
+                    aria-label="Clear search"
+                  >
+                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                   </button>
                 </div>
               </div>
@@ -104,7 +111,7 @@
                 </div>
                 <h3 class="h4 fw-bold mb-3 tracking-tight">{{ $t('faq.errorTitle') }}</h3>
                 <p class="text-muted mb-4 leading-relaxed">{{ $t('faq.errorMessage') }}</p>
-                <button class="btn btn-primary-premium rounded-pill px-5 py-3 mx-auto" @click="faqStore.fetchFaqs()">
+                <button class="btn btn-primary-premium rounded-pill px-5 mx-auto" style="min-height: 44px;" @click="faqStore.fetchFaqs(20, locale)">
                   <i class="bi bi-arrow-clockwise me-2"></i>{{ $t('faq.retry') }}
                 </button>
               </div>
@@ -228,7 +235,7 @@ const { t, locale } = useI18n()
 const faqStore = useFaqStore()
 
 const faqTitle = 'FAQ | AI & Data Consulting Questions | Gamma Neutral Consulting'
-const faqDescription = 'Answers to common questions about Gamma Neutral Consulting — our services, engagement process, pricing, and how we work with clients.'
+const faqDescription = 'Answers to common questions about Gamma Neutral Consulting: our services, engagement process, and how we work with clients.'
 useHead({
   title: faqTitle,
   meta: [
@@ -294,15 +301,15 @@ watch(activeCategory, () => {
 })
 
 // Re-fetch FAQs when locale changes
-watch(locale, () => {
+watch(locale, (nextLocale) => {
   activeIndex.value = null
   searchQuery.value = ''
   activeCategory.value = 'all'
-  faqStore.fetchFaqs()
+  faqStore.fetchFaqs(20, nextLocale)
 })
 
 onMounted(() => {
-  faqStore.fetchFaqs()
+  faqStore.fetchFaqs(20, locale.value)
 })
 </script>
 
@@ -557,6 +564,41 @@ onMounted(() => {
    ================================ */
 .cta-section-v2 {
   background: #ffffff;
+}
+
+.filter-pill,
+.faq-question-v2 {
+  min-height: 44px;
+}
+
+.reveal-fade-up,
+.reveal-fade-up-1,
+.reveal-fade-up-2,
+.reveal-fade-up-3 {
+  opacity: 1;
+  animation: faqReveal 0.4s ease-out both;
+}
+
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fade-up,
+  .reveal-fade-up-1,
+  .reveal-fade-up-2,
+  .reveal-fade-up-3 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 [data-bs-theme="dark"] .cta-section-v2 {

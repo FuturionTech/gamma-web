@@ -1,18 +1,25 @@
 <template>
   <div class="d-flex align-items-center justify-content-center">
     <NuxtLink class="navbar-brand pe-sm-3" to="/">
-      <span class="text-primary flex-shrink-0 me-2 position-relative d-inline-block">
-        <div class="d-flex align-items-center">
-          <div class="logo-text">
-            <span class="fw-bold fs-3 text-dark">Gamma</span>
-            <span class="fw-light fs-3" style="color: rgba(255,255,255,0.8);">Neutral</span>
-            <span class="fw-light fs-4 logo-consulting">Consulting</span>
-          </div>
-        </div>
+      <span class="logo-wrapper flex-shrink-0 me-2 position-relative d-inline-flex align-items-center">
+        <span class="logo-text">
+          <span class="fw-bold fs-3 logo-gamma">Gamma</span>
+          <span class="fw-light fs-3 logo-neutral">Neutral</span>
+          <span class="fw-light fs-4 logo-consulting">Consulting</span>
+        </span>
       </span>
     </NuxtLink>
   </div>
 </template>
+
+<script setup lang="ts">
+defineProps({
+  theme: {
+    type: String,
+    default: 'dark',
+  },
+})
+</script>
 
 <style scoped>
 .logo-text {
@@ -22,14 +29,21 @@
   align-items: baseline;
 }
 
+.logo-gamma {
+  color: #ffffff;
+}
+
+.logo-neutral {
+  color: rgba(255, 255, 255, 0.82);
+}
+
 .logo-consulting {
-  color: #8b5cf6;
+  color: #a78bfa;
   margin-left: 0.35rem;
   letter-spacing: 0;
   font-weight: 500 !important;
 }
 
-/* Responsivité du logo en fonction de la taille d'écran */
 @media (max-width: 991px) {
   .logo-consulting {
     font-size: 1.15rem !important;

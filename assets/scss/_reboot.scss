@@ -7,19 +7,22 @@ html * {
   -moz-osx-font-smoothing: grayscale;
 }
 
-// Sticky footer — min-height so body grows with content; flex column so
-// .page-wrapper absorbs remaining space above the footer on short pages.
-html,
-body {
+// Sticky footer — keep body as a normal block container with overflow-y: visible
+// so mobile and desktop browsers never create nested scroll containers below the footer.
+html {
   min-height: 100%;
+  overflow-x: clip;
 }
 body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  margin: 0;
+  min-height: 100%;
+  display: block;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 .page-wrapper {
   flex: 1 0 auto;
+  min-width: 0;
 }
 .footer {
   flex-shrink: 0;

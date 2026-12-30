@@ -1,61 +1,49 @@
 import { useI18n as useVueI18n } from 'vue-i18n'
 
 const AVAILABLE_LOCALES = ['en', 'fr'] as const
-type SupportedLocale = (typeof AVAILABLE_LOCALES)[number]
+export type SupportedLocale = (typeof AVAILABLE_LOCALES)[number]
 
 export const useI18n = () => {
-  // Simple fallback for SSR
-  if (process.server) {
-    const locale = ref<string>('en')
-    const t = (key: string, _params?: any) => key
-    const setLocale = (newLocale: string) => {
-      locale.value = newLocale
-    }
-    const availableLocales = computed(() => [...AVAILABLE_LOCALES])
-    const initializeLocale = () => {}
-
-    return {
-      locale,
-      t,
-      rt: t,
-      d: t,
-      n: t,
-      tm: t,
-      te: () => true,
-      setLocale,
-      availableLocales,
-      initializeLocale,
-    }
-  }
-
   const { locale, t, rt, d, n, tm, te } = useVueI18n()
 
-  // Locale switching function
   const setLocale = (newLocale: string) => {
+    if (!(AVAILABLE_LOCALES as readonly string[]).includes(newLocale)) return
     locale.value = newLocale
 
-    // Persist locale to localStorage
-    if (process.client) {
+    if (import.meta.client) {
       localStorage.setItem('locale', newLocale)
+      document.documentElement.lang = newLocale
     }
   }
 
-  // Available locales
   const availableLocales = computed(() => [...AVAILABLE_LOCALES])
 
-  // Initialize locale from localStorage or browser preference
   const initializeLocale = () => {
-    if (process.client) {
-      const savedLocale = localStorage.getItem('locale')
-      if (savedLocale && (AVAILABLE_LOCALES as readonly string[]).includes(savedLocale)) {
-        locale.value = savedLocale
-      } else {
-        const browserLocale = navigator.language.split('-')[0]
-        if ((AVAILABLE_LOCALES as readonly string[]).includes(browserLocale)) {
-          locale.value = browserLocale
-        }
+    if (!import.meta.client) return
+    const savedLocale = localStorage.getItem('locale')
+    if (savedLocale && (AVAILABLE_LOCALES as readonly string[]).includes(savedLocale)) {
+      locale.value = savedLocale
+    } else {
+      const browserLocale = navigator.language.split('-')[0]
+      if ((AVAILABLE_LOCALES as readonly string[]).includes(browserLocale)) {
+        locale.value = browserLocale
       }
     }
+    document.documentElement.lang = locale.value
+  }
+
+  /** Safely unwrap a vue-i18n v11 message array (AST nodes or strings) into plain string[]. */
+  const tmList = (key: string): string[] => {
+    const raw = tm(key)
+    if (!Array.isArray(raw)) return []
+    return raw.map((item) => {
+      if (typeof item === 'string') return item
+      try {
+        return rt(item as any)
+      } catch {
+        return String(item)
+      }
+    })
   }
 
   return {
@@ -65,6 +53,7 @@ export const useI18n = () => {
     d,
     n,
     tm,
+    tmList,
     te,
     setLocale,
     availableLocales,

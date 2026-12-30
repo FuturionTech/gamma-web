@@ -10,6 +10,8 @@
  * - All errors are silently caught so analytics never break the app.
  */
 
+import { isRetiredEndpoint } from '~/composables/useGraphql'
+
 interface TrackEventOptions {
   /** Arbitrary key-value metadata attached to the event */
   [key: string]: unknown
@@ -35,7 +37,8 @@ export function useAnalytics(): AnalyticsReturn {
   if (import.meta.server) return NOOP_ANALYTICS
 
   const config = useRuntimeConfig()
-  const gqlEndpoint = (config.public.graphqlEndpoint as string) || 'https://gamma.ngrok.app/graphql'
+  const gqlEndpoint = String(config.public.graphqlEndpoint || '').trim()
+  const isAnalyticsDisabled = isRetiredEndpoint(gqlEndpoint)
 
   // ------------------------------------------------------------------ helpers
 
@@ -125,6 +128,7 @@ export function useAnalytics(): AnalyticsReturn {
    * Never throws — analytics must not impact the user experience.
    */
   const sendTracking = (query: string, variables: Record<string, unknown>): void => {
+    if (isAnalyticsDisabled) return
     try {
       const body = JSON.stringify({ query, variables })
 
@@ -339,6 +343,7 @@ export function useAnalytics(): AnalyticsReturn {
       })
 
       try {
+        if (isAnalyticsDisabled) return
         if (navigator.sendBeacon) {
           const blob = new Blob([body], { type: 'application/json' })
           navigator.sendBeacon(gqlEndpoint, blob)

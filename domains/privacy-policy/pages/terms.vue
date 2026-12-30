@@ -20,7 +20,7 @@
     <section class="content-section">
       <div class="container">
         <div class="content-wrapper">
-          <component :is="contentComponent" />
+          <component :is="contentComponent" :key="locale" />
         </div>
       </div>
     </section>

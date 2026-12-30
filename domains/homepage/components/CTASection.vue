@@ -19,10 +19,10 @@
           <p class="text-white text-opacity-75 fs-lg pb-4 pb-lg-5 mb-2 mb-sm-3 mb-lg-0 mb-xl-2">
             {{ $t('cta.subtitle') }}
           </p>
-          <a class="btn btn-lg btn-secondary text-white px-4 px-sm-5 py-3 rounded-pill" href="/contact" @click="onCtaClick">
-            {{ $t('cta.button') }}
-            <i class="bi bi-arrow-right ms-2"></i>
-          </a>
+          <NuxtLink class="btn btn-lg btn-primary text-white px-4 px-sm-5 rounded-pill cta-action-btn" to="/contact" @click="onCtaClick">
+            <span>{{ $t('cta.button') }}</span>
+            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </NuxtLink>
         </div>
       </div>
     </div>
@@ -39,14 +39,22 @@ const onCtaClick = () => {
 
 <style scoped>
 /* Button styling */
-.btn-secondary {
-  transition: all 0.3s ease;
+.cta-action-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   color: #fff !important;
 }
 
-.btn-secondary:hover {
+.cta-action-btn:hover {
+  background-color: #6d28d9;
+  border-color: #6d28d9;
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
   color: #fff !important;
 }
 

@@ -55,10 +55,10 @@
 
       <!-- CTA Button -->
       <div class="text-center">
-        <a href="/contact" class="btn btn-primary btn-lg px-4 px-sm-5 py-3 rounded-pill">
-          {{ $t('process.cta') }}
-          <i class="bi bi-arrow-right ms-2"></i>
-        </a>
+        <NuxtLink to="/contact" class="btn btn-primary btn-lg px-4 px-sm-5 rounded-pill process-cta-btn">
+          <span>{{ $t('process.cta') }}</span>
+          <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+        </NuxtLink>
       </div>
     </div>
   </section>
@@ -69,7 +69,7 @@ import SectionHeader from '~/components/shared/sections/SectionHeader.vue'
 import ProcessStepCard from '~/components/shared/cards/ProcessStepCard.vue'
 import { useHomepageStore } from '~/domains/homepage/stores/useHomepageStore'
 
-const { t, tm, locale } = useI18n()
+const { t, tmList, locale } = useI18n()
 const homepageStore = useHomepageStore()
 
 // Badge color mapping by step_number (or fallback by index)
@@ -113,7 +113,7 @@ const displaySteps = computed(() => {
     stepNumber: i + 1,
     title: t(`process.${key}.title`),
     description: t(`process.${key}.description`),
-    items: tm(`process.${key}.items`) as string[],
+    items: tmList(`process.${key}.items`),
     badgeColor: staticStepColors[i],
   }))
 })
@@ -166,7 +166,18 @@ const resultsData = computed(() => {
 }
 
 /* Button hover */
-.btn-primary:hover {
+.process-cta-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+}
+
+.process-cta-btn:hover {
+  background-color: #6d28d9;
+  border-color: #6d28d9;
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
 }

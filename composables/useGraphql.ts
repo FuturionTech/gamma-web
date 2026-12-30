@@ -2,38 +2,47 @@
  * Shared GraphQL composable for making queries/mutations
  * against the gamma-api GraphQL endpoint.
  *
- * Uses $fetch directly against the GraphQL endpoint from runtimeConfig.
- * Automatically sends the current i18n locale via the Accept-Language
- * header so the backend returns translated content without a locale
- * parameter in the query.
- *
- * The locale is resolved at REQUEST TIME (not at composable init time)
- * to ensure that locale switches mid-session are picked up by subsequent
- * API calls — even when called from Pinia store actions or watchers
- * where the Vue component context may not be available.
+ * Includes a retired-host check and client-only TTL circuit-breaker so
+ * unreachable API endpoints fail instantaneously without triggering console
+ * errors or shimmer stalls. Callers fall back cleanly to static bilingual data.
  */
+
+export class ApiOfflineError extends Error {
+  constructor(message = 'GraphQL endpoint offline') {
+    super(message)
+    this.name = 'ApiOfflineError'
+  }
+}
+
+export const RETIRED_HOSTS = ['gamma-api.on-forge.com', 'gamma.ngrok.app'] as const
+
+const OFFLINE_TTL_MS = 60_000
+let apiOfflineUntil = 0
+
+export function isRetiredEndpoint(endpoint: string): boolean {
+  if (!endpoint || !endpoint.trim()) return true
+  return RETIRED_HOSTS.some((host) => endpoint.includes(host))
+}
+
+function isEndpointDisabled(endpoint: string): boolean {
+  if (isRetiredEndpoint(endpoint)) return true
+  if (import.meta.client && Date.now() < apiOfflineUntil) return true
+  return false
+}
+
 export function useGraphql() {
   const config = useRuntimeConfig()
-  const endpoint = config.public.graphqlEndpoint as string
+  const endpoint = String(config.public.graphqlEndpoint || '').trim()
 
-  /**
-   * Resolve the current locale at request time from multiple sources:
-   * 1. vue-i18n instance (if available in current context)
-   * 2. localStorage (persisted by useI18n().setLocale)
-   * 3. Fallback to 'en'
-   */
   function getCurrentLocale(): string {
-    // Try the vue-i18n reactive ref first
     try {
       const { locale } = useI18n()
-      if (locale.value && locale.value !== 'en') return locale.value
-      if (locale.value === 'en') return 'en'
+      if (locale.value) return locale.value
     } catch {
-      // useI18n() may throw outside component context — that's OK
+      // Outside component setup context
     }
 
-    // Fallback: read from localStorage (set by useI18n().setLocale)
-    if (process.client) {
+    if (import.meta.client) {
       const saved = localStorage.getItem('locale')
       if (saved) return saved
     }
@@ -43,19 +52,37 @@ export function useGraphql() {
 
   async function query<T = any>(
     gqlQuery: string,
-    variables: Record<string, unknown> = {}
+    variables: Record<string, unknown> = {},
   ): Promise<T> {
-    const response = await $fetch<{ data: T; errors?: { message: string }[] }>(
-      endpoint,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept-Language': getCurrentLocale(),
+    if (isEndpointDisabled(endpoint)) {
+      throw new ApiOfflineError()
+    }
+
+    let response: { data: T; errors?: { message: string }[] }
+    try {
+      response = await $fetch<{ data: T; errors?: { message: string }[] }>(
+        endpoint,
+        {
+          method: 'POST',
+          timeout: 4000,
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept-Language': getCurrentLocale(),
+          },
+          body: JSON.stringify({ query: gqlQuery, variables }),
         },
-        body: JSON.stringify({ query: gqlQuery, variables }),
+      )
+    } catch (error: any) {
+      const status = error?.response?.status ?? error?.statusCode
+      // Trip TTL circuit-breaker on client only for transport/DNS/timeout errors (no HTTP status)
+      if (!status) {
+        if (import.meta.client) {
+          apiOfflineUntil = Date.now() + OFFLINE_TTL_MS
+        }
+        throw new ApiOfflineError(error?.message || 'GraphQL endpoint unreachable')
       }
-    )
+      throw error
+    }
 
     if (response.errors?.length) {
       const msg = response.errors.map((e) => e.message).join(', ')
@@ -67,7 +94,7 @@ export function useGraphql() {
 
   async function mutation<T = any>(
     gqlMutation: string,
-    variables: Record<string, unknown> = {}
+    variables: Record<string, unknown> = {},
   ): Promise<T> {
     return query<T>(gqlMutation, variables)
   }
