@@ -1,11 +1,10 @@
 <template>
-  <!-- Services Grid Section -->
   <section class="py-5">
     <div class="container">
       <!-- Loading State -->
       <div v-if="homepageStore.loadingServices" class="row g-4">
         <div class="col-lg-4 col-md-6" v-for="n in 6" :key="n">
-          <div class="card h-100 p-4 rounded-5 border-0 shadow-sm shimmer-card">
+          <div class="card h-100 p-4 rounded-4 border-0 shadow-sm shimmer-card">
             <Shimmer width="56px" height="56px" radius="1rem" class="mb-4" />
             <Shimmer width="70%" height="1.5rem" pill class="mb-3" />
             <Shimmer width="100%" height="0.875rem" pill class="mb-2" />
@@ -20,7 +19,7 @@
 
       <!-- Services Grid -->
       <div v-else class="row g-4">
-        <div class="col-lg-4 col-md-6" v-for="(service, index) in displayServices" :key="service.title">
+        <div class="col-lg-4 col-md-6" v-for="service in displayServices" :key="service.slug">
           <ServiceCard
             :title="service.title"
             :description="service.description"
@@ -34,9 +33,9 @@
 
       <!-- CTA -->
       <div class="text-center mt-5">
-        <NuxtLink to="/services" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-semibold">
-          {{ t('services.viewAll') }}
-          <i class="bi bi-arrow-right ms-2"></i>
+        <NuxtLink to="/services" class="btn btn-primary btn-lg px-5 rounded-pill fw-semibold view-all-btn">
+          <span>{{ t('services.viewAll') }}</span>
+          <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
         </NuxtLink>
       </div>
     </div>
@@ -47,11 +46,11 @@
 import ServiceCard from '~/components/shared/cards/ServiceCard.vue'
 import Shimmer from '~/components/shared/utils/Shimmer.vue'
 import { useHomepageStore } from '~/domains/homepage/stores/useHomepageStore'
+import { getStaticServices } from '~/domains/services/data/staticServices'
 
-const { t, tm, locale } = useI18n()
+const { t, locale } = useI18n()
 const homepageStore = useHomepageStore()
 
-// Icon-to-gradient mapping for API services (supports both old short names and new bi-* classes)
 const iconGradientMap: Record<string, string> = {
   brain: 'bg-gradient-primary',
   database: 'bg-gradient-info',
@@ -67,7 +66,6 @@ const iconGradientMap: Record<string, string> = {
   'bi-hdd-stack': 'bg-gradient-purple',
 }
 
-// Bootstrap icon mapping from API icon names (old short names)
 const iconBootstrapMap: Record<string, string> = {
   brain: 'bi bi-cpu',
   database: 'bi bi-database',
@@ -83,75 +81,41 @@ function resolveIcon(icon: string | null | undefined): string {
   return iconBootstrapMap[icon] || 'bi bi-gear'
 }
 
-// Service translation keys mapped to icons/gradients (i18n fallback)
-const serviceKeys = ['ai', 'dataEngineering', 'cloud', 'cybersecurity', 'bi', 'bigData'] as const
-const serviceIcons: Record<string, string> = {
-  ai: 'bi bi-cpu',
-  dataEngineering: 'bi bi-database',
-  cloud: 'bi bi-cloud',
-  cybersecurity: 'bi bi-shield-check',
-  bi: 'bi bi-bar-chart',
-  bigData: 'bi bi-hdd-stack',
-}
-const serviceGradients: Record<string, string> = {
-  ai: 'bg-gradient-primary',
-  dataEngineering: 'bg-gradient-info',
-  cloud: 'bg-gradient-success',
-  cybersecurity: 'bg-gradient-danger',
-  bi: 'bg-gradient-warning',
-  bigData: 'bg-gradient-purple',
-}
-
-// Re-fetch when locale changes — the Accept-Language header
-// in useGraphql picks up the new locale automatically
 watch(locale, () => {
   homepageStore.fetchServices(6)
 })
 
-// Build the URL for the learn-more detail page from a slug
-const buildServiceLink = (slug: string | undefined | null) => {
-  if (!slug) return ''
-  return `/services/${slug}`
-}
-
-// Prefer API data (top 6), fall back to i18n static
 const displayServices = computed(() => {
   if (homepageStore.services.length > 0) {
-    return homepageStore.services.slice(0, 6).map(s => ({
+    return homepageStore.services.slice(0, 6).map((s) => ({
+      slug: s.slug,
       title: s.title,
       description: s.short_description || s.description,
-      features: s.features.map(f => f.title),
+      features: (s.features || []).map((f) => f.title),
       icon: resolveIcon(s.icon),
       gradientClass: iconGradientMap[s.icon ?? ''] || 'bg-gradient-primary',
-      link: buildServiceLink(s.slug),
+      link: s.slug ? `/services/${s.slug}` : '',
     }))
   }
-  return serviceKeys.map(key => ({
-    title: t(`services.${key}.title`),
-    description: t(`services.${key}.description`),
-    features: tm(`services.${key}.features`) as string[],
-    icon: serviceIcons[key],
-    gradientClass: serviceGradients[key],
-    link: buildServiceLink(t(`services.${key}.slug`)),
-  }))
+  return getStaticServices(locale.value)
 })
 </script>
 
 <style scoped>
-/* Button Primary */
-.btn-primary {
-  background-color: #000000;
+.view-all-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #7c3aed;
   border: none;
-  font-weight: 600;
+  color: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.btn-primary:hover {
+.view-all-btn:hover {
+  background-color: #6d28d9;
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
-}
-
-/* Utilities */
-.rounded-4 {
-  border-radius: 1rem !important;
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.35);
 }
 </style>

@@ -48,12 +48,12 @@
 
             <!-- Dual CTAs -->
             <div class="d-flex flex-column flex-sm-row gap-3 mb-5">
-              <NuxtLink to="/contact" class="btn btn-white btn-lg px-4 py-3 rounded-pill fw-semibold">
-                <i class="bi bi-calendar-check me-2"></i>
+              <NuxtLink to="/contact" class="btn btn-white btn-lg px-4 rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
+                <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>
                 {{ detail?.hero?.ctaPrimary || $t('services.details.ctaContact') }}
               </NuxtLink>
-              <a href="#methodology" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-semibold">
-                <i class="bi bi-compass me-2"></i>
+              <a href="#methodology" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
+                <i class="bi bi-compass me-2" aria-hidden="true"></i>
                 {{ detail?.hero?.ctaSecondary || $t('services.details.viewApproach') }}
               </a>
             </div>
@@ -77,7 +77,7 @@
     </section>
 
     <!-- Loading State -->
-    <template v-if="loading">
+    <template v-if="loading && !detail">
       <section class="hero-gradient position-relative overflow-hidden hero-offset">
         <div class="container position-relative z-2 py-5">
           <nav aria-label="breadcrumb" class="mb-4">
@@ -429,12 +429,12 @@
                 {{ detail.closing.subtitle }}
               </p>
               <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
-                <NuxtLink to="/contact" class="btn btn-white btn-lg px-5 py-3 rounded-pill fw-semibold">
-                  <i class="bi bi-calendar-check me-2"></i>
+                <NuxtLink to="/contact" class="btn btn-white btn-lg px-5 rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
+                  <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>
                   {{ $t('services.details.ctaContact') }}
                 </NuxtLink>
-                <NuxtLink to="/services" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill fw-semibold">
-                  <i class="bi bi-grid-3x3-gap me-2"></i>
+                <NuxtLink to="/services" class="btn btn-outline-light btn-lg px-5 rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
+                  <i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>
                   {{ $t('services.details.ctaLearnAll') }}
                 </NuxtLink>
               </div>
@@ -449,6 +449,7 @@
 <script setup lang="ts">
 import { useHead } from '#imports'
 import type { LegacyServiceDetail as ServiceDetail } from '~/composables/useServiceDetail'
+import { getStaticServiceDetail } from '~/domains/services/data/staticServices'
 import Shimmer from '~/components/shared/utils/Shimmer.vue'
 
 const { t, locale } = useI18n()
@@ -467,11 +468,15 @@ const impactIcons = [
   'bi-file-earmark-check',
 ]
 
-// Fetch service detail from the gamma-api GraphQL endpoint.
-// On slug or locale change, the composable re-fetches automatically.
-const { detail, loading, error } = useServiceDetail(slug)
+// Fetch service detail from the gamma-api GraphQL endpoint with bilingual static fallback.
+const { detail: apiDetail, loading, error } = useServiceDetail(slug)
 
-// SEO meta — reactive getters so tags update once GraphQL data arrives
+const detail = computed<ServiceDetail | null>(() => {
+  if (apiDetail.value) return apiDetail.value
+  return getStaticServiceDetail(slug.value, locale.value)
+})
+
+// SEO meta: reactive getters so tags update once GraphQL or locale changes
 useHead(() => ({
   title: detail.value
     ? `${detail.value.name} | Gamma Neutral Consulting`

@@ -13,14 +13,14 @@
     "title1": "Your Data Has Answers.",
     "title2": "We Ask the Right {highlight}",
     "titleHighlight": "Questions.",
-    "subtitle": "Gamma Neutral Consulting partners with financial institutions, healthcare organizations, and government agencies to design Artificial Intelligence (AI) systems, data architectures, and analytics platforms that solve specific business problems — not just generate dashboards.",
+    "subtitle": "Gamma Neutral Consulting partners with financial institutions, healthcare organizations, and government agencies to design Artificial Intelligence (AI) systems, data architectures, and analytics platforms that solve specific business problems rather than just generating dashboards.",
     "ctaPrimary": "Book a Discovery Call",
     "ctaSecondary": "See How We Work",
     "tagline": "Toronto-based AI & data consulting firm"
   },
   "homepage": {
     "servicesTitle": "What We Do",
-    "servicesSubtitle": "Focused consulting in Artificial Intelligence, data engineering, and cloud — from strategy to production",
+    "servicesSubtitle": "Focused consulting in Artificial Intelligence, data engineering, and cloud, from strategy to production",
     "whyChooseTitle": "Why Choose Gamma Neutral Consulting",
     "whyChooseSubtitle": "Experience the advantages of working with a dedicated data consulting firm",
     "industriesTitle": "Industries We Serve",
@@ -58,7 +58,7 @@
     "page": {
       "badge": "AI & Data Consulting Services",
       "title": "AI, Data Engineering & Cloud Consulting",
-      "subtitle": "Focused consulting in Artificial Intelligence (AI), data engineering, cloud architecture, and cybersecurity — from strategy to production.",
+      "subtitle": "Focused consulting in Artificial Intelligence (AI), data engineering, cloud architecture, and cybersecurity, from strategy to production.",
       "ctaPrimary": "Discuss Your Project",
       "ctaSecondary": "See How We Work",
       "coreServicesTitle": "What We Deliver",
@@ -70,7 +70,75 @@
       "complianceLabel": "Compliance Frameworks We Work With",
       "ctaTitle": "Ready to discuss your project?",
       "ctaSubtitle": "Every engagement starts with a conversation. Tell us about your data challenges and we will outline a practical path forward.",
-      "ctaNoCommitment": "No commitment required — get expert insights in your first meeting."
+      "ctaNoCommitment": "No commitment required. Get expert insights in your first meeting."
+    },
+    "ai": {
+      "slug": "ai-intelligent-systems",
+      "title": "AI & Intelligent Systems",
+      "description": "Deploy advanced artificial intelligence solutions to predict outcomes, automate operations, enhance decision-making, and unlock value from your data.",
+      "features": [
+        "Machine Learning / Deep Learning",
+        "Natural Language Processing (NLP)",
+        "Computer Vision",
+        "Generative AI",
+        "Expert Systems & Decision Intelligence",
+        "Recommendation Systems & Personalization"
+      ]
+    },
+    "dataEngineering": {
+      "slug": "data-engineering-platforms",
+      "title": "Data Engineering & Modern Data Platforms",
+      "description": "Build scalable data ecosystems that enable reliable data flow, real-time insights, and advanced analytics across your organization.",
+      "features": [
+        "ETL / ELT Pipelines & Data Integration",
+        "Real-Time & batch data processing",
+        "Data Lake & Data Warehouse Architecture",
+        "Data Modeling & Transformation",
+        "Data Quality, Governance & Security"
+      ]
+    },
+    "cloud": {
+      "slug": "cloud-strategy-engineering",
+      "title": "Cloud Strategy & Engineering",
+      "description": "Enable digital transformation through cloud-native architectures and scalable infrastructure platforms.",
+      "features": [
+        "Multi-Cloud Architecture (AWS, Azure, GCP)",
+        "Cloud Migration & Application Modernization",
+        "Serverless, Containers & Kubernetes",
+        "DevOps & Infrastructure as Code (IaC)",
+        "Security, Compliance & Governance",
+        "Cost Management & FinOps"
+      ]
+    },
+    "cybersecurity": {
+      "slug": "cybersecurity",
+      "title": "Cybersecurity",
+      "description": "We assess your security posture, identify vulnerabilities, and implement controls that satisfy regulatory requirements in financial services, healthcare, and government.",
+      "features": [
+        "Security architecture assessment",
+        "Compliance frameworks (SOC 2, PIPEDA)",
+        "Threat detection and IAM"
+      ]
+    },
+    "bi": {
+      "slug": "business-intelligence",
+      "title": "Business Intelligence",
+      "description": "Dashboards are only valuable when they answer the questions your team actually asks. We design BI solutions connected to your data infrastructure.",
+      "features": [
+        "Executive dashboard design",
+        "Self-service analytics",
+        "Power BI / Tableau / Looker"
+      ]
+    },
+    "bigData": {
+      "slug": "big-data",
+      "title": "Data Platform & Big Data",
+      "description": "When your data volumes outgrow traditional databases, you need architecture designed for scale with modern distributed processing tools.",
+      "features": [
+        "Distributed processing (Spark)",
+        "Data lakehouse design",
+        "Stream processing"
+      ]
     }
   },
   "whyChooseUs": {
@@ -103,7 +171,7 @@
       "cloud": "Cloud",
       "security": "Security",
       "bi": "BI",
-      "description": "We focus on regulated, data-intensive industries: financial services, healthcare, and government — where engineering rigour matters most."
+      "description": "We focus on regulated, data-intensive industries: financial services, healthcare, and government, where engineering rigour matters most."
     }
   },
   "process": {
@@ -188,7 +256,8 @@
     "ngo": {
       "title": "NGOs & Non-Profits",
       "description": "Providing data solutions to support mission-driven initiatives."
-    }
+    },
+    "exploreLabel": "Explore industry focus"
   },
   "cta": {
     "title": "Let's Talk About Your Data",
@@ -199,10 +268,10 @@
     "heroBadge": "Toronto, Canada - Incorporated 2025",
     "pageTitle": "Engineering Discipline for Data & AI",
     "badge": "AI & Data Consulting",
-    "intro": "Gamma Neutral Consulting was founded on a simple observation: too many organizations invest in data and Artificial Intelligence (AI) technology without the engineering discipline to make it work. Our team brings hands-on experience from financial services, government, and healthcare technology programs — and we built this firm to deliver the focused, senior-level attention that large consultancies cannot.",
+    "intro": "Gamma Neutral Consulting was founded on a simple observation: too many organizations invest in data and Artificial Intelligence (AI) technology without the engineering discipline to make it work. Our team brings hands-on experience from financial services, government, and healthcare technology programs, and we built this firm to deliver the focused, senior-level attention that large consultancies cannot.",
     "pointOfView": {
       "title": "Our Point of View",
-      "content": "We believe that the gap between a promising AI prototype and a production-ready system is where most data initiatives fail. Gamma Neutral Consulting exists to close that gap — with rigorous engineering, pragmatic architecture decisions, and a commitment to solutions your team can actually maintain after we leave."
+      "content": "We believe that the gap between a promising AI prototype and a production-ready system is where most data initiatives fail. Gamma Neutral Consulting exists to close that gap, with rigorous engineering, pragmatic architecture decisions, and a commitment to solutions your team can actually maintain after we leave."
     },
     "ctaPrimary": "Schedule a Consultation",
     "ctaSecondary": "Explore Services",
@@ -230,15 +299,15 @@
       "subtitle": "A structured, transparent process designed to deliver production-ready solutions",
       "discoveryWorkshops": {
         "title": "Discovery Workshops",
-        "description": "Structured sessions that produce clear problem definitions, stakeholder alignment, and a prioritized roadmap — not just meeting notes."
+        "description": "Structured sessions that produce clear problem definitions, stakeholder alignment, and a prioritized roadmap rather than just meeting notes."
       },
       "architectureDecisions": {
         "title": "Architecture Decision Records",
-        "description": "Every significant technical decision is documented with context, alternatives considered, and rationale — so your team understands the \"why\" long after we leave."
+        "description": "Every significant technical decision is documented with context, alternatives considered, and rationale, so your team understands the \"why\" long after we leave."
       },
       "iterativeDelivery": {
         "title": "Iterative Delivery",
-        "description": "Bi-weekly demos with working software. No disappearing for months — you see progress and can course-correct in real time."
+        "description": "Bi-weekly demos with working software. You see progress and can course-correct in real time instead of waiting months for updates."
       },
       "knowledgeTransfer": {
         "title": "Knowledge Transfer",
@@ -247,7 +316,7 @@
     },
     "team": {
       "title": "Our Team",
-      "subtitle": "Specialists in data engineering, AI, and cloud architecture — assembled for each engagement"
+      "subtitle": "Specialists in data engineering, AI, and cloud architecture, assembled for each engagement"
     },
     "leadership": {
       "title": "Leadership",
@@ -255,7 +324,7 @@
     },
     "growingTeam": {
       "title": "A Growing Team",
-      "description": "Gamma Neutral Consulting brings together experienced consultants for each engagement. Our network includes specialists in data engineering, ML operations, cloud architecture, and cybersecurity — assembled based on the specific needs of your project.",
+      "description": "Gamma Neutral Consulting brings together experienced consultants for each engagement. Our network includes specialists in data engineering, ML operations, cloud architecture, and cybersecurity, assembled based on the specific needs of your project.",
       "cta": "Join Our Team"
     },
     "ctaBottom": {
@@ -273,16 +342,16 @@
     "emailUs": "Email us",
     "form": {
       "title": "Send us a message",
-      "firstName": "First Name",
-      "firstNamePlaceholder": "Your first name",
+      "firstName": "First Name(s)",
+      "firstNamePlaceholder": "Enter first name(s)",
       "lastName": "Last Name",
-      "lastNamePlaceholder": "Your last name",
+      "lastNamePlaceholder": "Enter last name",
       "email": "Email",
       "emailPlaceholder": "Email address",
       "phone": "Phone",
       "phonePlaceholder": "Phone number",
       "subject": "Subject",
-      "subjectOptional": "(Optional)",
+      "subjectOptional": "Optional",
       "subjectPlaceholder": "Subject of your inquiry",
       "projectType": "Tell us about your project",
       "projectTypePlaceholder": "Select a project type",
@@ -304,8 +373,8 @@
       "error": "Something went wrong. Please try again or email us directly at info{'@'}gammaneutral.com",
       "errorTitle": "Error",
       "validation": {
-        "firstName": "Please enter your first name!",
-        "lastName": "Please enter your last name!",
+        "firstName": "Please enter your first name(s).",
+        "lastName": "Please enter your last name.",
         "email": "Please provide a valid email address!",
         "message": "Please enter your message!"
       }

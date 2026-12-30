@@ -34,10 +34,10 @@ export const useCareersStore = defineStore('careersStore', {
         this.positions = (data.jobPositions ?? []).filter(
           (p) => p.status === 'ACTIVE',
         )
-      } catch (e: unknown) {
-        this.error =
-          e instanceof Error ? e.message : 'Failed to fetch job positions.'
+      } catch {
+        // Gracefully show the honest "no current openings" + Send Your Resume state
         this.positions = []
+        this.error = null
       } finally {
         this.loading = false
       }

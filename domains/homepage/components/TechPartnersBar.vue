@@ -57,9 +57,9 @@ const technologies = [
 .tech-badge {
   background: rgba(255, 255, 255, 0.8);
   border: 1px solid rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
-  opacity: 0;
-  animation: fadeInUp 0.5s ease forwards;
+  transition: all 0.25s ease;
+  opacity: 1;
+  animation: fadeInUp 0.4s ease both;
 }
 
 .tech-badge:hover {

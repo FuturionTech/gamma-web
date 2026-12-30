@@ -2,18 +2,19 @@
   <footer class="footer" data-bs-theme="dark">
     <div class="container">
       <!-- Main Footer Content -->
-      <div class="row g-4 g-lg-5 pb-5">
-        <!-- Company Info — Brand + tagline + email -->
-        <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
-          <HeaderLogo :theme="'dark'" class="mb-3"/>
-          <p class="footer-text mb-4" style="max-width: 300px;">
+      <div class="row g-4 g-lg-5 pb-4 pb-lg-5">
+        <!-- Brand + tagline + email -->
+        <div class="col-12 col-lg-4 mb-2 mb-lg-0">
+          <HeaderLogo :theme="'dark'" class="mb-3" />
+          <p class="footer-text mb-4">
             {{ $t('footer.tagline') }}
           </p>
 
-          <!-- Email CTA -->
-          <a :href="company.mailtoHref"
-             class="footer-email-link d-inline-flex align-items-center gap-2">
-            <span class="footer-email-icon">
+          <a
+            :href="company.mailtoHref"
+            class="footer-email-link d-inline-flex align-items-center gap-2"
+          >
+            <span class="footer-email-icon" aria-hidden="true">
               <i class="bi bi-envelope"></i>
             </span>
             <span>{{ company.email }}</span>
@@ -21,20 +22,17 @@
         </div>
 
         <!-- Services -->
-        <div class="col-lg-3 col-md-6">
+        <div class="col-6 col-md-4 col-lg-3">
           <h6 class="footer-heading">{{ $t('footer.services') }}</h6>
           <ul class="footer-links">
-            <li
-              v-for="item in serviceNavItems"
-              :key="item.key"
-            >
+            <li v-for="item in serviceNavItems" :key="item.key">
               <NuxtLink :to="item.link">{{ item.label }}</NuxtLink>
             </li>
           </ul>
         </div>
 
         <!-- Company -->
-        <div class="col-lg-2 col-6">
+        <div class="col-6 col-md-4 col-lg-2">
           <h6 class="footer-heading">{{ $t('footer.company') }}</h6>
           <ul class="footer-links">
             <li><NuxtLink to="/about">{{ $t('footer.companyItems.about') }}</NuxtLink></li>
@@ -45,16 +43,16 @@
           </ul>
         </div>
 
-        <!-- Contact -->
-        <div class="col-lg-3 col-6">
+        <!-- Contact (full-width on mobile so email & address never break mid-word) -->
+        <div class="col-12 col-md-4 col-lg-3">
           <h6 class="footer-heading">{{ $t('footer.contactInfo') }}</h6>
           <ul class="footer-links footer-contact">
             <li>
-              <i class="bi bi-geo-alt me-2 footer-icon"></i>
-              <span>{{ company.address.line1 }}<br>{{ company.address.line2 }}</span>
+              <i class="bi bi-geo-alt me-2 footer-icon" aria-hidden="true"></i>
+              <span>{{ company.address.line1 }}, {{ company.address.line2 }}</span>
             </li>
             <li>
-              <i class="bi bi-envelope me-2 footer-icon"></i>
+              <i class="bi bi-envelope me-2 footer-icon" aria-hidden="true"></i>
               <a :href="company.mailtoHref">{{ company.email }}</a>
             </li>
           </ul>
@@ -66,7 +64,12 @@
 
       <!-- Powered By -->
       <div class="footer-powered-by">
-        <a href="https://futurion.tech" target="_blank" rel="noopener noreferrer" class="powered-by-pill">
+        <a
+          href="https://futurion.tech"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="powered-by-pill"
+        >
           {{ $t('footer.poweredBy') }} <span class="powered-by-brand">Futurion</span>
         </a>
       </div>
@@ -76,7 +79,7 @@
         <p class="footer-copyright">
           &copy; {{ new Date().getFullYear() }} {{ $t('footer.copyright') }}
         </p>
-        <nav class="footer-bottom-nav">
+        <nav class="footer-bottom-nav" aria-label="Legal">
           <NuxtLink to="/privacy-policy">{{ $t('footer.privacyPolicy') }}</NuxtLink>
           <NuxtLink to="/terms-of-service">{{ $t('footer.termsOfService') }}</NuxtLink>
         </nav>
@@ -87,13 +90,11 @@
 
 <script setup>
 import { computed } from 'vue'
+import HeaderLogo from '~/components/logo/HeaderLogo.vue'
 
 const { t } = useI18n()
 const company = useCompanyInfo()
 
-// Service nav items linking to individual service detail pages.
-// Slugs are hard-coded to match the API and prerender routes —
-// i18n does not control URL paths here.
 const serviceNavItems = computed(() => [
   { key: 'ai', label: t('footer.servicesItems.ai'), link: '/services/ai-intelligent-systems' },
   { key: 'dataEngineering', label: t('footer.servicesItems.dataEngineering'), link: '/services/data-engineering-platforms' },
@@ -105,36 +106,30 @@ const serviceNavItems = computed(() => [
 </script>
 
 <style scoped>
-/* ================================
-   FOOTER BASE — pure black for max contrast
-   ================================ */
 .footer {
-  background: #000000 !important;
-  padding: 4rem 0 2rem;
-  overflow-x: hidden;
+  background: #080b12 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 3.5rem 0 max(1.75rem, env(safe-area-inset-bottom, 0px));
+  overflow-x: clip;
+  margin-bottom: 0;
 }
 
-/* ================================
-   TYPOGRAPHY — high contrast text
-   ================================ */
 .footer-heading {
   color: #ffffff;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .footer-text {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.9rem;
-  line-height: 1.7;
+  line-height: 1.65;
+  max-width: 320px;
 }
 
-/* ================================
-   LINKS — visible on black
-   ================================ */
 .footer-links {
   list-style: none;
   padding: 0;
@@ -142,15 +137,19 @@ const serviceNavItems = computed(() => [
 }
 
 .footer-links li {
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.3rem;
 }
 
 .footer-links a {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
   font-size: 0.875rem;
+  line-height: 1.4;
+  padding: 0.35rem 0;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
   transition: color 0.2s ease, transform 0.2s ease;
-  display: inline-block;
 }
 
 .footer-links a:hover {
@@ -158,21 +157,24 @@ const serviceNavItems = computed(() => [
   transform: translateX(3px);
 }
 
-/* Contact list */
 .footer-contact li {
   display: flex;
   align-items: flex-start;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 0.875rem;
-  margin-bottom: 1rem;
+  line-height: 1.5;
+  margin-bottom: 0.65rem;
 }
 
 .footer-contact a {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.78);
+  min-height: auto;
+  padding: 0;
 }
 
 .footer-contact a:hover {
   color: #ffffff;
+  transform: none;
 }
 
 .footer-icon {
@@ -181,23 +183,22 @@ const serviceNavItems = computed(() => [
   margin-top: 2px;
 }
 
-/* ================================
-   EMAIL CTA
-   ================================ */
 .footer-email-link {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   font-size: 0.875rem;
-  padding: 0.5rem 1rem;
+  min-height: 44px;
+  padding: 0 1rem 0 0.5rem;
   border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
 }
 
 .footer-email-link:hover {
   color: #ffffff;
-  border-color: rgba(139, 92, 246, 0.5);
-  background: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.55);
+  background: rgba(139, 92, 246, 0.14);
 }
 
 .footer-email-icon {
@@ -207,23 +208,18 @@ const serviceNavItems = computed(() => [
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: rgba(139, 92, 246, 0.2);
-  color: #a78bfa;
+  background: rgba(139, 92, 246, 0.22);
+  color: #c4b5fd;
   font-size: 0.8rem;
+  flex-shrink: 0;
 }
 
-/* ================================
-   DIVIDER + BOTTOM
-   ================================ */
 .footer-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.1);
   margin-bottom: 1.5rem;
 }
 
-/* ================================
-   POWERED BY PILL
-   ================================ */
 .footer-powered-by {
   display: flex;
   justify-content: center;
@@ -234,24 +230,25 @@ const serviceNavItems = computed(() => [
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.45rem 1.25rem;
+  min-height: 40px;
+  padding: 0 1.25rem;
   border-radius: 100px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 0.8rem;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .powered-by-pill:hover {
-  background: rgba(139, 92, 246, 0.1);
-  border-color: rgba(139, 92, 246, 0.3);
-  color: rgba(255, 255, 255, 0.85);
+  background: rgba(139, 92, 246, 0.12);
+  border-color: rgba(139, 92, 246, 0.35);
+  color: #ffffff;
 }
 
 .powered-by-brand {
-  color: #8b5cf6;
+  color: #a78bfa;
   font-weight: 700;
 }
 
@@ -260,41 +257,46 @@ const serviceNavItems = computed(() => [
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem 1.5rem;
 }
 
 .footer-copyright {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.8125rem;
   margin: 0;
 }
 
 .footer-bottom-nav {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
 }
 
 .footer-bottom-nav a {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.62);
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
   transition: color 0.2s ease;
 }
 
 .footer-bottom-nav a:hover {
-  color: rgba(255, 255, 255, 0.9);
+  color: #ffffff;
 }
 
-/* ================================
-   MOBILE
-   ================================ */
 @media (max-width: 991.98px) {
   .footer {
-    padding: 3rem 0 1.5rem;
+    padding-top: 2.75rem;
   }
 }
 
 @media (max-width: 767.98px) {
+  .footer-text {
+    max-width: none;
+  }
+
   .footer-bottom {
     flex-direction: column;
     text-align: center;
@@ -303,44 +305,12 @@ const serviceNavItems = computed(() => [
   .footer-bottom-nav {
     justify-content: center;
   }
-
-  .footer-text {
-    max-width: none !important;
-  }
-
-  .footer-email-link {
-    justify-content: center;
-  }
 }
 
-@media (max-width: 575.98px) {
-  .footer-links a {
-    font-size: 0.9rem;
-    padding: 0.15rem 0;
-  }
-
-  .footer-links li {
-    margin-bottom: 0.75rem;
-  }
-
-  .footer-email-link {
-    font-size: 0.8rem;
-    padding: 0.4rem 0.75rem;
-    word-break: break-all;
-    max-width: 100%;
-  }
-
-  .footer-contact a {
-    word-break: break-all;
-  }
-}
-
-/* ================================
-   ACCESSIBILITY
-   ================================ */
 .footer-links a:focus-visible,
 .footer-email-link:focus-visible,
-.footer-bottom-nav a:focus-visible {
+.footer-bottom-nav a:focus-visible,
+.powered-by-pill:focus-visible {
   outline: 2px solid #8b5cf6;
   outline-offset: 2px;
   border-radius: 4px;
@@ -349,7 +319,8 @@ const serviceNavItems = computed(() => [
 @media (prefers-reduced-motion: reduce) {
   .footer-links a,
   .footer-email-link,
-  .footer-bottom-nav a {
+  .footer-bottom-nav a,
+  .powered-by-pill {
     transition: none !important;
   }
 }

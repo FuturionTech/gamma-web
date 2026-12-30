@@ -1,22 +1,10 @@
 <template>
-  <div class="d-flex flex-column flex-grow-1">
+  <div class="d-flex flex-column flex-grow-1 layout-shell">
     <main class="page-wrapper flex-grow-1">
-
-      <!-- Navbar. Remove 'fixed-top' class to make the navigation bar scrollable with the page -->
-      <Header/>
-
-      <slot/>
+      <Header />
+      <slot />
     </main>
-    <!-- Footer-->
-    <Footer/>
-    <!-- Back to top button-->
-    <a class="btn-scroll-top" href="#top" data-scroll>
-      <svg viewBox="0 0 40 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"
-                stroke-miterlimit="10"></circle>
-      </svg>
-      <i class="ai-arrow-up"></i>
-    </a>
+    <Footer />
   </div>
 </template>
 

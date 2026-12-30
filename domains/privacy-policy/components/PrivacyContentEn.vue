@@ -20,7 +20,7 @@
   </nav>
 
   <!-- Policy Content -->
-  <main class="policy-content">
+  <article class="policy-content">
 
     <!-- Section 1: Introduction -->
     <section id="introduction" class="policy-section">
@@ -276,7 +276,7 @@
       <p style="margin-top: 2rem;">At Gamma Neutral Consulting, we are committed to protecting your privacy and maintaining the trust you place in us. Your data security and privacy are fundamental to our business practices.</p>
     </section>
 
-  </main>
+  </article>
 </template>
 
 <script setup lang="ts">

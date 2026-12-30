@@ -153,8 +153,8 @@
             <p class="text-muted mb-4">
               {{ $t('careers.noOpenings.resumePrompt') }}
             </p>
-            <a :href="company.mailtoHref" class="btn btn-primary btn-lg px-5">
-              <i class="bi bi-envelope me-2"></i>
+            <a :href="company.mailtoHref" class="btn btn-primary btn-lg px-5 rounded-pill d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
+              <i class="bi bi-envelope me-2" aria-hidden="true"></i>
               {{ $t('careers.noOpenings.sendResume') }}
             </a>
           </div>

@@ -142,7 +142,7 @@
     <!-- ========================================
          INDUSTRY FOCUS — Glass Dashboard
          ======================================== -->
-    <section class="py-5 position-relative">
+    <section id="industry-focus" class="py-5 position-relative overflow-hidden industry-focus-section">
       <div class="container py-5">
         <SectionHeader
           :title="$t('services.page.industryFocusTitle')"
@@ -231,14 +231,25 @@ import ServiceCard from '~/components/shared/cards/ServiceCard.vue'
 import SectionHeader from '~/components/shared/sections/SectionHeader.vue'
 import Shimmer from '~/components/shared/utils/Shimmer.vue'
 import { useServicesStore } from '~/domains/services/stores/useServicesStore'
+import { getStaticServices } from '~/domains/services/data/staticServices'
 
 const { $trackEvent } = useNuxtApp()
-const { t, tm, locale } = useI18n()
+const { t, locale } = useI18n()
+const route = useRoute()
 const servicesStore = useServicesStore()
 
-// Fetch services from API
+const isIndustriesRoute = computed(() => route.path.includes('/industries'))
+
+// Fetch services from API & scroll to #industry-focus on direct /industries visits
 onMounted(async () => {
-  await servicesStore.fetchServices(20)
+  servicesStore.fetchServices(20)
+  if (isIndustriesRoute.value && !route.hash) {
+    await nextTick()
+    const el = document.getElementById('industry-focus')
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
 })
 
 // Re-fetch when locale changes
@@ -246,20 +257,25 @@ watch(locale, () => {
   servicesStore.fetchServices(20)
 })
 
-const svcTitle = 'AI, Data & Cloud Consulting Services | Gamma Neutral Consulting, Toronto'
-const svcDescription = 'From AI and ML engineering to data architecture, cloud migration, cybersecurity, and business intelligence — consulting that moves from pilot to production.'
-useHead({
-  title: svcTitle,
+const svcTitle = computed(() =>
+  isIndustriesRoute.value
+    ? 'Industries We Serve | Gamma Neutral Consulting, Toronto'
+    : 'AI, Data & Cloud Consulting Services | Gamma Neutral Consulting, Toronto',
+)
+const svcDescription =
+  'From AI and ML engineering to data architecture, cloud migration, cybersecurity, and business intelligence: consulting that moves from pilot to production.'
+useHead(() => ({
+  title: svcTitle.value,
   meta: [
     { name: 'description', content: svcDescription },
     { name: 'keywords', content: 'Artificial Intelligence consulting, AI consulting, data engineering, cloud migration, cybersecurity, business intelligence, MLOps, data architecture, Toronto' },
     { name: 'author', content: 'Gamma Neutral Consulting Inc.' },
   ],
-})
+}))
 usePageSeo({
-  title: svcTitle,
+  title: () => svcTitle.value,
   description: svcDescription,
-  path: '/services',
+  path: () => (isIndustriesRoute.value ? '/industries' : '/services'),
 })
 useBreadcrumbSchema([
   { name: 'Home', url: '/' },
@@ -331,7 +347,7 @@ const buildServiceLink = (slug: string | undefined | null) => {
   return `/services/${slug}`
 }
 
-// Prefer API data, fall back to i18n static translations
+// Prefer API data, fall back to static bilingual service definitions
 const services = computed(() => {
   if (servicesStore.services.length > 0) {
     return servicesStore.services.map((s) => ({
@@ -339,18 +355,11 @@ const services = computed(() => {
       description: s.short_description || s.description,
       icon: resolveIcon(s.icon),
       gradientClass: iconGradientMap[s.icon ?? ''] || 'bg-gradient-primary',
-      features: s.features.map((f) => f.title),
+      features: (s.features || []).map((f) => f.title),
       link: buildServiceLink(s.slug),
     }))
   }
-  return serviceKeys.map((key) => ({
-    title: t(`services.${key}.title`),
-    description: t(`services.${key}.description`),
-    icon: serviceIconMap[key],
-    gradientClass: serviceGradientMap[key],
-    features: tm(`services.${key}.features`) as string[],
-    link: buildServiceLink(t(`services.${key}.slug`)),
-  }))
+  return getStaticServices(locale.value)
 })
 
 // Industry focus data
@@ -482,16 +491,38 @@ const approachSteps = computed(() =>
   width: 100%;
 }
 
-.reveal-card {
-  opacity: 0;
-  transform: translateY(20px);
-  animation: reveal 0.6s ease-out var(--delay) forwards;
+.industry-focus-section {
+  scroll-margin-top: 96px;
 }
 
-@keyframes reveal {
+.reveal-fade-up,
+.reveal-fade-up-1,
+.reveal-fade-up-2,
+.reveal-card {
+  opacity: 1;
+  animation: revealIn 0.45s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes revealIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fade-up,
+  .reveal-fade-up-1,
+  .reveal-fade-up-2,
+  .reveal-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

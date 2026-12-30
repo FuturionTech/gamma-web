@@ -25,7 +25,7 @@
   </nav>
 
   <!-- Terms Content -->
-  <main class="policy-content">
+  <article class="policy-content">
 
     <!-- Section 1: Acceptance -->
     <section id="acceptance" class="policy-section">
@@ -521,7 +521,7 @@
       </p>
     </section>
 
-  </main>
+  </article>
 </template>
 
 <script setup lang="ts">

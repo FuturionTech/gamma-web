@@ -13,14 +13,14 @@
     "title1": "Vos données ont des réponses.",
     "title2": "Nous posons les bonnes {highlight}",
     "titleHighlight": "questions.",
-    "subtitle": "Gamma Neutral Consulting accompagne les institutions financières, les organismes de santé et les agences gouvernementales dans la conception de systèmes d'Intelligence Artificielle (IA), d'architectures de données et de plateformes analytiques qui résolvent des problèmes d'affaires concrets — pas seulement générer des tableaux de bord.",
+    "subtitle": "Gamma Neutral Consulting accompagne les institutions financières, les organismes de santé et les agences gouvernementales dans la conception de systèmes d'Intelligence Artificielle (IA), d'architectures de données et de plateformes analytiques qui résolvent des problèmes d'affaires concrets, pas seulement générer des tableaux de bord.",
     "ctaPrimary": "Réserver un appel découverte",
     "ctaSecondary": "Découvrir notre approche",
     "tagline": "Cabinet de consultation en IA et données, basé à Toronto"
   },
   "homepage": {
     "servicesTitle": "Ce que nous faisons",
-    "servicesSubtitle": "Consultation ciblée en Intelligence Artificielle, ingénierie des données et infonuagique — de la stratégie à la production",
+    "servicesSubtitle": "Consultation ciblée en Intelligence Artificielle, ingénierie des données et infonuagique, de la stratégie à la production",
     "whyChooseTitle": "Pourquoi choisir Gamma Neutral Consulting",
     "whyChooseSubtitle": "Découvrez les avantages de travailler avec un cabinet de consultation dédié aux données",
     "industriesTitle": "Industries que nous desservons",
@@ -58,7 +58,7 @@
     "page": {
       "badge": "Services de consultation en IA et données",
       "title": "Consultation en IA, ingénierie des données et infonuagique",
-      "subtitle": "Consultation ciblée en Intelligence Artificielle (IA), ingénierie des données, architecture infonuagique et cybersécurité — de la stratégie à la production.",
+      "subtitle": "Consultation ciblée en Intelligence Artificielle (IA), ingénierie des données, architecture infonuagique et cybersécurité, de la stratégie à la production.",
       "ctaPrimary": "Discuter de votre projet",
       "ctaSecondary": "Découvrir notre approche",
       "coreServicesTitle": "Ce que nous livrons",
@@ -70,7 +70,75 @@
       "complianceLabel": "Cadres de conformité avec lesquels nous travaillons",
       "ctaTitle": "Prêt à discuter de votre projet ?",
       "ctaSubtitle": "Chaque mandat commence par une conversation. Parlez-nous de vos défis en matière de données et nous vous proposerons un plan d'action concret.",
-      "ctaNoCommitment": "Aucun engagement requis — obtenez des conseils d'experts dès votre première rencontre."
+      "ctaNoCommitment": "Aucun engagement requis. Obtenez des conseils d'experts dès votre première rencontre."
+    },
+    "ai": {
+      "slug": "ai-intelligent-systems",
+      "title": "IA et systèmes intelligents",
+      "description": "Déployez des solutions avancées d'intelligence artificielle pour prédire les résultats, automatiser les opérations, améliorer la prise de décision et libérer la valeur de vos données.",
+      "features": [
+        "Apprentissage machine / Apprentissage profond",
+        "Traitement du langage naturel (TLN)",
+        "Vision par ordinateur",
+        "IA générative",
+        "Systèmes experts et intelligence décisionnelle",
+        "Systèmes de recommandation et personnalisation"
+      ]
+    },
+    "dataEngineering": {
+      "slug": "data-engineering-platforms",
+      "title": "Ingénierie des données et plateformes modernes",
+      "description": "Bâtissez des écosystèmes de données évolutifs qui permettent un flux de données fiable, des insights en temps réel et des analyses avancées dans toute votre organisation.",
+      "features": [
+        "Pipelines ETL / ELT et intégration de données",
+        "Traitement temps réel et par lots",
+        "Architecture Data Lake et entrepôt de données",
+        "Modélisation et transformation de données",
+        "Qualité, gouvernance et sécurité des données"
+      ]
+    },
+    "cloud": {
+      "slug": "cloud-strategy-engineering",
+      "title": "Stratégie et ingénierie infonuagique",
+      "description": "Permettez la transformation numérique grâce à des architectures natives infonuagiques et des plateformes d'infrastructure évolutives.",
+      "features": [
+        "Architecture multi-nuages (AWS, Azure, GCP)",
+        "Migration infonuagique et modernisation d'applications",
+        "Serverless, conteneurs et Kubernetes",
+        "DevOps et infrastructure en tant que code (IaC)",
+        "Sécurité, conformité et gouvernance",
+        "Gestion des coûts et FinOps"
+      ]
+    },
+    "cybersecurity": {
+      "slug": "cybersecurity",
+      "title": "Cybersécurité",
+      "description": "Nous évaluons votre posture de sécurité, identifions les vulnérabilités et mettons en place des contrôles conformes aux exigences réglementaires des services financiers, de la santé et du gouvernement.",
+      "features": [
+        "Évaluation de l'architecture de sécurité",
+        "Cadres de conformité (SOC 2, LPRPDE)",
+        "Détection des menaces et GIA"
+      ]
+    },
+    "bi": {
+      "slug": "business-intelligence",
+      "title": "Intelligence d'affaires",
+      "description": "Les tableaux de bord n'ont de valeur que lorsqu'ils répondent aux questions que votre équipe se pose réellement. Nous concevons des solutions BI connectées à votre infrastructure de données.",
+      "features": [
+        "Conception de tableaux de bord exécutifs",
+        "Analytique en libre-service",
+        "Power BI / Tableau / Looker"
+      ]
+    },
+    "bigData": {
+      "slug": "big-data",
+      "title": "Plateforme de données et Big Data",
+      "description": "Lorsque vos volumes de données dépassent les bases de données traditionnelles, vous avez besoin d'une architecture conçue pour l'échelle avec des outils de traitement distribué modernes.",
+      "features": [
+        "Traitement distribué (Spark)",
+        "Architecture lakehouse",
+        "Traitement en flux continu"
+      ]
     }
   },
   "whyChooseUs": {
@@ -103,7 +171,7 @@
       "cloud": "Nuage",
       "security": "Sécurité",
       "bi": "BI",
-      "description": "Nous nous concentrons sur les industries réglementées et à forte intensité de données : services financiers, santé et gouvernement — là où la rigueur d'ingénierie compte le plus."
+      "description": "Nous nous concentrons sur les industries réglementées et à forte intensité de données : services financiers, santé et gouvernement, là où la rigueur d'ingénierie compte le plus."
     }
   },
   "process": {
@@ -188,7 +256,8 @@
     "ngo": {
       "title": "ONG et organismes sans but lucratif",
       "description": "Fournir des solutions de données pour soutenir les initiatives à vocation sociale."
-    }
+    },
+    "exploreLabel": "Découvrir ce secteur"
   },
   "cta": {
     "title": "Parlons de vos données",
@@ -199,10 +268,10 @@
     "heroBadge": "Toronto, Canada - Constituée en 2025",
     "pageTitle": "Rigueur d'ingénierie pour les données et l'IA",
     "badge": "Consultation en IA et données",
-    "intro": "Gamma Neutral Consulting a été fondée sur un constat simple : trop d'organisations investissent dans les technologies de données et d'Intelligence Artificielle (IA) sans la discipline d'ingénierie nécessaire pour les faire fonctionner. Notre équipe apporte une expérience concrète des programmes technologiques en services financiers, gouvernement et santé — et nous avons bâti ce cabinet pour offrir l'attention ciblée et expérimentée que les grands cabinets ne peuvent pas fournir.",
+    "intro": "Gamma Neutral Consulting a été fondée sur un constat simple : trop d'organisations investissent dans les technologies de données et d'Intelligence Artificielle (IA) sans la discipline d'ingénierie nécessaire pour les faire fonctionner. Notre équipe apporte une expérience concrète des programmes technologiques en services financiers, gouvernement et santé, et nous avons bâti ce cabinet pour offrir l'attention ciblée et expérimentée que les grands cabinets ne peuvent pas fournir.",
     "pointOfView": {
       "title": "Notre point de vue",
-      "content": "Nous croyons que l'écart entre un prototype d'IA prometteur et un système prêt pour la production est là où la plupart des initiatives de données échouent. Gamma Neutral Consulting existe pour combler cet écart — avec une ingénierie rigoureuse, des décisions d'architecture pragmatiques et un engagement envers des solutions que votre équipe peut réellement maintenir après notre départ."
+      "content": "Nous croyons que l'écart entre un prototype d'IA prometteur et un système prêt pour la production est là où la plupart des initiatives de données échouent. Gamma Neutral Consulting existe pour combler cet écart, avec une ingénierie rigoureuse, des décisions d'architecture pragmatiques et un engagement envers des solutions que votre équipe peut réellement maintenir après notre départ."
     },
     "ctaPrimary": "Planifier une consultation",
     "ctaSecondary": "Explorer les services",
@@ -230,15 +299,15 @@
       "subtitle": "Un processus structuré et transparent conçu pour livrer des solutions prêtes pour la production",
       "discoveryWorkshops": {
         "title": "Ateliers de découverte",
-        "description": "Des sessions structurées qui produisent des définitions claires des problèmes, un alignement des parties prenantes et une feuille de route priorisée — pas seulement des notes de réunion."
+        "description": "Des sessions structurées qui produisent des définitions claires des problèmes, un alignement des parties prenantes et une feuille de route priorisée, pas seulement des notes de réunion."
       },
       "architectureDecisions": {
         "title": "Registre des décisions d'architecture",
-        "description": "Chaque décision technique importante est documentée avec le contexte, les alternatives considérées et la justification — pour que votre équipe comprenne le « pourquoi » bien après notre départ."
+        "description": "Chaque décision technique importante est documentée avec le contexte, les alternatives considérées et la justification, pour que votre équipe comprenne le « pourquoi » bien après notre départ."
       },
       "iterativeDelivery": {
         "title": "Livraison itérative",
-        "description": "Des démonstrations bihebdomadaires avec un logiciel fonctionnel. Pas de disparition pendant des mois — vous voyez les progrès et pouvez corriger le cap en temps réel."
+        "description": "Des démonstrations bihebdomadaires avec un logiciel fonctionnel. Pas de disparition pendant des mois, vous voyez les progrès et pouvez corriger le cap en temps réel."
       },
       "knowledgeTransfer": {
         "title": "Transfert de connaissances",
@@ -247,7 +316,7 @@
     },
     "team": {
       "title": "Notre équipe",
-      "subtitle": "Des spécialistes en ingénierie des données, IA et architecture infonuagique — assemblés pour chaque mandat"
+      "subtitle": "Des spécialistes en ingénierie des données, IA et architecture infonuagique, assemblés pour chaque mandat"
     },
     "leadership": {
       "title": "Direction",
@@ -255,7 +324,7 @@
     },
     "growingTeam": {
       "title": "Une équipe en croissance",
-      "description": "Gamma Neutral Consulting rassemble des consultants expérimentés pour chaque mandat. Notre réseau comprend des spécialistes en ingénierie des données, opérations ML, architecture infonuagique et cybersécurité — assemblés selon les besoins spécifiques de votre projet.",
+      "description": "Gamma Neutral Consulting rassemble des consultants expérimentés pour chaque mandat. Notre réseau comprend des spécialistes en ingénierie des données, opérations ML, architecture infonuagique et cybersécurité, assemblés selon les besoins spécifiques de votre projet.",
       "cta": "Rejoindre notre équipe"
     },
     "ctaBottom": {
@@ -273,16 +342,16 @@
     "emailUs": "Écrivez-nous",
     "form": {
       "title": "Envoyez-nous un message",
-      "firstName": "Prénom",
-      "firstNamePlaceholder": "Votre prénom",
+      "firstName": "Prénom(s)",
+      "firstNamePlaceholder": "Entrez le(s) prénom(s)",
       "lastName": "Nom de famille",
-      "lastNamePlaceholder": "Votre nom de famille",
+      "lastNamePlaceholder": "Entrez le nom de famille",
       "email": "Courriel",
       "emailPlaceholder": "Adresse courriel",
       "phone": "Téléphone",
       "phonePlaceholder": "Numéro de téléphone",
       "subject": "Objet",
-      "subjectOptional": "(Facultatif)",
+      "subjectOptional": "Facultatif",
       "subjectPlaceholder": "Objet de votre demande",
       "projectType": "Parlez-nous de votre projet",
       "projectTypePlaceholder": "Sélectionner un type de projet",
@@ -304,8 +373,8 @@
       "error": "Une erreur s'est produite. Veuillez réessayer ou nous écrire directement à info{'@'}gammaneutral.com",
       "errorTitle": "Erreur",
       "validation": {
-        "firstName": "Veuillez entrer votre prénom !",
-        "lastName": "Veuillez entrer votre nom de famille !",
+        "firstName": "Veuillez entrer votre prénom.",
+        "lastName": "Veuillez entrer votre nom de famille.",
         "email": "Veuillez fournir une adresse courriel valide !",
         "message": "Veuillez entrer votre message !"
       }

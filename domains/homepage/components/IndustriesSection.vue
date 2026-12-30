@@ -1,5 +1,4 @@
 <template>
-  <!-- Industries Section -->
   <div>
     <!-- Loading State -->
     <div v-if="homepageStore.loadingIndustries" class="row g-4">
@@ -24,6 +23,8 @@
           :description="industry.description"
           :icon="industry.icon"
           :iconColor="industry.iconColor"
+          link="/services#industry-focus"
+          :linkText="$t('industries.exploreLabel')"
         />
       </div>
     </div>
@@ -37,7 +38,6 @@ import { useHomepageStore } from '~/domains/homepage/stores/useHomepageStore'
 const { t, locale } = useI18n()
 const homepageStore = useHomepageStore()
 
-// Map API icon names (Heroicons/Font Awesome style) to Bootstrap Icons
 const iconBootstrapMap: Record<string, string> = {
   'building-columns': 'bi-bank',
   'heart-pulse': 'bi-heart-pulse',
@@ -51,7 +51,6 @@ const iconBootstrapMap: Record<string, string> = {
   'shopping-cart': 'bi-cart',
 }
 
-// Map API icon_color hex to Bootstrap color names
 const iconColorMap: Record<string, string> = {
   '#6B7280': 'secondary',
   '#10B981': 'success',
@@ -62,21 +61,17 @@ const iconColorMap: Record<string, string> = {
   '#EC4899': 'danger',
 }
 
-// i18n-driven static fallback
 const industryKeys = ['banking', 'healthcare', 'government', 'education', 'business', 'ngo'] as const
 const industryIcons = ['bi-bank', 'bi-heart-pulse', 'bi-building', 'bi-mortarboard', 'bi-briefcase', 'bi-globe2'] as const
 const industryColors = ['primary', 'danger', 'info', 'success', 'warning', 'secondary'] as const
 
-// Re-fetch when locale changes — the Accept-Language header
-// in useGraphql picks up the new locale automatically
 watch(locale, () => {
   homepageStore.fetchIndustries(6)
 })
 
-// Prefer API data, fall back to i18n static
 const displayIndustries = computed(() => {
   if (homepageStore.industries.length > 0) {
-    return homepageStore.industries.slice(0, 6).map(ind => ({
+    return homepageStore.industries.slice(0, 6).map((ind) => ({
       title: ind.title,
       description: ind.short_description || ind.description || '',
       icon: iconBootstrapMap[ind.icon ?? ''] || 'bi-gear',

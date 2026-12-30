@@ -173,7 +173,7 @@ const company = useCompanyInfo()
 
 // SEO — single source of truth
 const contactTitle = 'Contact Us | Book a Discovery Call | Gamma Neutral Consulting'
-const contactDescription = 'Book a discovery call with Gamma Neutral Consulting. Tell us about your data and AI challenges — we will outline a practical path forward.'
+const contactDescription = 'Book a discovery call with Gamma Neutral Consulting. Tell us about your data and AI challenges, and we will outline a practical path forward.'
 useHead({
   title: contactTitle,
   meta: [
@@ -213,6 +213,38 @@ useHead({
    ================================ */
 .tracking-tight { letter-spacing: -0.02em; }
 .leading-relaxed { line-height: 1.6; }
+.reveal-fade-up,
+.reveal-fade-up-1,
+.reveal-fade-up-2,
+.reveal-fade-up-3,
+.reveal-fade-right {
+  opacity: 1;
+  animation: contactReveal 0.4s ease-out both;
+}
+
+@keyframes contactReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fade-up,
+  .reveal-fade-up-1,
+  .reveal-fade-up-2,
+  .reveal-fade-up-3,
+  .reveal-fade-right {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 .max-w-560 { max-width: 560px; }
 
 /* ================================
@@ -267,7 +299,7 @@ useHead({
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  color: #white;
+  color: #ffffff;
 }
 
 /* ================================

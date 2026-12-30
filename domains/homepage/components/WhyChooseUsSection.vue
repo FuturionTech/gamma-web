@@ -315,12 +315,15 @@ const benefits = computed(() => [
 }
 
 .benefit-stagger {
-  animation: fade-in-up 0.6s ease forwards;
-  opacity: 0;
-  transform: translateY(20px);
+  opacity: 1;
+  animation: fade-in-up 0.45s ease both;
 }
 
 @keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
@@ -342,6 +345,7 @@ const benefits = computed(() => [
   justify-content: center;
   gap: 0.5rem;
   width: auto;
+  min-height: 44px;
   height: auto;
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
   color: #ffffff !important;
