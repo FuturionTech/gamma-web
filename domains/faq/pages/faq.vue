@@ -1,88 +1,77 @@
 <template>
   <div class="faq-page">
     <!-- ========================================
-         HERO SECTION — Dark navy gradient
+         HERO SECTION: Architectural Dark Stage
          ======================================== -->
-    <section class="hero-gradient position-relative overflow-hidden hero-offset">
-      <!-- Ambient light effect -->
-      <div class="hero-glow-orb hero-glow-1"></div>
-      <div class="hero-glow-orb hero-glow-2"></div>
-      
-      <div class="container position-relative z-2 pt-5">
+    <section class="gn-hero-stage">
+      <div class="container py-3 py-lg-4">
         <div class="row">
           <div class="col-lg-8 mx-auto text-center">
             <!-- Breadcrumb -->
             <nav aria-label="breadcrumb" class="mb-4 reveal-fade-up">
-              <ol class="breadcrumb justify-content-center mb-0">
+              <ol class="breadcrumb gn-breadcrumb justify-content-center mb-0">
                 <li class="breadcrumb-item">
-                  <NuxtLink to="/" class="text-white text-opacity-60 text-decoration-none hover-white">
+                  <NuxtLink to="/">
                     {{ $t('breadcrumbs.home') }}
                   </NuxtLink>
                 </li>
-                <li class="breadcrumb-item active text-white fw-medium" aria-current="page">
+                <li class="breadcrumb-item active" aria-current="page">
                   {{ $t('breadcrumbs.faq') }}
                 </li>
               </ol>
             </nav>
- 
+
             <!-- Title -->
-            <h1 class="display-3 fw-bold text-white mb-4 tracking-tight reveal-fade-up-1">
+            <h1 class="display-3 fw-bold text-white mb-3 tracking-tight reveal-fade-up-1">
               {{ $t('faq.pageTitle') }}
             </h1>
- 
+
             <!-- Subtitle -->
-            <p class="fs-5 text-white text-opacity-80 mb-5 mx-auto leading-relaxed reveal-fade-up-2" style="max-width: 680px;">
+            <p class="fs-5 text-white text-opacity-75 mb-4 pb-1 mx-auto leading-relaxed reveal-fade-up-2" style="max-width: 660px;">
               {{ $t('faq.subtitle') }}
             </p>
- 
-            <!-- Search Bar — Glassmorphic -->
+
+            <!-- Command Search Bar -->
             <div class="mx-auto reveal-fade-up-3" style="max-width: 600px;">
-              <div class="glass-search-container p-2 rounded-pill shadow-xl">
-                <div class="position-relative d-flex align-items-center w-100">
-                  <i class="bi bi-search ms-4 text-white text-opacity-50"></i>
-                  <input
-                    v-model="searchQuery"
-                    type="text"
-                    class="form-control form-control-lg border-0 bg-transparent text-white ps-3 py-3 shadow-none reveal-search-input"
-                    :placeholder="$t('faq.searchPlaceholder')"
-                  />
-                  <button
-                    v-if="searchQuery"
-                    type="button"
-                    @click="searchQuery = ''"
-                    class="btn btn-link text-white text-opacity-75 border-0 shadow-none d-inline-flex align-items-center justify-content-center"
-                    style="width: 44px; height: 44px; min-width: 44px;"
-                    aria-label="Clear search"
-                  >
-                     <i class="bi bi-x-lg" aria-hidden="true"></i>
-                  </button>
-                </div>
+              <div class="search-bar-shell">
+                <i class="bi bi-search search-bar-icon" aria-hidden="true"></i>
+                <input
+                  v-model="searchQuery"
+                  type="text"
+                  class="search-bar-input"
+                  :placeholder="$t('faq.searchPlaceholder')"
+                  :aria-label="$t('faq.searchPlaceholder')"
+                />
+                <button
+                  v-if="searchQuery"
+                  type="button"
+                  @click="searchQuery = ''"
+                  class="search-clear-btn"
+                  aria-label="Clear search"
+                >
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
               </div>
             </div>
           </div>
         </div>
-      </div>
- 
-      <!-- Bottom wave/curve separator -->
-      <div class="hero-separator">
-        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <path d="M0 120L60 115C120 110 240 105 360 103.3C480 101.7 600 110.3 720 112.5C840 114.7 960 110.3 1080 103.3C1200 96.3 1320 86.7 1380 81.7L1440 76.7V120H0Z" fill="currentColor"></path>
-        </svg>
       </div>
     </section>
 
     <!-- ========================================
          FAQ CONTENT
          ======================================== -->
-    <section class="py-5 position-relative bg-white-to-gray">
-      <div class="container py-4 position-relative z-1">
-        <!-- Category Filter Pills -->
-        <div v-if="categories.length > 1" class="d-flex flex-wrap justify-content-center gap-3 mb-5 reveal-fade-up">
+    <section class="py-5 gn-band-alt position-relative">
+      <div class="container py-3 py-lg-4 position-relative z-1">
+        <!-- Category Filter Buttons (44px height, 8px radius) -->
+        <div v-if="categories.length > 1" class="d-flex flex-wrap justify-content-center gap-2 mb-5 reveal-fade-up">
           <button
             v-for="cat in categories"
             :key="cat"
+            type="button"
             class="filter-pill"
-            :class="{ 'active': activeCategory === cat }"
+            :class="{ active: activeCategory === cat }"
+            :aria-pressed="activeCategory === cat"
             @click="activeCategory = cat"
           >
             {{ cat === 'all' ? $t('faq.allCategories') : cat }}
@@ -93,11 +82,11 @@
           <div class="col-lg-9">
             <!-- Loading Shimmer -->
             <div v-if="faqStore.loading" class="faq-list">
-              <div v-for="n in 5" :key="n" class="glass-card-v2 p-4 rounded-4 mb-3 border-0">
+              <div v-for="n in 5" :key="n" class="gn-card-static p-4 mb-3">
                 <div class="d-flex align-items-center">
-                  <Shimmer width="44px" height="44px" radius="12px" class="me-3 flex-shrink-0" />
+                  <Shimmer width="36px" height="36px" radius="8px" class="me-3 flex-shrink-0" />
                   <div class="flex-grow-1">
-                    <Shimmer :width="`${70 + (n * 5) % 25}%`" height="1.25rem" pill />
+                    <Shimmer :width="`${68 + (n * 6) % 24}%`" height="1.25rem" radius="6px" />
                   </div>
                 </div>
               </div>
@@ -105,39 +94,40 @@
 
             <!-- Error State -->
             <div v-else-if="faqStore.error" class="text-center py-5">
-              <div class="glass-card-v3 rounded-5 p-5 mx-auto reveal-fade-up" style="max-width: 520px;">
-                <div class="error-icon-wrapper-v2 mx-auto mb-4">
-                  <i class="bi bi-cloud-slash"></i>
+              <div class="gn-card-static p-5 mx-auto reveal-fade-up" style="max-width: 520px;">
+                <div class="gn-icon-well mx-auto mb-4">
+                  <i class="bi bi-cloud-slash" aria-hidden="true"></i>
                 </div>
-                <h3 class="h4 fw-bold mb-3 tracking-tight">{{ $t('faq.errorTitle') }}</h3>
-                <p class="text-muted mb-4 leading-relaxed">{{ $t('faq.errorMessage') }}</p>
-                <button class="btn btn-primary-premium rounded-pill px-5 mx-auto" style="min-height: 44px;" @click="faqStore.fetchFaqs(20, locale)">
-                  <i class="bi bi-arrow-clockwise me-2"></i>{{ $t('faq.retry') }}
+                <h3 class="h4 fw-bold mb-2 faq-state-title">{{ $t('faq.errorTitle') }}</h3>
+                <p class="faq-state-copy mb-4">{{ $t('faq.errorMessage') }}</p>
+                <button type="button" class="gn-btn-primary gn-btn-sm mx-auto" @click="faqStore.fetchFaqs(20, locale)">
+                  <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                  <span>{{ $t('faq.retry') }}</span>
                 </button>
               </div>
             </div>
 
             <!-- No FAQs -->
             <div v-else-if="faqStore.faqs.length === 0" class="text-center py-5 reveal-fade-up">
-              <div class="glass-card-v3 rounded-5 p-5 mx-auto" style="max-width: 520px;">
-                  <div class="empty-icon-wrapper mx-auto mb-4">
-                    <i class="bi bi-chat-dots"></i>
-                  </div>
-                  <h3 class="h4 fw-bold mb-3 tracking-tight">{{ $t('faq.noFaqs') }}</h3>
+              <div class="gn-card-static p-5 mx-auto" style="max-width: 520px;">
+                <div class="gn-icon-well mx-auto mb-4">
+                  <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-0 faq-state-title">{{ $t('faq.noFaqs') }}</h3>
               </div>
             </div>
 
             <!-- No Search Results -->
             <div v-else-if="filteredFaqs.length === 0" class="text-center py-5 reveal-fade-up">
-              <div class="glass-card-v3 rounded-5 p-5 mx-auto" style="max-width: 520px;">
-                  <div class="empty-icon-wrapper mx-auto mb-4">
-                    <i class="bi bi-search"></i>
-                  </div>
-                  <h3 class="h4 fw-bold mb-3 tracking-tight">{{ $t('faq.noResults') }}</h3>
-                  <p class="text-muted mb-4">{{ $t('faq.noResultsSubtitle', 'Try adjusting your search or category filter.') }}</p>
-                  <button class="btn btn-outline-primary-premium rounded-pill px-5 py-3 mx-auto" @click="searchQuery = ''; activeCategory = 'all'">
-                    {{ $t('faq.clearSearch') }}
-                  </button>
+              <div class="gn-card-static p-5 mx-auto" style="max-width: 520px;">
+                <div class="gn-icon-well mx-auto mb-4">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-2 faq-state-title">{{ $t('faq.noResults') }}</h3>
+                <p class="faq-state-copy mb-4">{{ $t('faq.noResultsSubtitle', 'Try adjusting your search or category filter.') }}</p>
+                <button type="button" class="gn-btn-outline gn-btn-sm mx-auto" @click="searchQuery = ''; activeCategory = 'all'">
+                  {{ $t('faq.clearSearch') }}
+                </button>
               </div>
             </div>
 
@@ -146,42 +136,50 @@
               <div
                 v-for="(faq, index) in filteredFaqs"
                 :key="faq.id"
-                class="faq-item-v2 glass-card-v2 mb-3 rounded-4 overflow-hidden"
+                class="faq-item-v2 mb-3"
                 :class="{ 'faq-item-active': activeIndex === index }"
-                :style="{ '--delay': index * 0.05 + 's' }"
+                :style="{ '--delay': index * 0.04 + 's' }"
               >
                 <button
-                  class="faq-question-v2 d-flex align-items-center w-100 text-start p-4 border-0 bg-transparent transition-all"
+                  :id="`faq-question-${faq.id}`"
+                  type="button"
+                  class="faq-question-v2 d-flex align-items-center w-100 text-start border-0 bg-transparent"
                   @click="toggleQuestion(index)"
                   :aria-expanded="activeIndex === index"
                   :aria-controls="`faq-answer-${faq.id}`"
                 >
                   <span
-                    class="faq-index-badge me-3 flex-shrink-0"
-                    :class="activeIndex === index ? 'faq-index-active' : ''"
+                    class="faq-index-badge gn-mono-index me-3 flex-shrink-0"
+                    :class="{ 'faq-index-active': activeIndex === index }"
                   >
                     {{ String(index + 1).padStart(2, '0') }}
                   </span>
-                  <span class="fw-bold tracking-tight fs-5 flex-grow-1">{{ faq.question }}</span>
-                  <span class="faq-chevron ms-3" :class="{ 'rotated': activeIndex === index }">
-                    <i class="bi bi-plus-lg fs-5"></i>
+                  <span class="faq-question-text fw-semibold flex-grow-1">{{ faq.question }}</span>
+                  <span class="faq-chevron ms-3 flex-shrink-0" :class="{ rotated: activeIndex === index }" aria-hidden="true">
+                    <i class="bi bi-plus-lg"></i>
                   </span>
                 </button>
 
                 <div
                   :id="`faq-answer-${faq.id}`"
+                  role="region"
+                  :aria-labelledby="`faq-question-${faq.id}`"
+                  :aria-hidden="activeIndex !== index"
+                  :inert="activeIndex !== index ? true : undefined"
                   class="faq-answer-v2"
                   :class="{ 'faq-answer-open': activeIndex === index }"
                 >
-                  <div class="px-4 pb-4 ps-5 ms-4 border-top border-opacity-10 pt-4">
-                    <div class="text-muted leading-relaxed" v-html="sanitize(faq.answer || faq.content)"></div>
+                  <div class="faq-answer-wrap">
+                    <div class="faq-answer-inner">
+                      <div class="faq-answer-body" v-html="sanitize(faq.answer || faq.content)"></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Results Count -->
-            <p v-if="filteredFaqs.length > 0" class="text-muted small text-center mt-5 opacity-60">
+            <p v-if="filteredFaqs.length > 0" class="faq-results-count gn-mono-index text-center mt-4 mb-0">
               {{ $t('faq.showingCount', { count: filteredFaqs.length, total: faqStore.faqs.length }) }}
             </p>
           </div>
@@ -190,30 +188,28 @@
     </section>
 
     <!-- ========================================
-         CTA SECTION — Premium Dark Mode
+         CTA SECTION: Architectural Dark Stage
          ======================================== -->
-    <section class="cta-section-v2 overflow-hidden py-5">
-      <div class="container py-5 relative z-1">
-        <div class="cta-inner glass-card-dark p-5 rounded-5 text-center reveal-fade-up">
-          <div class="ambient-glow-cta"></div>
-          
-          <div class="relative z-1">
+    <section class="py-5 gn-band-page">
+      <div class="container py-3 py-lg-4">
+        <div class="gn-cta-stage p-4 p-md-5 text-center reveal-fade-up">
+          <div class="py-3 py-md-4 mx-auto" style="max-width: 760px;">
             <div class="cta-icon-box mb-4 mx-auto">
-              <i class="bi bi-chat-square-text text-white"></i>
+              <i class="bi bi-chat-square-text text-white" aria-hidden="true"></i>
             </div>
-            <h2 class="display-4 fw-bold text-white mb-4 tracking-tight px-md-5">
+            <h2 class="display-5 fw-bold text-white mb-3 tracking-tight">
               {{ $t('faq.sidebar.title') }}
             </h2>
-            <p class="fs-5 text-white text-opacity-70 mb-5 mx-auto px-md-5" style="max-width: 760px;">
+            <p class="fs-5 text-white text-opacity-75 mb-4 pb-1 mx-auto" style="max-width: 640px;">
               {{ $t('faq.sidebar.description') }}
             </p>
-            
-            <div class="d-flex flex-column flex-sm-row gap-4 justify-content-center align-items-center">
-              <NuxtLink to="/contact" class="btn btn-primary-premium btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg">
-                <i class="bi bi-calendar-check-fill me-2"></i>
-                {{ $t('faq.sidebar.button') }}
+
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
+              <NuxtLink to="/contact" class="gn-btn-primary px-4 px-sm-5">
+                <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                <span>{{ $t('faq.sidebar.button') }}</span>
               </NuxtLink>
-              <NuxtLink to="/services" class="btn btn-outline-light-premium btn-lg px-5 py-3 rounded-pill fw-bold">
+              <NuxtLink to="/services" class="gn-btn-ghost-light px-4 px-sm-5">
                 {{ $t('services.page.ctaSecondary') }}
               </NuxtLink>
             </div>
@@ -262,7 +258,6 @@ const toggleQuestion = (index) => {
   activeIndex.value = activeIndex.value === index ? null : index
 }
 
-// Extract unique categories from FAQ data
 const categories = computed(() => {
   const cats = faqStore.faqs
     .map((f) => f.category)
@@ -271,7 +266,6 @@ const categories = computed(() => {
   return unique.length > 0 ? ['all', ...unique] : []
 })
 
-// Filter FAQs by search query and category
 const filteredFaqs = computed(() => {
   let results = faqStore.faqs
 
@@ -291,7 +285,6 @@ const filteredFaqs = computed(() => {
   return results
 })
 
-// Reset state when filters change
 watch(searchQuery, () => {
   activeIndex.value = null
 })
@@ -300,7 +293,6 @@ watch(activeCategory, () => {
   activeIndex.value = null
 })
 
-// Re-fetch FAQs when locale changes
 watch(locale, (nextLocale) => {
   activeIndex.value = null
   searchQuery.value = ''
@@ -314,261 +306,258 @@ onMounted(() => {
 </script>
 
 <style scoped>
-/* ================================
-   COMMON TOKENS & UTILS
-   ================================ */
-.tracking-tight { letter-spacing: -0.02em; }
-.leading-relaxed { line-height: 1.7; }
-.opacity-60 { opacity: 0.6; }
-.shadow-xl { box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
-
-/* ================================
-   HERO STYLE
-   ================================ */
-.hero-offset {
-  margin-top: 80px;
+.tracking-tight {
+  letter-spacing: -0.025em;
 }
 
-.hero-gradient {
-  background: #0f172a;
-  min-height: 540px;
+.leading-relaxed {
+  line-height: 1.65;
+}
+
+/* Command Search Bar (48px, 8px architectural radius) */
+.search-bar-shell {
   display: flex;
   align-items: center;
-  padding-bottom: 8rem;
+  min-height: 48px;
+  height: 48px;
+  padding: 0 0.25rem 0 1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.hero-glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.4;
-  pointer-events: none;
-  z-index: 1;
+.search-bar-shell:focus-within {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
 }
 
-.hero-glow-1 {
-  width: 400px;
-  height: 400px;
-  background: rgba(124, 58, 237, 0.3);
-  top: -100px;
-  right: -50px;
+.search-bar-icon {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.95rem;
+  flex-shrink: 0;
 }
 
-.hero-glow-2 {
-  width: 300px;
-  height: 300px;
-  background: rgba(59, 130, 246, 0.2);
-  bottom: 0px;
-  left: -50px;
-}
-
-.glass-search-container {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.glass-search-container:focus-within {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(124, 58, 237, 0.5);
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
-  transform: scale(1.02);
-}
-
-.reveal-search-input::placeholder {
-  color: rgba(255, 255, 255, 0.4) !important;
-}
-
-.hero-separator {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
+.search-bar-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
   color: #ffffff;
-  line-height: 0;
+  font-size: 0.95rem;
+  padding: 0 0.75rem;
+  outline: 2px solid transparent;
 }
 
-[data-bs-theme="dark"] .hero-separator {
-  color: #0b0f19;
+.search-bar-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
 }
 
-.hover-white:hover {
-  color: #ffffff !important;
+.search-clear-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-/* ================================
-   FILTERS
-   ================================ */
+.search-clear-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.search-clear-btn:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: -2px;
+}
+
+/* Category Filter Buttons (44px, 8px radius, crisp contrast) */
 .filter-pill {
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  padding: 0.6rem 1.75rem;
-  border-radius: 100px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 8px;
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border-strong);
+  color: var(--gn-ink-muted);
   font-size: 0.875rem;
   font-weight: 600;
-  color: #64748b;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .filter-pill:hover {
-  transform: translateY(-2px);
-  background: #ffffff;
-  color: #1a1a2e;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  border-color: var(--gn-accent);
+  color: var(--gn-ink);
+  background: var(--gn-accent-soft-bg);
 }
 
 .filter-pill.active {
-  background: #7c3aed;
-  color: #ffffff;
-  border-color: #7c3aed;
-  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
-}
-
-[data-bs-theme="dark"] .filter-pill {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
-  color: #94a3b8;
-}
-
-[data-bs-theme="dark"] .filter-pill:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--gn-accent);
+  border-color: var(--gn-accent);
   color: #ffffff;
 }
 
-[data-bs-theme="dark"] .filter-pill.active {
-  background: #7c3aed;
-  color: #ffffff;
+.filter-pill:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
 }
 
-/* ================================
-   FAQ ITEMS V2
-   ================================ */
-.bg-white-to-gray {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-}
-
-[data-bs-theme="dark"] .bg-white-to-gray {
-  background: #0b0f19;
-}
-
+/* FAQ Accordion Rows (12px radius, explicit 1px border) */
 .faq-item-v2 {
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  opacity: 0;
-  transform: translateY(20px);
-  animation: reveal-faq 0.6s ease-out var(--delay) forwards;
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border);
+  border-radius: 12px;
+  box-shadow: var(--gn-shadow-card);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  opacity: 1;
+  animation: reveal-faq 0.4s ease-out var(--delay) both;
 }
 
 @keyframes reveal-faq {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.glass-card-v2 {
-  background: rgba(255, 255, 255, 0.8);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-  transition: all 0.3s ease;
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .faq-item-v2:hover {
-  transform: translateY(-4px);
-  border-color: rgba(124, 58, 237, 0.3) !important;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+  border-color: var(--gn-border-accent);
+  box-shadow: var(--gn-shadow-card-hover);
 }
 
 .faq-item-active {
-  border-color: rgba(124, 58, 237, 0.5) !important;
-  background: #ffffff;
+  border-color: var(--gn-accent) !important;
+  box-shadow: 0 8px 24px -8px rgba(124, 58, 237, 0.18);
+}
+
+.faq-question-v2 {
+  min-height: 68px;
+  padding: 1.15rem 1.35rem;
+  cursor: pointer;
+}
+
+.faq-question-v2:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: -2px;
+}
+
+.faq-question-text {
+  color: var(--gn-ink);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 
 .faq-index-badge {
-  width: 44px;
-  height: 44px;
-  display: flex;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #f1f5f9;
-  border-radius: 12px;
-  color: #7c3aed;
-  font-weight: 800;
-  font-size: 0.9rem;
-  transition: all 0.3s ease;
+  background: var(--gn-surface-alt);
+  border: 1px solid var(--gn-border);
+  color: var(--gn-accent-text);
+  font-size: 0.82rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .faq-index-active {
-  background: #7c3aed;
+  background: var(--gn-accent);
+  border-color: var(--gn-accent);
   color: #ffffff;
-  transform: scale(1.1);
 }
 
 .faq-chevron {
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  color: #94a3b8;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--gn-border);
+  background: var(--gn-surface-alt);
+  color: var(--gn-ink-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .faq-chevron.rotated {
-  transform: rotate(135deg);
-  color: #7c3aed;
+  transform: rotate(45deg);
+  color: #ffffff;
+  background: var(--gn-accent);
+  border-color: var(--gn-accent);
 }
 
 .faq-answer-v2 {
-  max-height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
   opacity: 0;
-  overflow: hidden;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: grid-template-rows 0.28s ease, opacity 0.22s ease;
 }
 
 .faq-answer-open {
-  max-height: 1000px;
+  grid-template-rows: 1fr;
   opacity: 1;
 }
 
-/* ================================
-   EMPTY & ERROR STATES
-   ================================ */
-.glass-card-v3 {
-  background: #ffffff;
-  border: 1px solid #eef2f6;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+.faq-answer-wrap {
+  min-height: 0;
+  overflow: hidden;
 }
 
-.error-icon-wrapper-v2 {
-  width: 80px;
-  height: 80px;
+.faq-answer-inner {
+  padding: 1rem 1.35rem 1.35rem 4.6rem;
+  border-top: 1px solid var(--gn-border);
+}
+
+.faq-answer-body {
+  color: var(--gn-ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.faq-answer-body :deep(p:last-child) {
+  margin-bottom: 0;
+}
+
+.faq-results-count {
+  font-size: 0.78rem;
+  color: var(--gn-ink-subtle);
+}
+
+.faq-state-title {
+  color: var(--gn-ink);
+}
+
+.faq-state-copy {
+  color: var(--gn-ink-muted);
+}
+
+.cta-icon-box {
+  width: 56px;
+  height: 56px;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-  font-size: 2.5rem;
-  border-radius: 20px;
-}
-
-.empty-icon-wrapper {
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(124, 58, 237, 0.1);
-  color: #7c3aed;
-  font-size: 2.5rem;
-  border-radius: 20px;
-}
-
-/* ================================
-   CTA PREMIUM
-   ================================ */
-.cta-section-v2 {
-  background: #ffffff;
-}
-
-.filter-pill,
-.faq-question-v2 {
-  min-height: 44px;
+  font-size: 1.5rem;
 }
 
 .reveal-fade-up,
@@ -590,7 +579,22 @@ onMounted(() => {
   }
 }
 
+@media (max-width: 767.98px) {
+  .display-3 {
+    font-size: 2.25rem;
+  }
+
+  .faq-question-v2 {
+    padding: 1rem;
+  }
+
+  .faq-answer-inner {
+    padding: 0.9rem 1rem 1.15rem 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .faq-item-v2,
   .reveal-fade-up,
   .reveal-fade-up-1,
   .reveal-fade-up-2,
@@ -599,96 +603,12 @@ onMounted(() => {
     opacity: 1 !important;
     transform: none !important;
   }
-}
 
-[data-bs-theme="dark"] .cta-section-v2 {
-  background: #0b0f19;
-}
-
-.cta-inner {
-  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-}
-
-.ambient-glow-cta {
-  position: absolute;
-  top: -20%;
-  right: -20%;
-  width: 60%;
-  height: 100%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, transparent 70%);
-  filter: blur(40px);
-}
-
-.cta-icon-box {
-  width: 72px;
-  height: 72px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-}
-
-.btn-primary-premium {
-  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
-  border: none;
-  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
-  color: #ffffff;
-}
-
-.btn-primary-premium:hover {
-  transform: scale(1.05);
-  box-shadow: 0 15px 30px rgba(124, 58, 237, 0.3);
-  color: #ffffff;
-}
-
-.btn-outline-light-premium {
-  background: transparent;
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.btn-outline-light-premium:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #ffffff;
-}
-
-/* ================================
-   DARK MODE OVERRIDES
-   ================================ */
-[data-bs-theme="dark"] .glass-card-v2 {
-  background: rgba(15, 23, 42, 0.6);
-  border-color: rgba(255, 255, 255, 0.06);
-}
-
-[data-bs-theme="dark"] .faq-item-active {
-  background: rgba(15, 23, 42, 0.9);
-  border-color: rgba(124, 58, 237, 0.5) !important;
-}
-
-[data-bs-theme="dark"] .faq-index-badge {
-  background: rgba(255, 255, 255, 0.05);
-  color: #c4b5fd;
-}
-
-[data-bs-theme="dark"] .glass-card-v3 {
-  background: rgba(15, 23, 42, 0.6);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-@media (max-width: 767px) {
-  .hero-offset { margin-top: 64px; }
-  .display-3 { font-size: 2.5rem; }
-  .cta-inner { padding: 3rem 1.5rem !important; }
-  .faq-question-v2 { padding: 1.25rem !important; }
+  .faq-chevron,
+  .faq-answer-v2,
+  .filter-pill,
+  .search-bar-shell {
+    transition: none !important;
+  }
 }
 </style>

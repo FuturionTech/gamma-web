@@ -118,11 +118,11 @@
   // About page
   // ========================================
   .capability-card {
-    background-color: var(--bs-body-bg) !important;
-    border-color: var(--bs-border-color) !important;
+    background-color: var(--gn-surface-card, #121827) !important;
+    border-color: var(--gn-border, rgba(255, 255, 255, 0.09)) !important;
 
     &:hover {
-      border-color: rgba(139, 92, 246, 0.3) !important;
+      border-color: var(--gn-border-accent, rgba(139, 92, 246, 0.45)) !important;
     }
   }
 

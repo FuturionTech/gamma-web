@@ -17,10 +17,11 @@
 </script>
 
 <style>
-/* Single root vertical scroll container — never set overflow-x: hidden on both html and body */
+/* Single root vertical scroll container: never set overflow-x: hidden on both html and body */
 html {
   overflow-x: clip;
   min-height: 100%;
+  background-color: #080b12;
 }
 
 body {
@@ -38,6 +39,10 @@ body {
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
+}
+
+.app-shell {
+  background-color: var(--gn-surface-page, #ffffff);
 }
 
 /* Page transition — smooth fade + subtle slide */

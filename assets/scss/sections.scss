@@ -13,7 +13,7 @@
 // Base section spacing (follows Around template patterns)
 section {
   position: relative;
-  overflow-x: hidden; // Prevent horizontal scroll issues
+  overflow-x: clip; // Clip horizontal overflow without creating a sticky-breaking scroll container
 }
 
 // Remove default margin between sections to prevent double spacing

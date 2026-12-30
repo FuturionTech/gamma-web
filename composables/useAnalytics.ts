@@ -194,21 +194,58 @@ export function useAnalytics(): AnalyticsReturn {
   }
 
   /**
-   * Track scroll depth using IntersectionObserver on sentinel elements.
-   * Creates invisible divs at 25%, 50%, 75%, 100% of page height.
-   * Sends a single scroll_depth event on page unload with the max depth reached.
-   * Returns a cleanup function to remove sentinels and observers on SPA navigation.
+   * Track scroll depth using passive scroll math (zero DOM sentinels).
+   * Never appends elements to document.body, preventing stray absolute nodes
+   * from inflating documentElement.scrollHeight below the footer during SPA navigation.
    */
   const trackScrollDepth = (path: string): { cleanup: () => void } => {
+    // Defensively clean up any legacy sentinel nodes if present
+    try {
+      document.querySelectorAll('[data-analytics-sentinel]').forEach((el) => el.remove())
+    } catch {
+      // Silently ignore
+    }
+
+    if (isAnalyticsDisabled) {
+      return { cleanup: () => {} }
+    }
+
     let maxDepth = 0
-    const sentinels: HTMLDivElement[] = []
-    let observer: IntersectionObserver | null = null
     let hasSent = false
+    let ticking = false
+    const depthMarks = [25, 50, 75, 100]
 
     const sendScrollDepth = () => {
       if (hasSent || maxDepth === 0) return
       hasSent = true
       trackEvent('scroll_depth', { max_depth: maxDepth, path })
+    }
+
+    const measureDepth = () => {
+      try {
+        const docHeight = Math.max(
+          document.documentElement.scrollHeight,
+          document.body.scrollHeight,
+          1,
+        )
+        const pct = ((window.scrollY + window.innerHeight) / docHeight) * 100
+        for (const mark of depthMarks) {
+          if (pct >= mark && mark > maxDepth) {
+            maxDepth = mark
+          }
+        }
+      } catch {
+        // Silently ignore
+      }
+    }
+
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        measureDepth()
+        ticking = false
+      })
     }
 
     const onBeforeUnload = () => sendScrollDepth()
@@ -219,65 +256,17 @@ export function useAnalytics(): AnalyticsReturn {
     }
 
     try {
-      const depthMarks = [25, 50, 75, 100]
-
-      // Place sentinels after a short delay so the DOM has settled
-      const placeSentinels = () => {
-        const docHeight = Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight,
-        )
-
-        observer = new IntersectionObserver(
-          (entries) => {
-            try {
-              for (const entry of entries) {
-                if (entry.isIntersecting) {
-                  const depth = Number(entry.target.getAttribute('data-depth'))
-                  if (depth > maxDepth) {
-                    maxDepth = depth
-                  }
-                }
-              }
-            } catch {
-              // Silently ignore
-            }
-          },
-          { threshold: 0 },
-        )
-
-        for (const depth of depthMarks) {
-          const sentinel = document.createElement('div')
-          sentinel.setAttribute('data-depth', String(depth))
-          sentinel.setAttribute('data-analytics-sentinel', 'true')
-          sentinel.style.cssText = 'position:absolute;left:0;width:1px;height:1px;pointer-events:none;opacity:0;'
-          sentinel.style.top = `${(depth / 100) * docHeight}px`
-          document.body.appendChild(sentinel)
-          sentinels.push(sentinel)
-          observer.observe(sentinel)
-        }
-      }
-
-      // Wait for DOM to settle before placing sentinels
-      setTimeout(placeSentinels, 500)
-
+      window.addEventListener('scroll', onScroll, { passive: true })
       window.addEventListener('beforeunload', onBeforeUnload)
       document.addEventListener('visibilitychange', onVisibilityChange)
     } catch {
-      // Silently ignore — analytics should never break the app
+      // Silently ignore: analytics must not impact the app
     }
 
     const cleanup = () => {
       try {
         sendScrollDepth()
-        if (observer) {
-          observer.disconnect()
-          observer = null
-        }
-        for (const sentinel of sentinels) {
-          sentinel.remove()
-        }
-        sentinels.length = 0
+        window.removeEventListener('scroll', onScroll)
         window.removeEventListener('beforeunload', onBeforeUnload)
         document.removeEventListener('visibilitychange', onVisibilityChange)
       } catch {
@@ -295,6 +284,10 @@ export function useAnalytics(): AnalyticsReturn {
    * Returns a cleanup function to stop tracking on SPA navigation.
    */
   const trackTimeOnPage = (path: string): { cleanup: () => void } => {
+    if (isAnalyticsDisabled) {
+      return { cleanup: () => {} }
+    }
+
     let totalMs = 0
     let startTime = Date.now()
     let isActive = true

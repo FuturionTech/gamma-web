@@ -116,8 +116,9 @@ const serviceNavItems = computed(() => [
 
 .footer-heading {
   color: #ffffff;
-  font-weight: 700;
-  font-size: 0.78rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-weight: 600;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 1rem;
@@ -184,13 +185,15 @@ const serviceNavItems = computed(() => [
 }
 
 .footer-email-link {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92) !important;
   text-decoration: none;
   font-size: 0.875rem;
+  font-weight: 500;
   min-height: 44px;
-  padding: 0 1rem 0 0.5rem;
-  border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0 0.9rem 0 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
 }
@@ -207,7 +210,7 @@ const serviceNavItems = computed(() => [
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: 6px;
   background: rgba(139, 92, 246, 0.22);
   color: #c4b5fd;
   font-size: 0.8rem;
@@ -231,11 +234,11 @@ const serviceNavItems = computed(() => [
   align-items: center;
   gap: 0.35rem;
   min-height: 40px;
-  padding: 0 1.25rem;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.06);
+  padding: 0 0.95rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.72) !important;
   font-size: 0.8rem;
   text-decoration: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -293,6 +296,10 @@ const serviceNavItems = computed(() => [
 }
 
 @media (max-width: 767.98px) {
+  .footer {
+    padding-bottom: max(5rem, calc(env(safe-area-inset-bottom, 0px) + 4.5rem));
+  }
+
   .footer-text {
     max-width: none;
   }

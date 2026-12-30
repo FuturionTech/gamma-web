@@ -1,28 +1,24 @@
 <template>
   <div class="service-detail-page">
     <!-- ========================================
-         HERO — Impactful headline with stats
+         HERO: Architectural Dark Stage
          ======================================== -->
-    <section class="hero-gradient position-relative overflow-hidden hero-offset">
-      <div class="hero-glow-orb hero-glow-1"></div>
-      <div class="hero-glow-orb hero-glow-2"></div>
-
-      <div class="container position-relative z-2 py-5">
-
-        <!-- Breadcrumb — at container level to align with navbar logo -->
+    <section class="gn-hero-stage service-detail-hero">
+      <div class="container py-3 py-lg-4">
+        <!-- Breadcrumb -->
         <nav aria-label="breadcrumb" class="mb-4">
-          <ol class="breadcrumb mb-0">
+          <ol class="breadcrumb gn-breadcrumb mb-0">
             <li class="breadcrumb-item">
-              <NuxtLink to="/" class="text-white text-opacity-75 text-decoration-none">
+              <NuxtLink to="/">
                 {{ $t('breadcrumbs.home') }}
               </NuxtLink>
             </li>
             <li class="breadcrumb-item">
-              <NuxtLink to="/services" class="text-white text-opacity-75 text-decoration-none">
+              <NuxtLink to="/services">
                 {{ $t('breadcrumbs.services') }}
               </NuxtLink>
             </li>
-            <li class="breadcrumb-item active text-white" aria-current="page">
+            <li class="breadcrumb-item active" aria-current="page">
               {{ detail?.name || slug }}
             </li>
           </ol>
@@ -30,9 +26,9 @@
 
         <div class="row align-items-center">
           <div class="col-lg-10">
-            <!-- Tagline pill -->
-            <div v-if="detail?.hero?.tagline" class="hero-tagline mb-3">
-              <i :class="`bi ${detail.icon || 'bi-stars'} me-2`"></i>
+            <!-- Tagline badge -->
+            <div v-if="detail?.hero?.tagline" class="gn-eyebrow-dark mb-3">
+              <i :class="`bi ${detail.icon || 'bi-cpu'}`" aria-hidden="true"></i>
               <span>{{ detail.hero.tagline }}</span>
             </div>
 
@@ -47,26 +43,26 @@
             </p>
 
             <!-- Dual CTAs -->
-            <div class="d-flex flex-column flex-sm-row gap-3 mb-5">
-              <NuxtLink to="/contact" class="btn btn-white btn-lg px-4 rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
-                <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>
-                {{ detail?.hero?.ctaPrimary || $t('services.details.ctaContact') }}
+            <div class="d-flex flex-column flex-sm-row gap-3 mb-2">
+              <NuxtLink to="/contact" class="gn-btn-light px-4">
+                <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                <span>{{ detail?.hero?.ctaPrimary || $t('services.details.ctaContact') }}</span>
               </NuxtLink>
-              <a href="#methodology" class="btn btn-outline-light btn-lg px-4 rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
-                <i class="bi bi-compass me-2" aria-hidden="true"></i>
-                {{ detail?.hero?.ctaSecondary || $t('services.details.viewApproach') }}
+              <a href="#methodology" class="gn-btn-ghost-light px-4">
+                <i class="bi bi-compass" aria-hidden="true"></i>
+                <span>{{ detail?.hero?.ctaSecondary || $t('services.details.viewApproach') }}</span>
               </a>
             </div>
 
             <!-- Stats Row -->
-            <div v-if="detail?.hero?.stats && detail.hero.stats.length" class="hero-stats row g-3 g-lg-4">
+            <div v-if="detail?.hero?.stats && detail.hero.stats.length" class="hero-stats row g-3 g-lg-4 mt-3">
               <div
                 v-for="(stat, i) in detail.hero.stats"
                 :key="i"
                 class="col-6 col-lg-3"
               >
                 <div class="stat-card">
-                  <div class="stat-value">{{ stat.value }}</div>
+                  <div class="stat-value gn-mono-index">{{ stat.value }}</div>
                   <div class="stat-label">{{ stat.label }}</div>
                 </div>
               </div>
@@ -78,47 +74,39 @@
 
     <!-- Loading State -->
     <template v-if="loading && !detail">
-      <section class="hero-gradient position-relative overflow-hidden hero-offset">
-        <div class="container position-relative z-2 py-5">
+      <section class="gn-hero-stage">
+        <div class="container py-3 py-lg-4">
           <nav aria-label="breadcrumb" class="mb-4">
-            <Shimmer width="200px" height="1.5rem" pill />
+            <Shimmer width="200px" height="1.25rem" radius="6px" />
           </nav>
           <div class="row align-items-center">
             <div class="col-lg-10">
-              <Shimmer width="150px" height="2rem" pill class="mb-3" />
-              <Shimmer width="60%" height="4rem" class="mb-3" />
-              <Shimmer width="80%" height="1.5rem" class="mb-4" />
-              <div class="d-flex gap-3 mb-5">
-                <Shimmer width="180px" height="3.5rem" radius="100px" />
-                <Shimmer width="180px" height="3.5rem" radius="100px" />
-              </div>
-              <div class="row g-3 g-lg-4">
-                <div v-for="n in 4" :key="n" class="col-6 col-lg-3">
-                  <div class="stat-card">
-                    <Shimmer width="60%" height="2.5rem" class="mb-2" />
-                    <Shimmer width="40%" height="1rem" />
-                  </div>
-                </div>
+              <Shimmer width="180px" height="1.75rem" radius="6px" class="mb-3" />
+              <Shimmer width="65%" height="3.5rem" radius="8px" class="mb-3" />
+              <Shimmer width="80%" height="1.5rem" radius="6px" class="mb-4" />
+              <div class="d-flex gap-3">
+                <Shimmer width="180px" height="48px" radius="8px" />
+                <Shimmer width="180px" height="48px" radius="8px" />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="py-5 bg-light">
-        <div class="container py-5">
-          <div class="row g-5 align-items-center">
+      <section class="py-5 gn-band-alt">
+        <div class="container py-4">
+          <div class="row g-5 align-items-start">
             <div class="col-lg-5">
-              <Shimmer width="120px" height="1rem" pill class="mb-2" />
-              <Shimmer width="80%" height="2.5rem" class="mb-4" />
-              <Shimmer width="100%" height="1.25rem" class="mb-2" />
-              <Shimmer width="90%" height="1.25rem" />
+              <Shimmer width="120px" height="1.5rem" radius="6px" class="mb-3" />
+              <Shimmer width="80%" height="2.25rem" radius="8px" class="mb-4" />
+              <Shimmer width="100%" height="1.15rem" radius="6px" class="mb-2" />
+              <Shimmer width="90%" height="1.15rem" radius="6px" />
             </div>
             <div class="col-lg-7">
               <div class="challenge-grid">
                 <div v-for="n in 3" :key="n" class="challenge-item">
-                  <Shimmer width="40px" height="2rem" class="me-3" />
-                  <Shimmer width="100%" height="1.5rem" />
+                  <Shimmer width="36px" height="2rem" radius="6px" />
+                  <Shimmer width="100%" height="1.5rem" radius="6px" />
                 </div>
               </div>
             </div>
@@ -128,30 +116,33 @@
     </template>
 
     <!-- Not Found State -->
-    <section v-else-if="!detail && !loading" class="py-5">
+    <section v-else-if="!detail && !loading" class="py-5 gn-band-page">
       <div class="container py-5 text-center">
-        <i class="bi bi-exclamation-circle text-warning" style="font-size: 3rem;"></i>
-        <h2 class="mt-3 mb-3">{{ $t('services.details.notFound') }}</h2>
-        <NuxtLink to="/services" class="btn btn-primary">
-          <i class="bi bi-arrow-left me-2"></i>{{ $t('services.details.backToServices') }}
+        <div class="gn-icon-well mx-auto mb-3">
+          <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+        </div>
+        <h2 class="mt-2 mb-3">{{ $t('services.details.notFound') }}</h2>
+        <NuxtLink to="/services" class="gn-btn-primary">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span>{{ $t('services.details.backToServices') }}</span>
         </NuxtLink>
       </div>
     </section>
 
     <template v-else-if="detail">
       <!-- ========================================
-           THE CHALLENGE — Problem narrative
+           THE CHALLENGE: Sticky Narrative + Ruled Points
            ======================================== -->
-      <section v-if="detail.challenge" class="py-5 bg-light">
+      <section v-if="detail.challenge" class="py-5 gn-band-alt">
         <div class="container py-4">
-          <div class="row g-5 align-items-center">
-            <div class="col-lg-5">
-              <div class="section-eyebrow text-danger mb-2">
-                <i class="bi bi-exclamation-diamond-fill me-2"></i>
-                {{ $t('services.details.sectionLabels.challenge') }}
+          <div class="row g-5 align-items-start">
+            <div class="col-lg-5 challenge-narrative">
+              <div class="gn-eyebrow mb-3">
+                <i class="bi bi-exclamation-diamond" aria-hidden="true"></i>
+                <span>{{ $t('services.details.sectionLabels.challenge') }}</span>
               </div>
-              <h2 class="h2 fw-bold mb-4">{{ detail.challenge.title }}</h2>
-              <p class="fs-5 text-muted mb-0">{{ detail.challenge.description }}</p>
+              <h2 class="h2 fw-bold mb-3 detail-section-heading">{{ detail.challenge.title }}</h2>
+              <p class="fs-6 detail-section-lead mb-0">{{ detail.challenge.description }}</p>
             </div>
             <div class="col-lg-7">
               <div class="challenge-grid">
@@ -160,8 +151,8 @@
                   :key="i"
                   class="challenge-item"
                 >
-                  <div class="challenge-number">{{ String(i + 1).padStart(2, '0') }}</div>
-                  <p class="mb-0">{{ point }}</p>
+                  <div class="challenge-number gn-mono-index">{{ String(i + 1).padStart(2, '0') }}</div>
+                  <p class="mb-0 challenge-text">{{ point }}</p>
                 </div>
               </div>
             </div>
@@ -170,19 +161,19 @@
       </section>
 
       <!-- ========================================
-           HOW WE DELIVER — Solution Overview
+           HOW WE DELIVER: Solution Overview
            ======================================== -->
-      <section class="py-5">
+      <section class="py-5 gn-band-page">
         <div class="container py-4">
           <div class="row">
             <div class="col-lg-10 mx-auto">
               <div class="section-header text-center mb-5">
-                <div class="section-eyebrow text-primary mb-2">
-                  <i class="bi bi-rocket-takeoff-fill me-2"></i>
-                  {{ $t('services.details.sectionLabels.solution') }}
+                <div class="gn-eyebrow mb-3">
+                  <i class="bi bi-rocket-takeoff" aria-hidden="true"></i>
+                  <span>{{ $t('services.details.sectionLabels.solution') }}</span>
                 </div>
-                <h2 class="h2 fw-bold mb-3">{{ detail.howWeDeliver.title }}</h2>
-                <p class="fs-5 text-muted mx-auto" style="max-width: 720px;">
+                <h2 class="h2 fw-bold mb-3 detail-section-heading">{{ detail.howWeDeliver.title }}</h2>
+                <p class="fs-6 detail-section-lead mx-auto" style="max-width: 720px;">
                   {{ detail.howWeDeliver.description }}
                 </p>
               </div>
@@ -193,8 +184,8 @@
                   class="col-md-6"
                 >
                   <div class="detail-item">
-                    <i class="bi bi-check-circle-fill detail-check me-3"></i>
-                    <span>{{ item }}</span>
+                    <i class="bi bi-check-circle-fill detail-check me-3" aria-hidden="true"></i>
+                    <span class="detail-item-text">{{ item }}</span>
                   </div>
                 </div>
               </div>
@@ -204,16 +195,16 @@
       </section>
 
       <!-- ========================================
-           CAPABILITIES MATRIX — Grouped services
+           CAPABILITIES MATRIX
            ======================================== -->
-      <section v-if="detail.capabilities" class="bg-light py-5">
+      <section v-if="detail.capabilities" class="py-5 gn-band-alt">
         <div class="container py-4">
           <div class="section-header text-center mb-5">
-            <div class="section-eyebrow text-info mb-2">
-              <i class="bi bi-grid-3x3-gap-fill me-2"></i>
-              {{ $t('services.details.sectionLabels.capabilities') }}
+            <div class="gn-eyebrow mb-3">
+              <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+              <span>{{ $t('services.details.sectionLabels.capabilities') }}</span>
             </div>
-            <h2 class="h2 fw-bold mb-3">{{ detail.capabilities.title }}</h2>
+            <h2 class="h2 fw-bold mb-3 detail-section-heading">{{ detail.capabilities.title }}</h2>
           </div>
           <div class="row g-4">
             <div
@@ -221,16 +212,16 @@
               :key="i"
               class="col-md-6 col-lg-4"
             >
-              <div class="capability-card">
+              <div class="capability-card gn-card">
                 <div class="capability-header">
-                  <div class="capability-icon">
-                    <i :class="`bi ${group.icon || 'bi-gear-fill'}`"></i>
+                  <div class="gn-icon-well gn-icon-well-sm">
+                    <i :class="`bi ${group.icon || 'bi-gear'}`" aria-hidden="true"></i>
                   </div>
                   <h4 class="capability-title">{{ group.name }}</h4>
                 </div>
                 <ul class="capability-list">
                   <li v-for="(item, j) in group.items" :key="j">
-                    <i class="bi bi-arrow-right-short"></i>
+                    <i class="bi bi-arrow-right-short" aria-hidden="true"></i>
                     <span>{{ item }}</span>
                   </li>
                 </ul>
@@ -241,19 +232,19 @@
       </section>
 
       <!-- ========================================
-           OUR APPROACH — Methodology timeline
+           OUR APPROACH: Methodology Timeline
            ======================================== -->
-      <section id="methodology" class="py-5">
+      <section id="methodology" class="py-5 gn-band-page">
         <div class="container py-4">
           <div class="row">
             <div class="col-lg-10 mx-auto">
               <div class="section-header text-center mb-5">
-                <div class="section-eyebrow text-success mb-2">
-                  <i class="bi bi-diagram-3-fill me-2"></i>
-                  {{ $t('services.details.sectionLabels.methodology') }}
+                <div class="gn-eyebrow mb-3">
+                  <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                  <span>{{ $t('services.details.sectionLabels.methodology') }}</span>
                 </div>
-                <h2 class="h2 fw-bold mb-3">{{ detail.ourApproach.title }}</h2>
-                <p class="fs-5 text-muted mx-auto" style="max-width: 720px;">
+                <h2 class="h2 fw-bold mb-3 detail-section-heading">{{ detail.ourApproach.title }}</h2>
+                <p class="fs-6 detail-section-lead mx-auto" style="max-width: 720px;">
                   {{ detail.ourApproach.description }}
                 </p>
               </div>
@@ -261,13 +252,13 @@
                 <div
                   v-for="(item, i) in detail.ourApproach.items"
                   :key="i"
-                  class="approach-step-item"
+                  class="approach-step-item gn-card"
                 >
-                  <div class="approach-number">{{ String(i + 1).padStart(2, '0') }}</div>
+                  <div class="approach-number gn-mono-index">{{ String(i + 1).padStart(2, '0') }}</div>
                   <div class="approach-content">
-                    <h5 v-if="typeof item === 'object'" class="fw-bold mb-2">{{ item.title }}</h5>
-                    <p v-if="typeof item === 'object'" class="mb-0 text-muted">{{ item.description }}</p>
-                    <div v-else class="fw-semibold">{{ item }}</div>
+                    <h5 v-if="typeof item === 'object'" class="fw-bold mb-2 detail-card-heading">{{ item.title }}</h5>
+                    <p v-if="typeof item === 'object'" class="mb-0 detail-card-copy">{{ item.description }}</p>
+                    <div v-else class="fw-semibold detail-card-heading">{{ item }}</div>
                   </div>
                 </div>
               </div>
@@ -277,17 +268,17 @@
       </section>
 
       <!-- ========================================
-           INDUSTRY APPLICATIONS — Vertical-specific
+           INDUSTRY APPLICATIONS
            ======================================== -->
-      <section v-if="detail.industryApplications" class="bg-light py-5">
+      <section v-if="detail.industryApplications" class="py-5 gn-band-alt">
         <div class="container py-4">
           <div class="section-header text-center mb-5">
-            <div class="section-eyebrow text-warning mb-2">
-              <i class="bi bi-building-fill me-2"></i>
-              {{ $t('services.details.sectionLabels.industries') }}
+            <div class="gn-eyebrow mb-3">
+              <i class="bi bi-building" aria-hidden="true"></i>
+              <span>{{ $t('services.details.sectionLabels.industries') }}</span>
             </div>
-            <h2 class="h2 fw-bold mb-3">{{ detail.industryApplications.title }}</h2>
-            <p class="fs-5 text-muted mx-auto" style="max-width: 720px;">
+            <h2 class="h2 fw-bold mb-3 detail-section-heading">{{ detail.industryApplications.title }}</h2>
+            <p class="fs-6 detail-section-lead mx-auto" style="max-width: 720px;">
               {{ detail.industryApplications.description }}
             </p>
           </div>
@@ -297,15 +288,15 @@
               :key="i"
               class="col-md-6 col-lg-4"
             >
-              <div class="industry-app-card">
-                <div class="industry-app-icon">
-                  <i :class="`bi ${industry.icon || 'bi-building'}`"></i>
+              <div class="industry-app-card gn-card">
+                <div class="gn-icon-well mb-3">
+                  <i :class="`bi ${industry.icon || 'bi-building'}`" aria-hidden="true"></i>
                 </div>
-                <h4 class="fw-bold mb-3">{{ industry.name }}</h4>
-                <p class="text-muted mb-4">{{ industry.description }}</p>
+                <h4 class="h5 fw-bold mb-2 detail-card-heading">{{ industry.name }}</h4>
+                <p class="detail-card-copy small mb-4">{{ industry.description }}</p>
                 <ul class="industry-usecase-list">
                   <li v-for="(useCase, j) in industry.useCases" :key="j">
-                    <i class="bi bi-check2-circle"></i>
+                    <i class="bi bi-check2" aria-hidden="true"></i>
                     <span>{{ useCase }}</span>
                   </li>
                 </ul>
@@ -316,29 +307,30 @@
       </section>
 
       <!-- ========================================
-           TECHNOLOGY STACK — Grouped tools
+           TECHNOLOGY STACK
            ======================================== -->
-      <section class="py-5">
+      <section class="py-5 gn-band-page">
         <div class="container py-4">
           <div class="row">
             <div class="col-lg-10 mx-auto">
               <div class="section-header text-center mb-5">
-                <div class="section-eyebrow text-primary mb-2">
-                  <i class="bi bi-tools me-2"></i>
-                  {{ $t('services.details.sectionLabels.techStack') }}
+                <div class="gn-eyebrow mb-3">
+                  <i class="bi bi-tools" aria-hidden="true"></i>
+                  <span>{{ $t('services.details.sectionLabels.techStack') }}</span>
                 </div>
-                <h2 class="h2 fw-bold mb-3">{{ detail.technologies.title }}</h2>
-                <p class="fs-5 text-muted mx-auto" style="max-width: 720px;">
+                <h2 class="h2 fw-bold mb-3 detail-section-heading">{{ detail.technologies.title }}</h2>
+                <p class="fs-6 detail-section-lead mx-auto" style="max-width: 720px;">
                   {{ detail.technologies.description }}
                 </p>
               </div>
-              <div class="d-flex flex-wrap justify-content-center gap-3">
+              <div class="d-flex flex-wrap justify-content-center gap-2">
                 <span
                   v-for="(item, i) in detail.technologies.items"
                   :key="i"
-                  class="tech-badge"
+                  class="gn-chip tech-badge"
                 >
-                  <i class="bi bi-gear-fill me-2"></i>{{ item }}
+                  <i class="bi bi-terminal" aria-hidden="true"></i>
+                  <span>{{ item }}</span>
                 </span>
               </div>
             </div>
@@ -347,19 +339,19 @@
       </section>
 
       <!-- ========================================
-           BUSINESS IMPACT — Results metrics
+           BUSINESS IMPACT
            ======================================== -->
-      <section class="bg-light py-5">
+      <section class="py-5 gn-band-alt">
         <div class="container py-4">
           <div class="row">
             <div class="col-lg-10 mx-auto">
               <div class="section-header text-center mb-5">
-                <div class="section-eyebrow text-danger mb-2">
-                  <i class="bi bi-graph-up-arrow me-2"></i>
-                  {{ $t('services.details.sectionLabels.impact') }}
+                <div class="gn-eyebrow mb-3">
+                  <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                  <span>{{ $t('services.details.sectionLabels.impact') }}</span>
                 </div>
-                <h2 class="h2 fw-bold mb-3">{{ detail.businessImpact.title }}</h2>
-                <p class="fs-5 text-muted mx-auto" style="max-width: 720px;">
+                <h2 class="h2 fw-bold mb-3 detail-section-heading">{{ detail.businessImpact.title }}</h2>
+                <p class="fs-6 detail-section-lead mx-auto" style="max-width: 720px;">
                   {{ detail.businessImpact.description }}
                 </p>
               </div>
@@ -369,9 +361,11 @@
                   :key="i"
                   class="col-md-6 col-lg-4"
                 >
-                  <div class="impact-card">
-                    <i :class="`bi ${impactIcons[i % impactIcons.length]} impact-icon`" aria-hidden="true"></i>
-                    <p class="mb-0">{{ item }}</p>
+                  <div class="impact-card gn-card">
+                    <div class="gn-icon-well gn-icon-well-sm mb-3">
+                      <i :class="`bi ${impactIcons[i % impactIcons.length]}`" aria-hidden="true"></i>
+                    </div>
+                    <p class="mb-0 detail-card-copy small">{{ item }}</p>
                   </div>
                 </div>
               </div>
@@ -381,18 +375,18 @@
       </section>
 
       <!-- ========================================
-           WHY CHOOSE US — Differentiators
+           WHY CHOOSE US: Differentiators
            ======================================== -->
-      <section v-if="detail.differentiators" class="py-5">
+      <section v-if="detail.differentiators" class="py-5 gn-band-page">
         <div class="container py-4">
           <div class="row">
             <div class="col-lg-10 mx-auto">
               <div class="section-header text-center mb-5">
-                <div class="section-eyebrow text-primary mb-2">
-                  <i class="bi bi-award-fill me-2"></i>
-                  {{ $t('services.details.sectionLabels.whyUs') }}
+                <div class="gn-eyebrow mb-3">
+                  <i class="bi bi-award" aria-hidden="true"></i>
+                  <span>{{ $t('services.details.sectionLabels.whyUs') }}</span>
                 </div>
-                <h2 class="h2 fw-bold mb-3">{{ detail.differentiators.title }}</h2>
+                <h2 class="h2 fw-bold mb-3 detail-section-heading">{{ detail.differentiators.title }}</h2>
               </div>
               <div class="row g-4">
                 <div
@@ -400,13 +394,13 @@
                   :key="i"
                   class="col-md-6"
                 >
-                  <div class="diff-card">
-                    <div class="diff-icon">
-                      <i :class="`bi ${diff.icon || 'bi-check-circle-fill'}`"></i>
+                  <div class="diff-card gn-card">
+                    <div class="gn-icon-well">
+                      <i :class="`bi ${diff.icon || 'bi-check-circle'}`" aria-hidden="true"></i>
                     </div>
                     <div class="diff-content">
-                      <h5 class="fw-bold mb-2">{{ diff.title }}</h5>
-                      <p class="text-muted mb-0">{{ diff.description }}</p>
+                      <h5 class="fw-bold mb-2 detail-card-heading">{{ diff.title }}</h5>
+                      <p class="detail-card-copy small mb-0">{{ diff.description }}</p>
                     </div>
                   </div>
                 </div>
@@ -417,25 +411,24 @@
       </section>
 
       <!-- ========================================
-           CLOSING CTA — Strong finish
+           CLOSING CTA: Architectural Dark Stage
            ======================================== -->
-      <section class="cta-gradient py-5 position-relative overflow-hidden">
-        <div class="cta-glow-orb"></div>
-        <div class="container position-relative z-2 py-4">
-          <div class="row">
-            <div class="col-lg-9 mx-auto text-center">
+      <section class="py-5 gn-band-alt">
+        <div class="container py-3 py-lg-4">
+          <div class="gn-cta-stage p-4 p-md-5 text-center">
+            <div class="py-3 py-md-4 mx-auto" style="max-width: 780px;">
               <h2 class="display-5 fw-bold text-white mb-3">{{ detail.closing.title }}</h2>
-              <p class="fs-5 text-white text-opacity-75 mb-4 mx-auto" style="max-width: 680px;">
+              <p class="fs-5 text-white text-opacity-75 mb-4 pb-1 mx-auto" style="max-width: 680px;">
                 {{ detail.closing.subtitle }}
               </p>
               <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
-                <NuxtLink to="/contact" class="btn btn-white btn-lg px-5 rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
-                  <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>
-                  {{ $t('services.details.ctaContact') }}
+                <NuxtLink to="/contact" class="gn-btn-primary px-4 px-sm-5">
+                  <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                  <span>{{ $t('services.details.ctaContact') }}</span>
                 </NuxtLink>
-                <NuxtLink to="/services" class="btn btn-outline-light btn-lg px-5 rounded-pill fw-semibold d-inline-flex align-items-center justify-content-center" style="min-height: 48px;">
-                  <i class="bi bi-grid-3x3-gap me-2" aria-hidden="true"></i>
-                  {{ $t('services.details.ctaLearnAll') }}
+                <NuxtLink to="/services" class="gn-btn-ghost-light px-4 px-sm-5">
+                  <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                  <span>{{ $t('services.details.ctaLearnAll') }}</span>
                 </NuxtLink>
               </div>
             </div>
@@ -537,248 +530,188 @@ useHead(() => {
 /* ========================================
    HERO
    ======================================== */
-.hero-offset {
-  margin-top: 80px;
-}
-
-.hero-gradient {
-  background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 40%, #16213e 70%, #0f3460 100%);
-  min-height: 520px;
-}
-
-.hero-glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.hero-glow-1 {
-  width: 500px;
-  height: 500px;
-  background: #8b5cf6;
-  top: -100px;
-  right: -100px;
-}
-
-.hero-glow-2 {
-  width: 400px;
-  height: 400px;
-  background: #3b82f6;
-  bottom: -150px;
-  left: -100px;
-}
-
-.hero-tagline {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 1rem;
-  background: rgba(139, 92, 246, 0.15);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  border-radius: 100px;
-  color: #c4b5fd;
-  font-size: 0.875rem;
-  font-weight: 500;
-  backdrop-filter: blur(10px);
+.service-detail-hero {
+  padding-bottom: 4.25rem;
 }
 
 .hero-headline {
-  font-size: clamp(2rem, 4.5vw, 3.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
 }
 
 .hero-subheadline {
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   line-height: 1.65;
   max-width: 660px;
 }
 
-.breadcrumb {
-  background: transparent;
-  padding: 0;
-}
-
-.breadcrumb-item + .breadcrumb-item::before {
-  color: rgba(255, 255, 255, 0.5);
-}
-
 /* Hero Stats */
-.hero-stats {
-  margin-top: 1rem;
-}
-
 .stat-card {
   padding: 1.25rem;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0.875rem;
-  backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
+  border-radius: 12px;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.stat-card:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(139, 92, 246, 0.4);
-  transform: translateY(-2px);
-}
-
 .stat-value {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 800;
-  color: #ffffff; /* fallback if background-clip: text not supported */
-  line-height: 1;
-  margin-bottom: 0.4rem;
-  background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
-  .stat-value {
-    background: none;
-    color: #ffffff;
-  }
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  color: #ffffff;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
 }
 
 .stat-label {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.75rem;
   font-weight: 500;
-  line-height: 1.35;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 /* ========================================
-   SECTION EYEBROWS / HEADERS
+   SECTION HEADERS & TYPOGRAPHY
    ======================================== */
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
 .section-header {
   max-width: 900px;
   margin: 0 auto;
 }
 
+.detail-section-heading {
+  color: var(--gn-ink);
+  letter-spacing: -0.025em;
+}
+
+.detail-section-lead {
+  color: var(--gn-ink-muted);
+  line-height: 1.65;
+}
+
+.detail-card-heading {
+  color: var(--gn-ink);
+  letter-spacing: -0.015em;
+}
+
+.detail-card-copy {
+  color: var(--gn-ink-muted);
+  line-height: 1.6;
+}
+
 /* ========================================
    CHALLENGE SECTION
    ======================================== */
+@media (min-width: 992px) {
+  .challenge-narrative {
+    position: sticky;
+    top: 108px;
+  }
+}
+
 .challenge-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
+  gap: 0.875rem;
 }
 
 .challenge-item {
   display: flex;
   align-items: flex-start;
-  gap: 1.25rem;
-  padding: 1.25rem 1.5rem;
-  background: var(--bs-body-bg, #ffffff);
-  border-left: 4px solid #dc2626;
-  border-radius: 0.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  gap: 1.15rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border);
+  border-left: 3px solid var(--gn-accent);
+  border-radius: 12px;
+  box-shadow: var(--gn-shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .challenge-item:hover {
-  transform: translateX(4px);
-  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.1);
+  border-color: var(--gn-border-accent);
+  border-left-color: var(--gn-accent);
+  box-shadow: var(--gn-shadow-card-hover);
+  transform: translateY(-2px);
 }
 
 .challenge-number {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #dc2626;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  color: var(--gn-accent-text);
+  background: var(--gn-accent-soft-bg);
+  border: 1px solid var(--gn-accent-soft-border);
+  border-radius: 6px;
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  opacity: 0.6;
+}
+
+.challenge-text {
+  color: var(--gn-ink);
+  line-height: 1.6;
 }
 
 /* ========================================
-   HOW WE DELIVER — Detail items
+   HOW WE DELIVER: Detail items
    ======================================== */
 .detail-item {
   display: flex;
   align-items: flex-start;
-  padding: 1.125rem 1.25rem;
-  background: var(--bs-body-bg, #ffffff);
-  border: 1px solid var(--bs-border-color, #e5e7eb);
-  border-radius: 0.75rem;
-  transition: all 0.3s ease;
+  padding: 1.1rem 1.25rem;
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border);
+  border-radius: 12px;
+  box-shadow: var(--gn-shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   height: 100%;
 }
 
 .detail-item:hover {
-  border-color: rgba(139, 92, 246, 0.3);
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.08);
+  border-color: var(--gn-border-accent);
+  box-shadow: var(--gn-shadow-card-hover);
   transform: translateY(-2px);
 }
 
 .detail-check {
-  color: #8b5cf6;
-  font-size: 1.25rem;
+  color: var(--gn-accent-text);
+  font-size: 1.1rem;
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+.detail-item-text {
+  color: var(--gn-ink);
+  line-height: 1.55;
 }
 
 /* ========================================
    CAPABILITIES MATRIX
    ======================================== */
 .capability-card {
-  padding: 1.75rem;
-  background: var(--bs-body-bg, #ffffff);
-  border: 1px solid var(--bs-border-color, #e5e7eb);
-  border-radius: 1rem;
+  padding: 1.5rem;
   height: 100%;
-  transition: all 0.3s ease;
-}
-
-.capability-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(14, 165, 233, 0.1);
-  border-color: rgba(14, 165, 233, 0.3);
 }
 
 .capability-header {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--bs-border-color, #e5e7eb);
-}
-
-.capability-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: rgba(14, 165, 233, 0.1);
-  color: #0ea5e9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  flex-shrink: 0;
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--gn-border);
 }
 
 .capability-title {
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--bs-heading-color, #1f2937);
+  color: var(--gn-ink);
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
@@ -791,14 +724,14 @@ useHead(() => {
 .capability-list li {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
-  padding: 0.45rem 0;
+  gap: 0.45rem;
+  padding: 0.4rem 0;
   font-size: 0.9rem;
-  color: var(--bs-body-color);
+  color: var(--gn-ink-muted);
 }
 
 .capability-list i {
-  color: #0ea5e9;
+  color: var(--gn-accent-text);
   font-size: 1rem;
   flex-shrink: 0;
   line-height: 1.4;
@@ -810,37 +743,30 @@ useHead(() => {
 .approach-timeline {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  max-width: 820px;
+  gap: 0.875rem;
+  max-width: 840px;
   margin: 0 auto;
-  position: relative;
 }
 
 .approach-step-item {
   display: flex;
   align-items: flex-start;
-  gap: 1.5rem;
-  padding: 1.5rem 1.75rem;
-  background: var(--bs-body-bg, #ffffff);
-  border: 1px solid var(--bs-border-color, #e5e7eb);
-  border-radius: 1rem;
-  transition: all 0.3s ease;
-}
-
-.approach-step-item:hover {
-  transform: translateX(6px);
-  border-color: rgba(16, 185, 129, 0.3);
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08);
+  gap: 1.25rem;
+  padding: 1.4rem 1.6rem;
 }
 
 .approach-number {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #10b981;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  color: var(--gn-accent-text);
+  background: var(--gn-accent-soft-bg);
+  border: 1px solid var(--gn-accent-soft-border);
+  border-radius: 8px;
+  min-width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  line-height: 1.1;
-  min-width: 3rem;
 }
 
 .approach-content {
@@ -851,47 +777,26 @@ useHead(() => {
    INDUSTRY APPLICATIONS
    ======================================== */
 .industry-app-card {
-  padding: 2rem;
-  background: var(--bs-body-bg, #ffffff);
-  border: 1px solid var(--bs-border-color, #e5e7eb);
-  border-radius: 1rem;
+  padding: 1.6rem;
   height: 100%;
-  transition: all 0.3s ease;
-}
-
-.industry-app-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(217, 119, 6, 0.1);
-  border-color: rgba(217, 119, 6, 0.25);
-}
-
-.industry-app-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(217, 119, 6, 0.1), rgba(245, 158, 11, 0.15));
-  color: #d97706;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  margin-bottom: 1.25rem;
+  flex-direction: column;
 }
 
 .industry-usecase-list {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: auto 0 0;
 }
 
 .industry-usecase-list li {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.55rem 0;
-  font-size: 0.9rem;
-  color: var(--bs-body-color);
-  border-top: 1px solid var(--bs-border-color, #e5e7eb);
+  gap: 0.55rem;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  color: var(--gn-ink-muted);
+  border-top: 1px solid var(--gn-border);
 }
 
 .industry-usecase-list li:first-child {
@@ -900,65 +805,35 @@ useHead(() => {
 }
 
 .industry-usecase-list i {
-  color: #d97706;
-  font-size: 1.1rem;
+  color: var(--gn-accent-text);
+  font-size: 1rem;
   flex-shrink: 0;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 /* ========================================
-   TECHNOLOGY BADGES
+   TECHNOLOGY STACK
    ======================================== */
 .tech-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.65rem 1.25rem;
-  background: var(--bs-body-bg, #ffffff);
-  border: 1px solid var(--bs-border-color, #e5e7eb);
-  border-radius: 100px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--bs-body-color);
-  transition: all 0.3s ease;
-}
-
-.tech-badge:hover {
-  border-color: rgba(245, 158, 11, 0.4);
-  background: rgba(245, 158, 11, 0.05);
-  transform: translateY(-2px);
+  color: var(--gn-ink);
 }
 
 .tech-badge i {
-  color: #f59e0b;
+  color: var(--gn-accent-text);
+  font-size: 0.8rem;
 }
 
 /* ========================================
    IMPACT CARDS
    ======================================== */
 .impact-card {
-  padding: 1.75rem;
-  background: var(--bs-body-bg, #ffffff);
-  border: 1px solid var(--bs-border-color, #e5e7eb);
-  border-radius: 1rem;
+  padding: 1.5rem;
   text-align: center;
-  transition: all 0.3s ease;
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-
-.impact-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(220, 38, 38, 0.25);
-  box-shadow: 0 12px 32px rgba(220, 38, 38, 0.08);
-}
-
-.impact-icon {
-  color: #dc2626;
-  font-size: 1.75rem;
-  margin-bottom: 0.75rem;
 }
 
 /* ========================================
@@ -967,32 +842,9 @@ useHead(() => {
 .diff-card {
   display: flex;
   align-items: flex-start;
-  gap: 1.25rem;
-  padding: 1.75rem;
-  background: var(--bs-body-bg, #ffffff);
-  border: 1px solid var(--bs-border-color, #e5e7eb);
-  border-radius: 1rem;
+  gap: 1.15rem;
+  padding: 1.5rem;
   height: 100%;
-  transition: all 0.3s ease;
-}
-
-.diff-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(139, 92, 246, 0.3);
-  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.1);
-}
-
-.diff-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-  flex-shrink: 0;
 }
 
 .diff-content {
@@ -1000,141 +852,22 @@ useHead(() => {
 }
 
 /* ========================================
-   CLOSING CTA
-   ======================================== */
-.cta-gradient {
-  background: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 40%, #16213e 100%);
-  position: relative;
-}
-
-.cta-glow-orb {
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  filter: blur(80px);
-  pointer-events: none;
-}
-
-.btn-white {
-  background: #ffffff;
-  color: #1a1a2e;
-  border: none;
-  transition: all 0.3s ease;
-}
-
-.btn-white:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-  background: #ffffff;
-  color: #0f3460;
-}
-
-.btn-outline-light {
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  color: #ffffff;
-  background: transparent;
-  transition: all 0.3s ease;
-}
-
-.btn-outline-light:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: #ffffff;
-  transform: translateY(-2px);
-  color: #ffffff;
-}
-
-/* ========================================
-   DARK MODE
-   ======================================== */
-[data-bs-theme="dark"] .bg-light {
-  background-color: rgba(255, 255, 255, 0.03) !important;
-}
-
-[data-bs-theme="dark"] .detail-item,
-[data-bs-theme="dark"] .capability-card,
-[data-bs-theme="dark"] .approach-step-item,
-[data-bs-theme="dark"] .industry-app-card,
-[data-bs-theme="dark"] .tech-badge,
-[data-bs-theme="dark"] .impact-card,
-[data-bs-theme="dark"] .diff-card,
-[data-bs-theme="dark"] .challenge-item {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
-}
-
-/* Preserve challenge item left-border accent color in dark mode */
-[data-bs-theme="dark"] .challenge-item {
-  border-left-color: rgba(220, 38, 38, 0.7) !important;
-}
-
-/* Strengthen hover shadow in dark mode for visibility */
-[data-bs-theme="dark"] .approach-step-item:hover {
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18) !important;
-}
-
-[data-bs-theme="dark"] .text-muted {
-  color: rgba(255, 255, 255, 0.65) !important;
-}
-
-[data-bs-theme="dark"] .capability-title,
-[data-bs-theme="dark"] .industry-app-card h4,
-[data-bs-theme="dark"] .diff-card h5,
-[data-bs-theme="dark"] .approach-content h5 {
-  color: #ffffff !important;
-}
-
-[data-bs-theme="dark"] .capability-header {
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
-[data-bs-theme="dark"] .industry-usecase-list li {
-  border-top-color: rgba(255, 255, 255, 0.08);
-}
-
-/* ========================================
    RESPONSIVE
    ======================================== */
 @media (max-width: 991.98px) {
-  /* Add divider between narrative and pain points on tablet/mobile */
   .challenge-grid {
-    padding-top: 1.5rem;
-    margin-top: 0.5rem;
-    border-top: 1px solid var(--bs-border-color, #e5e7eb);
+    padding-top: 1rem;
   }
-}
-
-[data-bs-theme="dark"] .challenge-grid {
-  border-top-color: rgba(255, 255, 255, 0.08);
 }
 
 @media (max-width: 767.98px) {
-  .hero-offset {
-    margin-top: 64px;
-  }
-
-  .hero-gradient {
-    min-height: auto;
-  }
-
   .hero-headline {
-    font-size: 1.875rem;
+    font-size: 1.95rem;
   }
 
   .approach-step-item {
     flex-direction: column;
-    text-align: left;
-    gap: 0.5rem;
-  }
-
-  /* Disable horizontal-shift hovers on touch devices (prevents horizontal overflow) */
-  .approach-step-item:hover,
-  .challenge-item:hover {
-    transform: none;
+    gap: 0.75rem;
   }
 
   .diff-card {
@@ -1142,22 +875,15 @@ useHead(() => {
   }
 }
 
-/* ========================================
-   ACCESSIBILITY
-   ======================================== */
 @media (prefers-reduced-motion: reduce) {
   .detail-item,
-  .capability-card,
-  .approach-step-item,
-  .industry-app-card,
-  .tech-badge,
-  .impact-card,
-  .diff-card,
-  .challenge-item,
-  .stat-card,
-  .btn-white,
-  .btn-outline-light {
+  .challenge-item {
     transition: none !important;
+  }
+
+  .detail-item:hover,
+  .challenge-item:hover {
+    transform: none !important;
   }
 }
 </style>

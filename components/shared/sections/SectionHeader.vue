@@ -2,7 +2,7 @@
   <div class="section-header text-center mb-5">
     <!-- Optional Badge/Tag -->
     <div v-if="badge" class="mb-3">
-      <span class="badge bg-primary bg-opacity-10 text-primary px-4 py-2 rounded-pill">
+      <span class="gn-eyebrow">
         {{ badge }}
       </span>
     </div>
@@ -108,11 +108,12 @@ const subtitleClass = computed(() => {
 .section-header h4,
 .section-header h5,
 .section-header h6 {
-  color: var(--bs-heading-color, #212529) !important;
+  color: var(--gn-ink) !important;
+  letter-spacing: -0.025em;
 }
 
 .section-header .text-muted {
-  color: rgba(108, 117, 125, 1) !important; /* Bootstrap gray-600 */
+  color: var(--gn-ink-muted) !important;
 }
 
 /* Dark mode overrides */
@@ -122,10 +123,16 @@ const subtitleClass = computed(() => {
 [data-bs-theme="dark"] .section-header h4,
 [data-bs-theme="dark"] .section-header h5,
 [data-bs-theme="dark"] .section-header h6 {
-  color: #ffffff !important;
+  color: #f8fafc !important;
 }
 
 [data-bs-theme="dark"] .section-header .text-muted {
-  color: rgba(255, 255, 255, 0.75) !important;
+  color: #94a3b8 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-header {
+    animation: none !important;
+  }
 }
 </style>

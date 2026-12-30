@@ -4,8 +4,8 @@
       <!-- Loading State -->
       <div v-if="homepageStore.loadingServices" class="row g-4">
         <div class="col-lg-4 col-md-6" v-for="n in 6" :key="n">
-          <div class="card h-100 p-4 rounded-4 border-0 shadow-sm shimmer-card">
-            <Shimmer width="56px" height="56px" radius="1rem" class="mb-4" />
+          <div class="gn-card-static h-100 p-4">
+            <Shimmer width="48px" height="48px" radius="10px" class="mb-4" />
             <Shimmer width="70%" height="1.5rem" pill class="mb-3" />
             <Shimmer width="100%" height="0.875rem" pill class="mb-2" />
             <Shimmer width="90%" height="0.875rem" pill class="mb-2" />
@@ -33,9 +33,9 @@
 
       <!-- CTA -->
       <div class="text-center mt-5">
-        <NuxtLink to="/services" class="btn btn-primary btn-lg px-5 rounded-pill fw-semibold view-all-btn">
+        <NuxtLink to="/services" class="gn-btn-primary px-5 view-all-btn">
           <span>{{ t('services.viewAll') }}</span>
-          <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </NuxtLink>
       </div>
     </div>
@@ -104,18 +104,5 @@ const displayServices = computed(() => {
 <style scoped>
 .view-all-btn {
   min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #7c3aed;
-  border: none;
-  color: #ffffff;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.view-all-btn:hover {
-  background-color: #6d28d9;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.35);
 }
 </style>

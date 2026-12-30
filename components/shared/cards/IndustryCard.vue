@@ -2,41 +2,44 @@
   <NuxtLink
     v-if="link"
     :to="link"
-    class="industry-card industry-card-linkable card h-100 p-4 rounded-4 shadow-sm text-decoration-none"
+    class="industry-card industry-card-linkable h-100 text-decoration-none"
   >
     <div class="d-flex flex-column h-100">
-      <div class="industry-icon-wrapper mb-3" :class="iconBgClass">
-        <i v-if="icon" :class="`${icon} ${iconColorClass}`" aria-hidden="true"></i>
-        <component v-else-if="svgIcon" :is="svgIcon" />
+      <div class="d-flex align-items-start justify-content-between mb-3">
+        <div class="industry-icon-wrapper">
+          <i v-if="icon" :class="icon" aria-hidden="true"></i>
+          <component v-else-if="svgIcon" :is="svgIcon" />
+        </div>
+        <i class="bi bi-arrow-up-right industry-corner-arrow" aria-hidden="true"></i>
       </div>
 
-      <h4 class="h5 fw-bold mb-3 industry-title">{{ title }}</h4>
-      <p class="text-muted mb-4">{{ description }}</p>
+      <h4 class="h5 fw-bold mb-2 industry-title">{{ title }}</h4>
+      <p class="industry-desc mb-4">{{ description }}</p>
 
-      <span class="industry-link-label fw-semibold d-inline-flex align-items-center mt-auto">
-        <span>{{ linkText || $t('industries.exploreLabel') }}</span>
-        <i class="bi bi-arrow-right ms-2 industry-arrow" aria-hidden="true"></i>
-      </span>
+      <div class="industry-footer mt-auto pt-3">
+        <span class="industry-link-label fw-semibold d-inline-flex align-items-center">
+          <span>{{ linkText || $t('industries.exploreLabel') }}</span>
+          <i class="bi bi-arrow-right ms-2 industry-arrow" aria-hidden="true"></i>
+        </span>
+      </div>
     </div>
   </NuxtLink>
 
-  <div v-else class="industry-card card h-100 p-4 rounded-4 shadow-sm">
+  <div v-else class="industry-card h-100">
     <div class="d-flex flex-column h-100">
-      <div class="industry-icon-wrapper mb-3" :class="iconBgClass">
-        <i v-if="icon" :class="`${icon} ${iconColorClass}`" aria-hidden="true"></i>
+      <div class="industry-icon-wrapper mb-3">
+        <i v-if="icon" :class="icon" aria-hidden="true"></i>
         <component v-else-if="svgIcon" :is="svgIcon" />
       </div>
 
-      <h4 class="h5 fw-bold mb-3 industry-title">{{ title }}</h4>
-      <p class="text-muted mb-0">{{ description }}</p>
+      <h4 class="h5 fw-bold mb-2 industry-title">{{ title }}</h4>
+      <p class="industry-desc mb-0">{{ description }}</p>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
-
-const props = defineProps({
+defineProps({
   title: {
     type: String,
     required: true,
@@ -68,15 +71,16 @@ const props = defineProps({
       ['primary', 'success', 'warning', 'danger', 'info', 'secondary', 'dark'].includes(value),
   },
 })
-
-const iconBgClass = computed(() => `bg-${props.iconColor} bg-opacity-10`)
-const iconColorClass = computed(() => `text-${props.iconColor}`)
 </script>
 
 <style scoped>
 .industry-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  border: 1px solid #e2e8f0;
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--gn-shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   cursor: default;
   display: flex;
   flex-direction: column;
@@ -87,34 +91,61 @@ const iconColorClass = computed(() => `text-${props.iconColor}`)
 }
 
 .industry-card-linkable:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08) !important;
-  border-color: rgba(124, 58, 237, 0.35);
+  transform: translateY(-2px);
+  box-shadow: var(--gn-shadow-card-hover);
+  border-color: var(--gn-border-accent);
 }
 
 .industry-title {
-  color: var(--bs-heading-color, #0f172a);
+  color: var(--gn-ink);
+  letter-spacing: -0.02em;
+}
+
+.industry-desc {
+  color: var(--gn-ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
 .industry-icon-wrapper {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--gn-accent-soft-bg);
+  border: 1px solid var(--gn-accent-soft-border);
+  color: var(--gn-accent-text);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   flex-shrink: 0;
-  transition: transform 0.25s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .industry-card-linkable:hover .industry-icon-wrapper {
-  transform: scale(1.06);
+  background: var(--gn-accent);
+  border-color: var(--gn-accent);
+  color: #ffffff;
+}
+
+.industry-corner-arrow {
+  font-size: 0.95rem;
+  color: var(--gn-ink-subtle);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.industry-card-linkable:hover .industry-corner-arrow {
+  color: var(--gn-accent-text);
+  transform: translate(2px, -2px);
+}
+
+.industry-footer {
+  border-top: 1px solid var(--gn-border);
 }
 
 .industry-link-label {
-  color: #7c3aed;
-  font-size: 0.875rem;
+  color: var(--gn-accent-text);
+  font-size: 0.84rem;
   min-height: 24px;
 }
 
@@ -123,29 +154,7 @@ const iconColorClass = computed(() => `text-${props.iconColor}`)
 }
 
 .industry-card-linkable:hover .industry-arrow {
-  transform: translateX(4px);
-}
-
-[data-bs-theme="dark"] .industry-card {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.09) !important;
-}
-
-[data-bs-theme="dark"] .industry-card-linkable:hover {
-  box-shadow: 0 15px 30px rgba(139, 92, 246, 0.16) !important;
-  border-color: rgba(139, 92, 246, 0.45) !important;
-}
-
-[data-bs-theme="dark"] .industry-title {
-  color: #ffffff !important;
-}
-
-[data-bs-theme="dark"] .industry-card .text-muted {
-  color: rgba(255, 255, 255, 0.74) !important;
-}
-
-[data-bs-theme="dark"] .industry-link-label {
-  color: #a78bfa;
+  transform: translateX(3px);
 }
 
 .industry-card:focus-visible {
@@ -156,8 +165,13 @@ const iconColorClass = computed(() => `text-${props.iconColor}`)
 @media (prefers-reduced-motion: reduce) {
   .industry-card,
   .industry-icon-wrapper,
+  .industry-corner-arrow,
   .industry-arrow {
     transition: none !important;
+  }
+
+  .industry-card-linkable:hover {
+    transform: none !important;
   }
 }
 </style>

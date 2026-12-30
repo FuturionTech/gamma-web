@@ -531,13 +531,16 @@ const handleSubmit = async () => {
 }
 
 .btn-primary-premium {
-  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
-  border: none;
+  background: var(--gn-accent, #7c3aed);
+  border: 1px solid var(--gn-accent, #7c3aed);
+  border-radius: 8px !important;
   color: #ffffff;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary-premium:hover:not(:disabled) {
+  background: var(--gn-accent-hover, #6d28d9);
+  border-color: var(--gn-accent-hover, #6d28d9);
   transform: translateY(-1px);
   box-shadow: 0 10px 20px rgba(124, 58, 237, 0.25) !important;
   color: #ffffff;

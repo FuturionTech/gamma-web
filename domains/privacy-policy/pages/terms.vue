@@ -1,18 +1,16 @@
 <template>
   <div class="privacy-page">
     <!-- Hero Section -->
-    <section class="hero-section">
-      <div class="hero-gradient py-5">
-        <div class="container" style="padding-top: 80px;">
-          <nav aria-label="breadcrumb" class="mb-3">
-            <ol class="breadcrumb">
-              <li class="breadcrumb-item"><NuxtLink to="/" class="text-white text-opacity-75">{{ $t('breadcrumbs.home') }}</NuxtLink></li>
-              <li class="breadcrumb-item active text-white">{{ $t('terms.breadcrumb') }}</li>
-            </ol>
-          </nav>
-          <h1 class="display-4 fw-bold text-white">{{ $t('terms.pageTitle') }}</h1>
-          <p class="text-white text-opacity-75 lead mb-0">{{ $t('terms.effectiveDate') }}</p>
-        </div>
+    <section class="gn-hero-stage legal-hero">
+      <div class="container py-3 py-lg-4">
+        <nav aria-label="breadcrumb" class="mb-3">
+          <ol class="breadcrumb gn-breadcrumb mb-0">
+            <li class="breadcrumb-item"><NuxtLink to="/">{{ $t('breadcrumbs.home') }}</NuxtLink></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ $t('terms.breadcrumb') }}</li>
+          </ol>
+        </nav>
+        <h1 class="display-4 fw-bold text-white mb-3">{{ $t('terms.pageTitle') }}</h1>
+        <span class="gn-chip-dark">{{ $t('terms.effectiveDate') }}</span>
       </div>
     </section>
 

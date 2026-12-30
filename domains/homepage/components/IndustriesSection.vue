@@ -3,14 +3,12 @@
     <!-- Loading State -->
     <div v-if="homepageStore.loadingIndustries" class="row g-4">
       <div class="col-sm-6 col-lg-4" v-for="n in 6" :key="n">
-        <div class="card h-100 p-4 rounded-4 border-0 shadow-sm">
-          <div class="placeholder-glow">
-            <div class="placeholder bg-secondary rounded-circle mb-3" style="width: 56px; height: 56px;"></div>
-            <div class="placeholder bg-secondary col-7 mb-3" style="height: 18px;"></div>
-            <div class="placeholder bg-secondary col-12 mb-2" style="height: 14px;"></div>
-            <div class="placeholder bg-secondary col-10 mb-2" style="height: 14px;"></div>
-            <div class="placeholder bg-secondary col-8" style="height: 14px;"></div>
-          </div>
+        <div class="gn-card-static h-100 p-4">
+          <Shimmer width="48px" height="48px" radius="10px" class="mb-3" />
+          <Shimmer width="60%" height="1.25rem" pill class="mb-3" />
+          <Shimmer width="100%" height="0.875rem" pill class="mb-2" />
+          <Shimmer width="88%" height="0.875rem" pill class="mb-2" />
+          <Shimmer width="72%" height="0.875rem" pill />
         </div>
       </div>
     </div>
@@ -33,6 +31,7 @@
 
 <script setup lang="ts">
 import IndustryCard from '~/components/shared/cards/IndustryCard.vue'
+import Shimmer from '~/components/shared/utils/Shimmer.vue'
 import { useHomepageStore } from '~/domains/homepage/stores/useHomepageStore'
 
 const { t, locale } = useI18n()

@@ -14,21 +14,22 @@
         <source src="/assets/videos/toronto_drone_footage.mp4" type="video/mp4">
       </video>
       <div class="position-absolute top-0 start-0 w-100 h-100 hero-scrim"></div>
+      <div class="position-absolute top-0 start-0 w-100 h-100 hero-grid-overlay" aria-hidden="true"></div>
     </div>
 
     <!-- Main Content -->
     <div class="container position-relative" style="z-index: 10;">
       <div class="row min-vh-100 align-items-center hero-content-row">
         <div class="col-12 col-lg-8 col-xl-7 text-center text-lg-start">
-          <!-- Badge — desktop only -->
-          <div class="d-none d-lg-inline-flex align-items-center mb-4">
-            <span class="hero-eyebrow-pill">
-              <span class="pulse-dot me-2" aria-hidden="true"></span>
+          <!-- Eyebrow Badge -->
+          <div class="d-inline-flex align-items-center mb-4">
+            <span class="gn-eyebrow-dark hero-eyebrow-badge">
+              <span class="status-dot" aria-hidden="true"></span>
               {{ $t('hero.badge') }}
             </span>
           </div>
 
-          <!-- Main Heading (pure Vue interpolation — zero v-html hydration mismatch) -->
+          <!-- Main Heading (pure Vue interpolation, zero v-html hydration mismatch) -->
           <h1 class="display-hero text-white mb-4">
             {{ $t('hero.title1') }}<br>
             <span>{{ title2Prefix }}</span>
@@ -37,24 +38,24 @@
           </h1>
 
           <!-- Subheading -->
-          <p class="lead text-professional text-white text-opacity-75 mb-4 mb-lg-5" style="max-width: 620px;">
+          <p class="lead text-professional text-white text-opacity-75 mb-4 mb-lg-5 mx-auto mx-lg-0" style="max-width: 600px;">
             {{ $t('hero.subtitle') }}
           </p>
 
           <!-- CTA Buttons -->
           <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start mb-4 mb-lg-5">
-            <NuxtLink to="/contact" class="btn btn-primary btn-lg px-4 px-sm-5 rounded-pill hero-cta-primary">
+            <NuxtLink to="/contact" class="gn-btn-primary hero-cta-primary px-4 px-sm-5">
               <span>{{ $t('hero.ctaPrimary') }}</span>
-              <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </NuxtLink>
-            <NuxtLink to="/about" class="btn btn-outline-light btn-lg px-4 px-sm-5 rounded-pill hero-cta-secondary">
+            <NuxtLink to="/about" class="gn-btn-ghost-light hero-cta-secondary px-4 px-sm-5">
               {{ $t('hero.ctaSecondary') }}
             </NuxtLink>
           </div>
 
           <!-- Trust Indicator -->
-          <div>
-            <p class="text-white text-opacity-75 mb-3">{{ $t('hero.tagline') }}</p>
+          <div class="d-inline-flex d-lg-flex">
+            <p class="hero-tagline mb-0">{{ $t('hero.tagline') }}</p>
           </div>
         </div>
       </div>
@@ -63,12 +64,12 @@
     <!-- Scroll Indicator -->
     <a
       href="#services"
-      class="position-absolute bottom-0 start-50 translate-middle-x pb-4 text-white text-decoration-none animate-bounce hero-scroll-link"
+      class="position-absolute bottom-0 start-50 translate-middle-x pb-4 text-white text-decoration-none hero-scroll-link"
       style="z-index: 10;"
       aria-label="Scroll to services"
       @click.prevent="scrollToServices"
     >
-      <i class="bi bi-chevron-double-down fs-4" aria-hidden="true"></i>
+      <i class="bi bi-chevron-double-down fs-5" aria-hidden="true"></i>
     </a>
   </section>
 </template>
@@ -94,7 +95,7 @@ const title2Suffix = computed(() => title2Parts.value.suffix)
 const scrollToServices = () => {
   const el = document.getElementById('services')
   if (el) {
-    const headerOffset = 80
+    const headerOffset = 76
     const top = el.getBoundingClientRect().top + window.scrollY - headerOffset
     window.scrollTo({ top, behavior: 'smooth' })
   }
@@ -104,18 +105,32 @@ const scrollToServices = () => {
 <style scoped>
 .hero-stage {
   background-color: #080b12;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .hero-bg-fallback {
-  background: radial-gradient(circle at 75% 25%, rgba(124, 58, 237, 0.25) 0%, rgba(15, 23, 42, 0.92) 45%, #080b12 100%);
+  background: radial-gradient(circle at 75% 25%, rgba(124, 58, 237, 0.24) 0%, rgba(11, 15, 25, 0.94) 48%, #080b12 100%);
 }
 
 .hero-scrim {
-  background: linear-gradient(180deg, rgba(8, 11, 18, 0.45) 0%, rgba(8, 11, 18, 0.65) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(8, 11, 18, 0.88) 0%,
+    rgba(8, 11, 18, 0.72) 52%,
+    rgba(8, 11, 18, 0.5) 100%
+  );
+}
+
+.hero-grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
 }
 
 .hero-content-row {
-  padding-top: 104px;
+  padding-top: 108px;
   padding-bottom: 4.5rem;
 }
 
@@ -123,50 +138,32 @@ const scrollToServices = () => {
   .hero-content-row {
     padding-top: 96px;
   }
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(8, 11, 18, 0.78) 0%,
+      rgba(8, 11, 18, 0.82) 100%
+    );
+  }
 }
 
-.hero-eyebrow-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.45rem 1rem;
-  border-radius: 100px;
-  background: rgba(139, 92, 246, 0.16);
-  border: 1px solid rgba(167, 139, 250, 0.35);
-  color: #e9d5ff;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+.hero-eyebrow-badge {
+  border-radius: 6px;
 }
 
 .hero-highlight {
   color: #a78bfa;
 }
 
-.hero-cta-primary,
-.hero-cta-secondary {
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.hero-cta-primary {
-  background-color: #7c3aed;
-  border-color: #7c3aed;
-  color: #ffffff;
-}
-
-.hero-cta-primary:hover {
-  background-color: #6d28d9;
-  border-color: #6d28d9;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.4);
-}
-
-.hero-cta-secondary:hover {
-  transform: translateY(-2px);
+.hero-tagline {
+  border-left: 2px solid #8b5cf6;
+  padding-left: 0.75rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.76);
+  text-align: left;
 }
 
 .hero-scroll-link {
@@ -175,6 +172,13 @@ const scrollToServices = () => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.hero-scroll-link:hover {
+  opacity: 1;
+  transform: translate(-50%, 3px);
 }
 
 .object-fit-cover {
@@ -183,34 +187,18 @@ const scrollToServices = () => {
   height: 100%;
 }
 
-.pulse-dot {
+.status-dot {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   background: #10b981;
   border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-}
-
-.animate-bounce {
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
-  40% { transform: translateY(-8px) translateX(-50%); }
-  60% { transform: translateY(-4px) translateX(-50%); }
+  flex-shrink: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse-dot,
-  .animate-bounce {
-    animation: none !important;
+  .hero-scroll-link {
+    transition: none !important;
   }
 }
 </style>

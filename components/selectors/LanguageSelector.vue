@@ -7,15 +7,8 @@
       :aria-label="`Language: ${locale.toUpperCase()}`"
       @click.stop="isOpen = !isOpen"
     >
-      <img
-        :key="locale"
-        :src="flagSrc(locale)"
-        width="18"
-        height="13"
-        :alt="locale.toUpperCase()"
-        class="lang-flag"
-      >
-      <span>{{ locale.toUpperCase() }}</span>
+      <i class="bi bi-globe2 lang-globe" aria-hidden="true"></i>
+      <span class="lang-code">{{ locale.toUpperCase() }}</span>
       <i class="bi bi-chevron-down lang-chevron" :class="{ 'lang-chevron-open': isOpen }" aria-hidden="true"></i>
     </button>
     <Transition name="lang-dropdown">
@@ -28,15 +21,8 @@
           :key="lang.code"
           @click="switchLocale(lang.code)"
         >
-          <img
-            :key="lang.code"
-            :src="flagSrc(lang.code)"
-            width="18"
-            height="13"
-            :alt="lang.code.toUpperCase()"
-            class="lang-flag"
-          >
-          <span>{{ lang.code.toUpperCase() }}</span>
+          <i class="bi bi-globe2 lang-globe" aria-hidden="true"></i>
+          <span class="lang-code">{{ lang.code.toUpperCase() }}</span>
         </button>
       </div>
     </Transition>
@@ -53,9 +39,6 @@ const emit = defineEmits<{
 const { locale, setLocale, availableLocales } = useI18n()
 const dropdownEl = ref<HTMLElement | null>(null)
 const isOpen = ref(false)
-
-const flagSrc = (code: string) =>
-  code === 'fr' ? '/assets/img/flags/fr.png' : '/assets/img/flags/en.png'
 
 onMounted(() => {
   document.addEventListener('click', handleClickOutside)
@@ -127,13 +110,17 @@ const switchLocale = (code: string) => {
   outline-offset: 2px;
 }
 
-.lang-flag {
-  display: block;
-  width: 18px;
-  height: 13px;
-  object-fit: cover;
-  border-radius: 2px;
-  flex-shrink: 0;
+.lang-globe {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1;
+}
+
+.lang-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .lang-chevron {
@@ -150,7 +137,7 @@ const switchLocale = (code: string) => {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  background: #141624;
+  background: #101626;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   padding: 0.35rem;
@@ -171,7 +158,7 @@ const switchLocale = (code: string) => {
   padding: 0 0.75rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  border-radius: 7px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }

@@ -1,11 +1,11 @@
 <template>
-  <!-- Process Section - Clean and Simple -->
-  <section class="pt-3 pb-5 bg-light">
-    <div class="container">
+  <!-- Process Section -->
+  <section class="py-5 gn-band-page">
+    <div class="container py-3 py-lg-4">
       <!-- Section Header -->
-      <div class="text-center mb-4">
-        <h2 class="display-5 fw-bold">{{ $t('process.title') }}</h2>
-        <p class="text-muted">{{ $t('process.subtitle') }}</p>
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold process-section-title">{{ $t('process.title') }}</h2>
+        <p class="process-section-subtitle mb-0">{{ $t('process.subtitle') }}</p>
       </div>
 
       <!-- Process Steps using ProcessStepCard -->
@@ -20,44 +20,40 @@
           />
         </div>
 
-        <!-- Results Card (consistent light design) -->
+        <!-- Results Card -->
         <div class="col-md-6 col-lg-4">
-          <div class="card h-100 border-0 shadow-sm results-card">
-            <div class="card-body p-4">
-              <!-- Trophy Icon -->
-              <div class="d-flex align-items-center mb-3">
-                <span class="badge bg-primary bg-opacity-10 text-primary rounded-circle p-3 me-3 d-flex align-items-center justify-content-center badge-icon">
-                  ★
-                </span>
-                <h4 class="mb-0">{{ resultsData.title }}</h4>
+          <div class="h-100 results-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="results-badge">
+                <i class="bi bi-trophy" aria-hidden="true"></i>
               </div>
-
-              <!-- Description -->
-              <p class="text-muted mb-3">
-                {{ resultsData.description }}
-              </p>
-
-              <!-- Features -->
-              <div class="small">
-                <div
-                  class="d-flex align-items-start mb-2"
-                  v-for="(item, idx) in resultsData.items"
-                  :key="idx"
-                >
-                  <span class="text-primary me-2">→</span>
-                  <span>{{ item }}</span>
-                </div>
-              </div>
+              <span class="gn-mono-index results-index">06</span>
             </div>
+
+            <h4 class="h5 fw-bold mb-2 results-title">{{ resultsData.title }}</h4>
+            <p class="results-desc small mb-3">
+              {{ resultsData.description }}
+            </p>
+
+            <ul class="list-unstyled mb-0 small results-items mt-auto pt-3">
+              <li
+                class="d-flex align-items-start mb-2"
+                v-for="(item, idx) in resultsData.items"
+                :key="idx"
+              >
+                <i class="bi bi-arrow-right results-arrow me-2 flex-shrink-0 mt-1" aria-hidden="true"></i>
+                <span>{{ item }}</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
 
       <!-- CTA Button -->
       <div class="text-center">
-        <NuxtLink to="/contact" class="btn btn-primary btn-lg px-4 px-sm-5 rounded-pill process-cta-btn">
+        <NuxtLink to="/contact" class="gn-btn-primary px-4 px-sm-5 process-cta-btn">
           <span>{{ $t('process.cta') }}</span>
-          <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </NuxtLink>
       </div>
     </div>
@@ -147,52 +143,83 @@ const resultsData = computed(() => {
 </script>
 
 <style scoped>
-/* Badge styling for Results card */
-.badge-icon {
-  width: 48px;
-  height: 48px;
-  font-size: 1.2rem;
-  font-weight: bold;
+.process-section-title {
+  color: var(--gn-ink);
+  letter-spacing: -0.025em;
 }
 
-/* Results card hover to match process step cards */
+.process-section-subtitle {
+  color: var(--gn-ink-muted);
+}
+
 .results-card {
-  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 1.5rem;
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border-accent);
+  border-radius: 12px;
+  box-shadow: var(--gn-shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .results-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--gn-shadow-accent-hover);
 }
 
-/* Button hover */
-.process-cta-btn {
-  min-height: 48px;
+.results-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--gn-accent);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #7c3aed;
-  border-color: #7c3aed;
+  font-size: 1.1rem;
 }
 
-.process-cta-btn:hover {
-  background-color: #6d28d9;
-  border-color: #6d28d9;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+.results-index {
+  font-size: 0.85rem;
+  color: var(--gn-accent-text);
 }
 
-/* Dark mode support */
-[data-bs-theme="dark"] .bg-light {
-  background-color: rgba(255, 255, 255, 0.03) !important;
+.results-title {
+  color: var(--gn-ink);
+  letter-spacing: -0.02em;
 }
 
-[data-bs-theme="dark"] .results-card {
-  background-color: var(--bs-body-bg) !important;
-  border-color: var(--bs-border-color) !important;
+.results-desc {
+  color: var(--gn-ink-muted);
+  line-height: 1.6;
 }
 
-[data-bs-theme="dark"] .results-card:hover {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+.results-items {
+  border-top: 1px solid var(--gn-border);
+  color: var(--gn-ink-muted);
+}
+
+.results-items li:last-child {
+  margin-bottom: 0 !important;
+}
+
+.results-arrow {
+  color: var(--gn-accent-text);
+}
+
+.process-cta-btn {
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-card {
+    transition: none !important;
+  }
+
+  .results-card:hover {
+    transform: none !important;
+  }
 }
 </style>
