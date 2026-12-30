@@ -189,23 +189,37 @@ onBeforeUnmount(() => {
 
 .navbar.navbar-solid,
 .navbar.navbar-scrolled {
-  background-color: #0d111b !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 20px rgba(0, 0, 0, 0.32) !important;
+  background-color: #080b12 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 20px rgba(0, 0, 0, 0.36) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
 .navbar .nav-link {
+  position: relative;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
   padding: 0.5rem 0.9rem !important;
-  color: rgba(255, 255, 255, 0.88) !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-size: 0.9375rem;
+  transition: color 0.15s ease;
 }
 
 .navbar .nav-link:hover,
 .navbar .nav-link.router-link-active {
   color: #ffffff !important;
+}
+
+.navbar .nav-link.router-link-active::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.45rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #8b5cf6;
 }
 
 .header-cta-btn {
@@ -216,17 +230,20 @@ onBeforeUnmount(() => {
   justify-content: center;
   padding: 0 1.25rem;
   border-radius: 8px;
-  background-color: #7c3aed !important;
-  border-color: #7c3aed !important;
-  color: #ffffff !important;
+  font-size: 0.9rem;
   font-weight: 600;
+  color: #ffffff;
+  background-color: #7c3aed !important;
+  border: 1px solid #7c3aed !important;
   white-space: nowrap;
   box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .header-cta-btn:hover {
   background-color: #6d28d9 !important;
   border-color: #6d28d9 !important;
+  transform: translateY(-1px);
 }
 
 /* ================================
@@ -372,8 +389,9 @@ onBeforeUnmount(() => {
   text-decoration: none;
   font-size: 1.075rem;
   font-weight: 600;
-  border-radius: 10px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   animation: mobileSlideIn 0.2s ease-out both;
 }
 
@@ -381,7 +399,8 @@ onBeforeUnmount(() => {
 .mobile-overlay .mobile-nav-link:focus,
 .mobile-overlay .mobile-nav-link.router-link-active {
   color: #ffffff !important;
-  background: rgba(139, 92, 246, 0.18);
+  background: rgba(139, 92, 246, 0.16);
+  border-color: rgba(139, 92, 246, 0.3);
 }
 
 .mobile-overlay .mobile-nav-link.router-link-active .mobile-nav-icon {
@@ -411,9 +430,10 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 8px !important;
   background: #7c3aed !important;
   color: #ffffff !important;
-  border: none;
+  border: 1px solid #7c3aed;
   font-weight: 600;
   font-size: 1rem;
 }

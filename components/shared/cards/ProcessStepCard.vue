@@ -1,30 +1,28 @@
 <template>
-  <div class="process-step-card card h-100 p-4 rounded-4 shadow-sm">
-    <!-- Number Badge -->
-    <div class="step-number-wrapper mx-auto mb-4" :class="badgeColorClass">
-      <span class="fw-bold text-white">{{ stepNumber }}</span>
-    </div>
-
-    <!-- Icon (optional) -->
-    <div v-if="icon || svgIcon" class="mb-3 text-center">
-      <i v-if="icon" :class="`${icon} fs-1 text-primary`"></i>
+  <div class="process-step-card h-100">
+    <!-- Top Row: Mono Index Badge -->
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div class="step-number-wrapper">
+        <span class="gn-mono-index">{{ formattedStep }}</span>
+      </div>
+      <i v-if="icon" :class="`${icon} step-icon`" aria-hidden="true"></i>
       <component v-else-if="svgIcon" :is="svgIcon" />
     </div>
 
     <!-- Title -->
-    <h4 class="h5 fw-bold mb-2 text-center">{{ title }}</h4>
+    <h4 class="h5 fw-bold mb-2 step-title">{{ title }}</h4>
 
     <!-- Description -->
-    <p class="text-muted small mb-3 text-center">{{ description }}</p>
+    <p class="step-desc small mb-3">{{ description }}</p>
 
     <!-- Sub-items/Features (optional) -->
-    <ul v-if="items && items.length > 0" class="list-unstyled mb-0 small">
+    <ul v-if="items && items.length > 0" class="list-unstyled mb-0 small step-items mt-auto pt-3">
       <li
         class="d-flex align-items-start mb-2"
         v-for="(item, idx) in items"
         :key="idx"
       >
-        <i class="bi bi-check2 text-success me-2 flex-shrink-0 mt-1"></i>
+        <i class="bi bi-check2 step-check me-2 flex-shrink-0 mt-1" aria-hidden="true"></i>
         <span>{{ item }}</span>
       </li>
     </ul>
@@ -32,116 +30,118 @@
 </template>
 
 <script setup>
-import { defineProps, computed } from 'vue'
+import { computed } from 'vue'
 
 const props = defineProps({
-  // Content
   stepNumber: {
     type: [String, Number],
-    required: true
+    required: true,
   },
   title: {
     type: String,
-    required: true
+    required: true,
   },
   description: {
     type: String,
-    required: true
+    required: true,
   },
   items: {
     type: Array,
-    default: () => []
+    default: () => [],
   },
-
-  // Icon props
   icon: {
     type: String,
-    default: ''
+    default: '',
   },
   svgIcon: {
     type: [Object, Function],
-    default: null
+    default: null,
   },
-
-  // Styling
   badgeColor: {
     type: String,
-    default: 'gradient', // gradient, primary, success, warning, danger, info
-    validator: (value) => {
-      return ['gradient', 'primary', 'success', 'warning', 'danger', 'info', 'dark'].includes(value)
-    }
-  }
+    default: 'gradient',
+    validator: (value) => ['gradient', 'primary', 'success', 'warning', 'danger', 'info', 'dark'].includes(value),
+  },
 })
 
-const badgeColorClass = computed(() => {
-  if (props.badgeColor === 'gradient') {
-    return 'bg-gradient-primary'
-  }
-  return `bg-${props.badgeColor}`
+const formattedStep = computed(() => {
+  const n = Number(props.stepNumber)
+  return Number.isFinite(n) ? String(n).padStart(2, '0') : String(props.stepNumber)
 })
 </script>
 
 <style scoped>
 .process-step-card {
-  transition: all 0.3s ease;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 1.5rem;
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border);
+  border-radius: 12px;
+  box-shadow: var(--gn-shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .process-step-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-2px);
+  border-color: var(--gn-border-accent);
+  box-shadow: var(--gn-shadow-card-hover);
 }
 
 .step-number-wrapper {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  display: flex;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--gn-accent-soft-bg);
+  border: 1px solid var(--gn-accent-soft-border);
+  color: var(--gn-accent-text);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  transition: transform 0.3s ease;
+  font-size: 0.9rem;
 }
 
-.process-step-card:hover .step-number-wrapper {
-  transform: scale(1.1);
+.step-icon {
+  font-size: 1.15rem;
+  color: var(--gn-ink-subtle);
 }
 
-/* Gradient background */
-.bg-gradient-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+.step-title {
+  color: var(--gn-ink);
+  letter-spacing: -0.02em;
 }
 
-/* Dark mode support */
-[data-bs-theme="dark"] .process-step-card {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+.step-desc {
+  color: var(--gn-ink-muted);
+  line-height: 1.6;
 }
 
-[data-bs-theme="dark"] .process-step-card:hover {
-  box-shadow: 0 15px 35px rgba(139, 92, 246, 0.15) !important;
-  border-color: rgba(139, 92, 246, 0.3) !important;
+.step-items {
+  border-top: 1px solid var(--gn-border);
+  color: var(--gn-ink-muted);
 }
 
-[data-bs-theme="dark"] .process-step-card h4 {
-  color: #ffffff !important;
+.step-items li:last-child {
+  margin-bottom: 0 !important;
 }
 
-[data-bs-theme="dark"] .process-step-card .text-muted {
-  color: rgba(255, 255, 255, 0.75) !important;
+.step-check {
+  color: var(--gn-accent-text);
 }
 
-/* Accessibility */
 .process-step-card:focus-visible {
   outline: 2px solid #8b5cf6;
   outline-offset: 2px;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .process-step-card,
-  .step-number-wrapper {
+  .process-step-card {
     transition: none !important;
+  }
+
+  .process-step-card:hover {
+    transform: none !important;
   }
 }
 </style>

@@ -1,109 +1,120 @@
 /* ============================================
    LEGAL PAGE STYLES
    Shared across privacy-policy and terms-of-service pages.
-   Applied globally so content components (language variants) inherit them.
+   Refero Reference Lock: Dub Privacy (4b38e08b) + Mapbox Legal (a652e6b4)
+   Two-column sticky TOC on desktop, single calm column on mobile.
    ============================================ */
 
-/* === BASE === */
 .privacy-page {
-  background: #ffffff;
-  color: #111827;
+  background: var(--gn-surface-page);
+  color: var(--gn-ink);
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-[data-bs-theme="dark"] .privacy-page {
-  background: #0a0a0a;
-  color: #e5e7eb;
-}
-
-/* === HERO SECTION === */
-.privacy-page .hero-section {
-  margin-bottom: 3rem;
-}
-
-.privacy-page .hero-gradient {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-}
-
-.privacy-page .hero-section .breadcrumb {
-  background: transparent;
-  padding: 0;
-  margin-bottom: 1rem;
-}
-
-.privacy-page .hero-section .breadcrumb-item + .breadcrumb-item::before {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.privacy-page .hero-section .breadcrumb-item a {
-  text-decoration: none;
-}
-
-.privacy-page .hero-section .breadcrumb-item a:hover {
-  text-decoration: underline;
+.privacy-page .legal-hero {
+  padding-top: calc(76px + 3.25rem);
+  padding-bottom: 3.25rem;
 }
 
 /* === CONTENT SECTION === */
 .privacy-page .content-section {
-  padding: 0 0 6rem 0;
+  padding: 3.5rem 0 5.5rem 0;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
 }
 
 .privacy-page .content-wrapper {
-  max-width: 1200px;
+  max-width: 1140px;
   margin: 0 auto;
+}
+
+/* Desktop Two-Column Sticky TOC Layout */
+@media (min-width: 992px) {
+  .privacy-page .content-wrapper {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 780px);
+    justify-content: space-between;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .privacy-page .toc-nav {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    margin-top: 0 !important;
+    max-height: calc(100vh - 124px);
+    overflow-y: auto;
+    margin-bottom: 0;
+  }
 }
 
 /* === TABLE OF CONTENTS === */
 .privacy-page .toc-nav {
-  margin-bottom: 3rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-[data-bs-theme="dark"] .privacy-page .toc-nav {
-  border-bottom-color: #374151;
+  background: var(--gn-surface-alt);
+  border: 1px solid var(--gn-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 2.5rem;
 }
 
 .privacy-page .toc-title {
-  font-size: 0.875rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #111827;
-  margin: 0 0 1rem 0;
-}
-
-[data-bs-theme="dark"] .privacy-page .toc-title {
-  color: #f9fafb;
+  letter-spacing: 0.08em;
+  color: var(--gn-ink-subtle);
+  margin: 0 0 0.85rem 0;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--gn-border);
 }
 
 .privacy-page .toc-list {
   list-style: decimal;
-  padding-left: 1.5rem;
+  padding-left: 1.25rem;
   margin: 0;
 }
 
 .privacy-page .toc-list li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--gn-ink-subtle);
 }
 
 .privacy-page .toc-link {
-  color: #7c3aed;
+  color: var(--gn-ink-muted);
   text-decoration: none;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  display: inline-block;
+  padding: 0.15rem 0;
+  transition: color 0.15s ease;
 }
 
-.privacy-page .toc-link:hover {
-  text-decoration: underline;
+.privacy-page .toc-link:hover,
+.privacy-page .toc-link:focus-visible {
+  color: var(--gn-accent-text);
+  text-decoration: none;
 }
 
 /* === POLICY CONTENT === */
+.privacy-page .policy-content {
+  min-width: 0;
+}
+
 .privacy-page .policy-section {
-  margin-bottom: 3rem;
-  scroll-margin-top: 120px;
+  padding-top: 2.25rem;
+  margin-bottom: 2.25rem;
+  border-top: 1px solid var(--gn-border);
+  scroll-margin-top: 100px;
+}
+
+.privacy-page .policy-section:first-child {
+  padding-top: 0;
+  border-top: none;
 }
 
 .privacy-page .policy-section:last-child {
@@ -111,50 +122,35 @@
 }
 
 .privacy-page .section-title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.3;
-  color: #111827;
+  letter-spacing: -0.02em;
+  color: var(--gn-ink);
   margin: 0 0 1rem 0;
 }
 
-[data-bs-theme="dark"] .privacy-page .section-title {
-  color: #f9fafb;
-}
-
 .privacy-page .subsection-title {
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.4;
-  color: #111827;
-  margin: 2rem 0 1rem 0;
-}
-
-[data-bs-theme="dark"] .privacy-page .subsection-title {
-  color: #f9fafb;
+  color: var(--gn-ink);
+  margin: 1.75rem 0 0.75rem 0;
 }
 
 /* === TYPOGRAPHY === */
 .privacy-page p {
-  color: #111827;
+  color: var(--gn-ink-muted);
   margin: 0 0 1rem 0;
-}
-
-[data-bs-theme="dark"] .privacy-page p {
-  color: #e5e7eb;
 }
 
 .privacy-page strong {
   font-weight: 600;
-  color: #111827;
-}
-
-[data-bs-theme="dark"] .privacy-page strong {
-  color: #f9fafb;
+  color: var(--gn-ink);
 }
 
 .privacy-page a {
-  color: #8b5cf6;
+  color: var(--gn-accent-text);
   text-decoration: none;
 }
 
@@ -162,65 +158,59 @@
   text-decoration: underline;
 }
 
+/* Override global legal anchor tint inside TOC for calm muted scanning */
+.privacy-page .toc-nav a.toc-link {
+  color: var(--gn-ink-muted);
+  text-decoration: none;
+}
+
+.privacy-page .toc-nav a.toc-link:hover,
+.privacy-page .toc-nav a.toc-link:focus-visible {
+  color: var(--gn-accent-text);
+  text-decoration: none;
+}
+
 /* === LISTS === */
 .privacy-page ul {
-  margin: 1rem 0;
-  padding-left: 1.5rem;
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.35rem;
 }
 
 .privacy-page ul li {
   margin-bottom: 0.5rem;
-  color: #111827;
-}
-
-[data-bs-theme="dark"] .privacy-page ul li {
-  color: #e5e7eb;
+  color: var(--gn-ink-muted);
 }
 
 /* === TABLE === */
 .privacy-page .data-table {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-  margin: 2rem 0;
-  border: 1px solid #e5e7eb;
-}
-
-[data-bs-theme="dark"] .privacy-page .data-table {
-  border-color: #374151;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  margin: 1.75rem 0;
+  border: 1px solid var(--gn-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--gn-surface-card);
 }
 
 .privacy-page .data-table thead {
-  background: #f9fafb;
-}
-
-[data-bs-theme="dark"] .privacy-page .data-table thead {
-  background: #1f2937;
+  background: var(--gn-surface-alt);
 }
 
 .privacy-page .data-table th {
   padding: 0.875rem 1rem;
   text-align: left;
   font-weight: 600;
-  font-size: 0.875rem;
-  color: #111827;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-[data-bs-theme="dark"] .privacy-page .data-table th {
-  color: #f9fafb;
-  border-bottom-color: #374151;
+  font-size: 0.82rem;
+  color: var(--gn-ink);
+  border-bottom: 1px solid var(--gn-border);
 }
 
 .privacy-page .data-table td {
   padding: 0.875rem 1rem;
-  color: #111827;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-[data-bs-theme="dark"] .privacy-page .data-table td {
-  color: #e5e7eb;
-  border-bottom-color: #374151;
+  color: var(--gn-ink-muted);
+  border-bottom: 1px solid var(--gn-border);
 }
 
 .privacy-page .data-table tbody tr:last-child td {
@@ -228,44 +218,28 @@
 }
 
 /* === RESPONSIVE === */
-@media (max-width: 768px) {
-  .privacy-page .hero-section {
-    padding-top: 100px;
-    padding-bottom: 2rem;
-    margin-bottom: 2rem;
+@media (max-width: 767.98px) {
+  .privacy-page .legal-hero {
+    padding-top: calc(76px + 2.5rem);
+    padding-bottom: 2.5rem;
   }
 
   .privacy-page .content-section {
-    padding: 0 0 4rem 0;
+    padding: 2.25rem 0 4rem 0;
   }
 
   .privacy-page .section-title {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
   }
 
   .privacy-page .data-table {
-    font-size: 0.875rem;
+    font-size: 0.85rem;
+    display: block;
+    overflow-x: auto;
   }
 
   .privacy-page .data-table th,
   .privacy-page .data-table td {
     padding: 0.75rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .privacy-page .section-title {
-    font-size: 1.25rem;
-  }
-}
-
-/* === SMOOTH SCROLLING === */
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
   }
 }

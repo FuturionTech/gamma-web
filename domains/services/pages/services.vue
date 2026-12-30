@@ -1,23 +1,19 @@
 <template>
   <div class="services-page">
     <!-- ========================================
-         HERO SECTION — Dark navy gradient
+         HERO SECTION: Architectural Dark Stage
          ======================================== -->
-    <section class="hero-gradient position-relative overflow-hidden hero-offset">
-      <!-- Ambient light effect -->
-      <div class="hero-glow"></div>
-      
-      <div class="container position-relative z-2 py-5">
-
-        <!-- Breadcrumb — at container level to align with navbar logo -->
+    <section class="gn-hero-stage">
+      <div class="container py-3 py-lg-4">
+        <!-- Breadcrumb -->
         <nav aria-label="breadcrumb" class="mb-4 reveal-fade-up">
-          <ol class="breadcrumb justify-content-center mb-0">
+          <ol class="breadcrumb gn-breadcrumb justify-content-center mb-0">
             <li class="breadcrumb-item">
-              <NuxtLink to="/" class="text-white text-opacity-60 text-decoration-none hover-white">
+              <NuxtLink to="/">
                 {{ $t('breadcrumbs.home') }}
               </NuxtLink>
             </li>
-            <li class="breadcrumb-item active text-white fw-medium" aria-current="page">
+            <li class="breadcrumb-item active" aria-current="page">
               {{ $t('breadcrumbs.services') }}
             </li>
           </ol>
@@ -31,26 +27,19 @@
             </h1>
 
             <!-- Subtitle -->
-            <p class="fs-5 text-white text-opacity-80 mb-0 mx-auto leading-relaxed reveal-fade-up-2" style="max-width: 720px;">
+            <p class="fs-5 text-white text-opacity-75 mb-0 mx-auto leading-relaxed reveal-fade-up-2" style="max-width: 720px;">
               {{ $t('services.page.subtitle') }}
             </p>
           </div>
         </div>
       </div>
- 
-      <!-- Bottom wave/curve separator -->
-      <div class="hero-separator">
-        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <path d="M0 120L60 115C120 110 240 105 360 103.3C480 101.7 600 110.3 720 112.5C840 114.7 960 110.3 1080 103.3C1200 96.3 1320 86.7 1380 81.7L1440 76.7V120H0Z" fill="currentColor"></path>
-        </svg>
-      </div>
     </section>
- 
+
     <!-- ========================================
-         SERVICES GRID — Refined Grid
+         SERVICES GRID
          ======================================== -->
-    <section class="py-5 bg-white-to-gray position-relative">
-      <div class="container py-5 position-relative z-1">
+    <section class="py-5 gn-band-page position-relative">
+      <div class="container py-4 py-lg-5 position-relative z-1">
         <SectionHeader
           :title="$t('services.page.coreServicesTitle')"
           :subtitle="$t('services.page.coreServicesSubtitle')"
@@ -58,12 +47,12 @@
           maxWidth="700px"
           class="reveal-fade-up"
         />
- 
+
         <!-- Loading Skeletons -->
         <div v-if="servicesStore.loading" class="services-grid">
           <div class="services-grid-item" v-for="n in 6" :key="n">
-            <div class="card h-100 w-100 p-4 rounded-5 border-0 shadow-sm shimmer-card">
-              <Shimmer width="64px" height="64px" radius="1rem" class="mb-4" />
+            <div class="gn-card-static h-100 w-100 p-4">
+              <Shimmer width="48px" height="48px" radius="10px" class="mb-4" />
               <Shimmer width="70%" height="1.5rem" pill class="mb-3" />
               <Shimmer width="90%" height="0.875rem" pill class="mb-2" />
               <Shimmer width="80%" height="0.875rem" pill class="mb-4" />
@@ -73,14 +62,14 @@
             </div>
           </div>
         </div>
- 
+
         <!-- Service Cards with Stagger -->
         <div v-else class="services-grid">
           <div
             class="reveal-card services-grid-item"
             v-for="(service, index) in services"
             :key="index"
-            :style="{ '--delay': index * 0.1 + 's' }"
+            :style="{ '--delay': index * 0.08 + 's' }"
           >
             <ServiceCard
               :title="service.title"
@@ -94,92 +83,89 @@
         </div>
       </div>
     </section>
- 
+
     <!-- ========================================
-         OUR APPROACH — Sophisticated Timeline
+         OUR APPROACH: Precision Timeline
          ======================================== -->
-    <section class="py-5 position-relative approach-bg-gradient overflow-hidden">
-      <!-- Ambient Glow -->
-      <div class="ambient-glow glow-primary"></div>
-      
-      <div class="container py-5 position-relative z-1">
+    <section class="py-5 gn-band-alt position-relative overflow-hidden">
+      <div class="container py-4 py-lg-5 position-relative z-1">
         <SectionHeader
           :title="$t('services.page.approachTitle')"
           :subtitle="$t('services.page.approachSubtitle')"
           headingSize="display-5"
           maxWidth="700px"
         />
- 
+
         <div class="approach-grid position-relative mt-5">
           <!-- Connection Line (Desktop) -->
-          <div class="approach-line d-none d-lg-block"></div>
-          
-          <div class="row g-5">
+          <div class="approach-line d-none d-lg-block" aria-hidden="true"></div>
+
+          <div class="row g-4">
             <div
               v-for="(step, index) in approachSteps"
               :key="index"
               class="col-sm-6 col-lg"
             >
-              <div class="approach-step-v2 glass-card-v2 h-100 p-4 rounded-4 text-center">
-                <div class="step-badge mb-4">
-                  <span class="step-num">{{ index + 1 }}</span>
-                  <div class="step-glow"></div>
+              <div class="approach-step-v2 gn-card h-100 p-4 text-start">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="step-badge gn-mono-index">
+                    {{ String(index + 1).padStart(2, '0') }}
+                  </span>
+                  <div class="gn-icon-well gn-icon-well-sm">
+                    <i :class="`bi ${step.icon}`" aria-hidden="true"></i>
+                  </div>
                 </div>
- 
-                <div class="step-icon-box mb-3">
-                  <i :class="`bi ${step.icon} fs-3`"></i>
-                </div>
- 
-                <h5 class="fw-bold mb-3 tracking-tight">{{ step.title }}</h5>
-                <p class="text-muted small mb-0 lh-lg opacity-80">{{ step.description }}</p>
+
+                <h5 class="fw-bold mb-2 step-heading">{{ step.title }}</h5>
+                <p class="step-copy small mb-0">{{ step.description }}</p>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
- 
+
     <!-- ========================================
-         INDUSTRY FOCUS — Glass Dashboard
+         INDUSTRY FOCUS
          ======================================== -->
-    <section id="industry-focus" class="py-5 position-relative overflow-hidden industry-focus-section">
-      <div class="container py-5">
+    <section id="industry-focus" class="py-5 gn-band-page position-relative overflow-hidden industry-focus-section">
+      <div class="container py-4 py-lg-5">
         <SectionHeader
           :title="$t('services.page.industryFocusTitle')"
           :subtitle="$t('services.page.industryFocusSubtitle')"
           headingSize="display-5"
           maxWidth="720px"
         />
- 
-        <!-- Industry Dashboard Cards -->
+
+        <!-- Industry Cards -->
         <div class="row g-4 mb-5">
           <div
             v-for="industry in industries"
             :key="industry.key"
             class="col-sm-6 col-lg-4"
           >
-            <div class="industry-card-v2 glass-card-v3 h-100 p-4 rounded-4 border-0">
+            <div class="industry-card-v2 gn-card h-100 p-4">
               <div class="d-flex align-items-center mb-3">
-                <div class="industry-icon-orb me-3" :class="industry.colorClass">
-                  <i :class="`bi ${industry.icon}`"></i>
+                <div class="gn-icon-well industry-icon-orb me-3">
+                  <i :class="`bi ${industry.icon}`" aria-hidden="true"></i>
                 </div>
-                <h5 class="fw-bold mb-0 tracking-tight">{{ $t(`industries.${industry.key}.title`) }}</h5>
+                <h5 class="fw-bold mb-0 industry-heading">{{ $t(`industries.${industry.key}.title`) }}</h5>
               </div>
-              <p class="text-muted small mb-0 lh-relaxed opacity-90">{{ $t(`industries.${industry.key}.description`) }}</p>
+              <p class="industry-copy small mb-0">{{ $t(`industries.${industry.key}.description`) }}</p>
             </div>
           </div>
         </div>
- 
+
         <!-- Compliance Frameworks Chips -->
-        <div class="text-center pt-4">
-          <p class="text-uppercase small fw-bold text-gradient-primary ls-2 mb-4">
+        <div class="text-center pt-3">
+          <p class="compliance-label mb-3">
             {{ $t('services.page.complianceLabel') }}
           </p>
-          <div class="d-flex flex-wrap justify-content-center gap-3">
+          <div class="d-flex flex-wrap justify-content-center gap-2">
             <span
               v-for="framework in complianceFrameworks"
               :key="framework"
-              class="framework-chip rounded-pill px-4 py-2"
+              class="gn-chip framework-chip"
             >
               {{ framework }}
             </span>
@@ -187,35 +173,33 @@
         </div>
       </div>
     </section>
- 
+
     <!-- ========================================
-         CTA SECTION — Premium Dark Mode
+         CTA SECTION: Architectural Dark Stage
          ======================================== -->
-    <section class="cta-section overflow-hidden py-5">
-      <div class="container py-5 relative z-1">
-        <div class="cta-inner glass-card-dark p-5 rounded-5 text-center">
-          <div class="ambient-glow-cta"></div>
-          
-          <div class="relative z-1">
-            <h2 class="display-4 fw-bold text-white mb-4 tracking-tight px-md-5">
+    <section class="py-5 gn-band-alt">
+      <div class="container py-3 py-lg-4">
+        <div class="gn-cta-stage p-4 p-md-5 text-center">
+          <div class="py-3 py-md-4">
+            <h2 class="display-5 fw-bold text-white mb-3 tracking-tight px-md-5">
               {{ $t('services.page.ctaTitle') }}
             </h2>
-            <p class="fs-5 text-white text-opacity-70 mb-5 mx-auto px-md-5" style="max-width: 760px;">
+            <p class="fs-5 text-white text-opacity-75 mb-4 pb-2 mx-auto px-md-5" style="max-width: 740px;">
               {{ $t('services.page.ctaSubtitle') }}
             </p>
-            
-            <div class="d-flex flex-column flex-sm-row gap-4 justify-content-center align-items-center">
-              <NuxtLink to="/contact" class="btn btn-primary-premium btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg" @click="$trackEvent('cta_click', { location: 'services_cta', label: 'schedule_consultation' })">
-                <i class="bi bi-calendar-check-fill me-2"></i>
-                {{ $t('services.page.ctaPrimary') }}
+
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
+              <NuxtLink to="/contact" class="gn-btn-primary px-4 px-sm-5" @click="$trackEvent('cta_click', { location: 'services_cta', label: 'schedule_consultation' })">
+                <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                <span>{{ $t('services.page.ctaPrimary') }}</span>
               </NuxtLink>
-              <NuxtLink to="/about" class="btn btn-outline-light-premium btn-lg px-5 py-3 rounded-pill fw-bold">
+              <NuxtLink to="/about" class="gn-btn-ghost-light px-4 px-sm-5">
                 {{ $t('services.page.ctaSecondary') }}
               </NuxtLink>
             </div>
-            
-            <div class="mt-5 d-flex align-items-center justify-content-center gap-2 text-white text-opacity-50 small">
-              <i class="bi bi-info-circle"></i>
+
+            <div class="mt-4 d-flex align-items-center justify-content-center gap-2 text-white text-opacity-50 small">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
               <span>{{ $t('services.page.ctaNoCommitment') }}</span>
             </div>
           </div>
@@ -240,7 +224,6 @@ const servicesStore = useServicesStore()
 
 const isIndustriesRoute = computed(() => route.path.includes('/industries'))
 
-// Fetch services from API & scroll to #industry-focus on direct /industries visits
 onMounted(async () => {
   servicesStore.fetchServices(20)
   if (isIndustriesRoute.value && !route.hash) {
@@ -252,7 +235,6 @@ onMounted(async () => {
   }
 })
 
-// Re-fetch when locale changes
 watch(locale, () => {
   servicesStore.fetchServices(20)
 })
@@ -282,7 +264,6 @@ useBreadcrumbSchema([
   { name: 'Services', url: '/services' },
 ])
 
-// Icon-to-gradient mapping for API services (supports both old short names and new bi-* classes)
 const iconGradientMap: Record<string, string> = {
   brain: 'bg-gradient-primary',
   database: 'bg-gradient-info',
@@ -299,7 +280,6 @@ const iconGradientMap: Record<string, string> = {
   'bi-hdd-stack': 'bg-gradient-purple',
 }
 
-// Bootstrap icon mapping from API icon names (old short names)
 const iconBootstrapMap: Record<string, string> = {
   brain: 'bi bi-cpu',
   database: 'bi bi-database',
@@ -310,44 +290,17 @@ const iconBootstrapMap: Record<string, string> = {
   clipboard: 'bi bi-clipboard-data',
 }
 
-/**
- * Resolve an icon value from the API to a Bootstrap icon class.
- * Handles both old short names ('brain') and new bi-* classes ('bi-cpu').
- */
 function resolveIcon(icon: string | null | undefined): string {
   if (!icon) return 'bi bi-gear'
   if (icon.startsWith('bi-')) return `bi ${icon}`
   return iconBootstrapMap[icon] || 'bi bi-gear'
 }
 
-// i18n-driven service keys for the static fallback
-const serviceKeys = ['ai', 'dataEngineering', 'cloud', 'cybersecurity', 'bi', 'bigData'] as const
-const serviceIconMap: Record<string, string> = {
-  ai: 'bi bi-cpu',
-  dataEngineering: 'bi bi-database',
-  cloud: 'bi bi-cloud',
-  cybersecurity: 'bi bi-shield-check',
-  bi: 'bi bi-bar-chart',
-  bigData: 'bi bi-hdd-stack',
-
-}
-const serviceGradientMap: Record<string, string> = {
-  ai: 'bg-gradient-primary',
-  dataEngineering: 'bg-gradient-info',
-  cloud: 'bg-gradient-success',
-  cybersecurity: 'bg-gradient-danger',
-  bi: 'bg-gradient-warning',
-  bigData: 'bg-gradient-purple',
-
-}
-
-// Build the URL for the learn-more detail page from a slug
 const buildServiceLink = (slug: string | undefined | null) => {
   if (!slug) return ''
   return `/services/${slug}`
 }
 
-// Prefer API data, fall back to static bilingual service definitions
 const services = computed(() => {
   if (servicesStore.services.length > 0) {
     return servicesStore.services.map((s) => ({
@@ -362,14 +315,13 @@ const services = computed(() => {
   return getStaticServices(locale.value)
 })
 
-// Industry focus data
 const industries = [
-  { key: 'banking', icon: 'bi-bank', colorClass: 'industry-icon-primary' },
-  { key: 'healthcare', icon: 'bi-heart-pulse', colorClass: 'industry-icon-danger' },
-  { key: 'government', icon: 'bi-building', colorClass: 'industry-icon-info' },
-  { key: 'education', icon: 'bi-mortarboard', colorClass: 'industry-icon-success' },
-  { key: 'business', icon: 'bi-briefcase', colorClass: 'industry-icon-warning' },
-  { key: 'ngo', icon: 'bi-globe2', colorClass: 'industry-icon-purple' },
+  { key: 'banking', icon: 'bi-bank' },
+  { key: 'healthcare', icon: 'bi-heart-pulse' },
+  { key: 'government', icon: 'bi-building' },
+  { key: 'education', icon: 'bi-mortarboard' },
+  { key: 'business', icon: 'bi-briefcase' },
+  { key: 'ngo', icon: 'bi-globe2' },
 ]
 
 const complianceFrameworks = ['OSFI', 'PIPEDA', 'PHIPA', 'SOC 2', 'ISO 27001', 'GDPR', 'HIPAA']
@@ -387,80 +339,15 @@ const approachSteps = computed(() =>
 </script>
 
 <style scoped>
-/* ================================
-   COMMON TOKENS & UTILS
-   ================================ */
-.tracking-tight { letter-spacing: -0.02em; }
-.ls-2 { letter-spacing: 0.2em; }
-.leading-relaxed { line-height: 1.6; }
-.opacity-80 { opacity: 0.8; }
-.opacity-90 { opacity: 0.9; }
-
-.text-gradient-primary {
-  background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.tracking-tight {
+  letter-spacing: -0.025em;
 }
 
-/* ================================
-   HERO STYLE
-   ================================ */
-.hero-offset {
-  margin-top: 80px;
+.leading-relaxed {
+  line-height: 1.65;
 }
 
-.hero-gradient {
-  background: #0f172a;
-  min-height: 540px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  padding-bottom: 8rem;
-}
-
-.hero-glow {
-  position: absolute;
-  top: 0; left: 50%;
-  width: 100%; height: 100%;
-  background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.hero-separator {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  color: #ffffff;
-  line-height: 0;
-}
-
-[data-bs-theme="dark"] .hero-separator {
-  color: #0b0f19;
-}
-
-.hover-white {
-  transition: color 0.3s ease;
-}
-.hover-white:hover {
-  color: #ffffff !important;
-}
-
-/* ================================
-   SERVICES GRID & CARDS
-   ================================ */
-.bg-white-to-gray {
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-}
-
-[data-bs-theme="dark"] .bg-white-to-gray {
-  background: #0b0f19;
-}
-
-/* Services grid — equal heights across all rows so cards with fewer
-   features don't look shorter than cards with more features. */
+/* Services Grid */
 .services-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -487,12 +374,12 @@ const approachSteps = computed(() =>
 }
 
 .services-grid-item > :deep(.service-card),
-.services-grid-item > .card {
+.services-grid-item > .gn-card-static {
   width: 100%;
 }
 
 .industry-focus-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 84px;
 }
 
 .reveal-fade-up,
@@ -500,14 +387,14 @@ const approachSteps = computed(() =>
 .reveal-fade-up-2,
 .reveal-card {
   opacity: 1;
-  animation: revealIn 0.45s ease-out both;
+  animation: revealIn 0.4s ease-out both;
   animation-delay: var(--delay, 0s);
 }
 
 @keyframes revealIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -526,252 +413,86 @@ const approachSteps = computed(() =>
   }
 }
 
-.glass-loading {
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(8px);
-}
-
-/* ================================
-   APPROACH V2
-   =============================== */
-.approach-bg-gradient {
-  background: #f1f5f9;
-}
-
-[data-bs-theme="dark"] .approach-bg-gradient {
-  background: #0f172a;
-}
-
-.ambient-glow {
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
-  border-radius: 50%;
-  filter: blur(60px);
-  pointer-events: none;
-}
-
-.glow-primary {
-  top: -10%;
-  right: -10%;
-}
-
-.glass-card-v2 {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.7) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-  transition: all 0.4s ease;
-  position: relative;
-  z-index: 1;
-}
-
-.glass-card-v2:hover {
-  transform: translateY(-8px);
-  background: #ffffff;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-  border-color: rgba(139, 92, 246, 0.2) !important;
-}
-
-.step-badge {
-  width: 50px;
-  height: 50px;
-  margin: 0 auto;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.step-num {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #7c3aed;
-  z-index: 1;
-}
-
-.step-glow {
-  position: absolute;
-  inset: 0;
-  background: rgba(124, 58, 237, 0.1);
-  border-radius: 50%;
-  transform: scale(1.2);
-}
-
-.step-icon-box {
-  color: #3b82f6;
-  opacity: 0.9;
-}
-
+/* Approach Steps */
 .approach-line {
   position: absolute;
-  top: 70px;
-  left: 10%;
-  right: 10%;
-  height: 2px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    rgba(124, 58, 237, 0.2) 25%, 
-    rgba(124, 58, 237, 0.2) 75%, 
-    transparent 100%);
+  top: 44px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: var(--gn-border-accent);
   z-index: 0;
 }
 
-/* ================================
-   INDUSTRY V2
-   =============================== */
-.glass-card-v3 {
-  background: #ffffff;
-  border: 1px solid #eef2f6 !important;
-  box-shadow: 1px 4px 12px rgba(0, 0, 0, 0.02);
-  transition: all 0.3s ease;
+.approach-step-v2 {
+  position: relative;
+  z-index: 1;
 }
 
-.glass-card-v3:hover {
-  border-color: #cbd5e1 !important;
-  box-shadow: 2px 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.industry-icon-orb {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: flex;
+.step-badge {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
-  flex-shrink: 0;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 0.5rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  background: var(--gn-surface-alt);
+  border: 1px solid var(--gn-border);
+  color: var(--gn-accent-text);
 }
 
-.industry-icon-primary { background: rgba(99, 102, 241, 0.1); color: #6366f1; }
-.industry-icon-danger  { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
-.industry-icon-info    { background: rgba(14, 165, 233, 0.1); color: #0ea5e9; }
-.industry-icon-success { background: rgba(16, 185, 129, 0.1); color: #10b981; }
-.industry-icon-warning { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
-.industry-icon-purple  { background: rgba(168, 85, 247, 0.1); color: #a855f7; }
+.step-heading {
+  color: var(--gn-ink);
+  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+}
+
+.step-copy {
+  color: var(--gn-ink-muted);
+  line-height: 1.6;
+}
+
+/* Industry Focus */
+.industry-icon-orb {
+  width: 44px;
+  height: 44px;
+  font-size: 1.15rem;
+}
+
+.industry-heading {
+  color: var(--gn-ink);
+  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+}
+
+.industry-copy {
+  color: var(--gn-ink-muted);
+  line-height: 1.6;
+}
+
+.compliance-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gn-accent-text);
+}
 
 .framework-chip {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  color: #64748b;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.025em;
-  transition: all 0.3s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  font-weight: 600;
+  color: var(--gn-ink);
 }
 
-.framework-chip:hover {
-  background: #f8fafc;
-  color: #0f172a;
-  border-color: #cbd5e1;
-  transform: scale(1.05);
-}
+@media (max-width: 767.98px) {
+  .display-3 {
+    font-size: 2.25rem;
+  }
 
-/* ================================
-   CTA PREMIUM
-   =============================== */
-.cta-section {
-  background: #ffffff;
-}
-
-[data-bs-theme="dark"] .cta-section {
-  background: #0b0f19;
-}
-
-.cta-inner {
-  background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-}
-
-.ambient-glow-cta {
-  position: absolute;
-  top: -20%;
-  right: -20%;
-  width: 60%;
-  height: 100%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
-  filter: blur(40px);
-}
-
-.btn-primary-premium {
-  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
-  border: none;
-  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
-  color: #ffffff;
-}
-
-.btn-primary-premium:hover {
-  transform: scale(1.05);
-  box-shadow: 0 15px 30px rgba(124, 58, 237, 0.3);
-  color: #ffffff;
-}
-
-.btn-outline-light-premium {
-  background: transparent;
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.btn-outline-light-premium:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #ffffff;
-}
-
-/* ================================
-   DARK MODE OVERRIDES
-   ================================ */
-[data-bs-theme="dark"] .glass-card-v2 {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-}
-
-[data-bs-theme="dark"] .glass-card-v2:hover {
-  background: rgba(15, 23, 42, 1);
-  border-color: rgba(139, 92, 246, 0.3) !important;
-}
-
-[data-bs-theme="dark"] .glass-card-v3 {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06) !important;
-}
-
-[data-bs-theme="dark"] .glass-card-v3:hover {
-  border-color: rgba(255, 255, 255, 0.15) !important;
-  background: rgba(15, 23, 42, 0.8);
-}
-
-[data-bs-theme="dark"] .framework-chip {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
-}
-
-[data-bs-theme="dark"] .framework-chip:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-/* ================================
-   RESPONSIVE
-   ================================ */
-@media (max-width: 991px) {
-  .hero-gradient { min-height: 400px; }
-  .approach-step-v2 { margin-bottom: 20px; }
-}
-
-@media (max-width: 767px) {
-  .hero-offset { margin-top: 64px; }
-  .display-3 { font-size: 2.5rem; }
-  .display-5 { font-size: 1.75rem; }
-  .cta-inner { padding: 3rem 1.5rem !important; }
+  .display-5 {
+    font-size: 1.75rem;
+  }
 }
 </style>

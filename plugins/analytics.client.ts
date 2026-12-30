@@ -15,13 +15,19 @@ export default defineNuxtPlugin(() => {
 
   const router = useRouter()
 
-  // Hold cleanup functions for the current page's engagement trackers
+  // Hold cleanup functions and pending timer for the current page's engagement trackers
   let scrollCleanup: (() => void) | null = null
   let timeCleanup: (() => void) | null = null
+  let navTimer: ReturnType<typeof setTimeout> | null = null
+  const initialTrackedPath = window.location.pathname
 
-  /** Tear down engagement trackers for the previous page. */
+  /** Tear down engagement trackers and pending navigation timer for the previous page. */
   const cleanupEngagement = () => {
     try {
+      if (navTimer) {
+        clearTimeout(navTimer)
+        navTimer = null
+      }
       scrollCleanup?.()
       scrollCleanup = null
       timeCleanup?.()
@@ -70,20 +76,24 @@ export default defineNuxtPlugin(() => {
   }
 
   // Track every client-side navigation
-  router.afterEach((to) => {
-    // Clean up engagement trackers from the previous page first
+  router.afterEach((to, from, failure) => {
+    if (failure) return
+    if (!from?.matched?.length && to.path === initialTrackedPath) return
+
+    // Clean up engagement trackers and any queued timer from the previous page first
     cleanupEngagement()
 
     // Small delay so the page title / DOM have settled
-    setTimeout(() => {
+    navTimer = setTimeout(() => {
+      navTimer = null
       trackPageView(to.path)
       startEngagement(to.path)
     }, 100)
   })
 
   // Track the very first page load with page_load_ms timing
-  sendPageLoadTime(window.location.pathname)
-  startEngagement(window.location.pathname)
+  sendPageLoadTime(initialTrackedPath)
+  startEngagement(initialTrackedPath)
 
   // Expose $trackEvent for use via useNuxtApp()
   return {

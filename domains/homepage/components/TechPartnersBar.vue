@@ -7,15 +7,15 @@
       </p>
 
       <!-- Technology Badges -->
-      <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 gap-lg-4">
+      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 gap-lg-3">
         <div
           v-for="(tech, index) in technologies"
           :key="tech.name"
-          class="tech-badge d-flex align-items-center gap-2 px-3 py-2 rounded-pill"
-          :style="{ animationDelay: `${index * 80}ms` }"
+          class="gn-chip tech-badge"
+          :style="{ animationDelay: `${index * 60}ms` }"
         >
-          <i :class="tech.icon" class="tech-icon"></i>
-          <span class="tech-name small fw-medium">{{ tech.name }}</span>
+          <i :class="tech.icon" class="tech-icon" aria-hidden="true"></i>
+          <span class="tech-name">{{ tech.name }}</span>
         </div>
       </div>
     </div>
@@ -55,18 +55,8 @@ const technologies = [
 }
 
 .tech-badge {
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  transition: all 0.25s ease;
   opacity: 1;
   animation: fadeInUp 0.4s ease both;
-}
-
-.tech-badge:hover {
-  background: white;
-  border-color: rgba(139, 92, 246, 0.2);
-  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.1);
-  transform: translateY(-1px);
 }
 
 .tech-icon {
@@ -96,32 +86,38 @@ const technologies = [
 }
 
 /* Dark mode support */
-[data-bs-theme="dark"] .tech-partners-bar {
-  background: linear-gradient(180deg, #111111 0%, #0f0f0f 100%);
-  border-top-color: rgba(255, 255, 255, 0.05);
-  border-bottom-color: rgba(255, 255, 255, 0.05);
+[data-bs-theme="dark"] .tech-partners-bar,
+.dark-mode .tech-partners-bar {
+  background: var(--gn-surface-alt, #0e1422);
+  border-top-color: var(--gn-border, rgba(255, 255, 255, 0.09));
+  border-bottom-color: var(--gn-border, rgba(255, 255, 255, 0.09));
 }
 
-[data-bs-theme="dark"] .tech-badge {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
+[data-bs-theme="dark"] .tech-badge,
+.dark-mode .tech-badge {
+  background: var(--gn-surface-card, #121827);
+  border-color: var(--gn-border, rgba(255, 255, 255, 0.09));
 }
 
-[data-bs-theme="dark"] .tech-badge:hover {
-  background: rgba(139, 92, 246, 0.1);
-  border-color: rgba(139, 92, 246, 0.3);
+[data-bs-theme="dark"] .tech-badge:hover,
+.dark-mode .tech-badge:hover {
+  background: rgba(139, 92, 246, 0.14);
+  border-color: var(--gn-border-accent, rgba(139, 92, 246, 0.45));
 }
 
-[data-bs-theme="dark"] .tech-heading {
-  color: rgba(255, 255, 255, 0.85);
+[data-bs-theme="dark"] .tech-heading,
+.dark-mode .tech-heading {
+  color: var(--gn-ink-subtle, #94a3b8);
 }
 
-[data-bs-theme="dark"] .tech-icon {
-  color: #d1d5db;
+[data-bs-theme="dark"] .tech-icon,
+.dark-mode .tech-icon {
+  color: var(--gn-ink-muted, #cbd5e1);
 }
 
-[data-bs-theme="dark"] .tech-name {
-  color: #e5e7eb;
+[data-bs-theme="dark"] .tech-name,
+.dark-mode .tech-name {
+  color: var(--gn-ink, #f8fafc);
 }
 
 /* Responsive */

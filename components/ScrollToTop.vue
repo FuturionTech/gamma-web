@@ -8,26 +8,10 @@
       aria-label="Scroll to top"
       :title="`${Math.round(scrollProgress)}% scrolled`"
     >
-      <svg class="progress-ring" viewBox="0 0 48 48" aria-hidden="true">
-        <circle
-          class="progress-ring-bg"
-          stroke-width="2"
-          fill="transparent"
-          r="22"
-          cx="24"
-          cy="24"
-        />
-        <circle
-          class="progress-ring-fill"
-          :style="{ strokeDasharray: `${scrollProgress * 1.382} 138.2` }"
-          stroke-width="2"
-          fill="transparent"
-          r="22"
-          cx="24"
-          cy="24"
-        />
-      </svg>
-      <i class="bi bi-arrow-up-short scroll-arrow" aria-hidden="true"></i>
+      <i class="bi bi-arrow-up scroll-arrow" aria-hidden="true"></i>
+      <span class="scroll-progress-track" aria-hidden="true">
+        <span class="scroll-progress-bar" :style="{ width: `${scrollProgress}%` }"></span>
+      </span>
     </button>
   </transition>
 </template>
@@ -37,7 +21,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 
 const isVisible = ref(false)
 const scrollProgress = ref(0)
-const scrollThreshold = 300
+const scrollThreshold = 320
 
 let ticking = false
 const checkScroll = () => {
@@ -74,63 +58,61 @@ onUnmounted(() => {
 <style scoped>
 .scroll-to-top-btn {
   position: fixed;
-  bottom: max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem));
-  right: 1.25rem;
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  right: 1rem;
   width: 44px;
   height: 44px;
   padding: 0;
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-  border: none;
-  border-radius: 50%;
-  color: #ffffff;
-  font-size: 1.5rem;
-  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.35), 0 2px 8px rgba(0, 0, 0, 0.2);
+  background: #101626;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 8px;
+  color: #f8fafc;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   z-index: 1040;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  overflow: hidden;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 @media (min-width: 768px) {
   .scroll-to-top-btn {
-    bottom: 2rem;
-    right: 2rem;
-    width: 48px;
-    height: 48px;
+    bottom: 1.75rem;
+    right: 1.75rem;
   }
-}
-
-.progress-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-  pointer-events: none;
-}
-
-.progress-ring-bg {
-  stroke: rgba(255, 255, 255, 0.22);
-}
-
-.progress-ring-fill {
-  stroke: #ffffff;
-  stroke-linecap: round;
-  transition: stroke-dasharray 0.15s ease;
 }
 
 .scroll-arrow {
   position: relative;
   z-index: 2;
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   line-height: 1;
 }
 
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.scroll-progress-bar {
+  display: block;
+  height: 100%;
+  background: #8b5cf6;
+  transition: width 0.12s linear;
+}
+
 .scroll-to-top-btn:hover {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.45);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.35);
 }
 
 .scroll-to-top-btn:focus-visible {
@@ -146,14 +128,14 @@ onUnmounted(() => {
 .scroll-to-top-fade-enter-from,
 .scroll-to-top-fade-leave-to {
   opacity: 0;
-  transform: translateY(12px) scale(0.9);
+  transform: translateY(8px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-to-top-btn,
   .scroll-to-top-fade-enter-active,
   .scroll-to-top-fade-leave-active,
-  .progress-ring-fill {
+  .scroll-progress-bar {
     transition: none !important;
   }
 }

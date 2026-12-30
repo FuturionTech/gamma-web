@@ -2,61 +2,60 @@
   <NuxtLink
     v-if="link"
     :to="link"
-    class="service-card service-card-linkable h-100 p-4 rounded-5 border-0 text-decoration-none"
+    class="service-card service-card-linkable h-100 text-decoration-none"
     @click="onCardClick"
   >
     <div class="service-card-inner h-100 d-flex flex-column">
-      <div class="service-icon mb-4">
-        <div class="icon-orb" :class="gradientClass">
+      <div class="d-flex align-items-start justify-content-between mb-4">
+        <div class="icon-orb">
           <component v-if="svgIcon" :is="svgIcon" />
-          <i v-else-if="icon" :class="icon" class="service-icon-i"></i>
-          <div class="orb-glow"></div>
+          <i v-else-if="icon" :class="icon" class="service-icon-i" aria-hidden="true"></i>
         </div>
+        <i class="bi bi-arrow-up-right service-corner-arrow" aria-hidden="true"></i>
       </div>
 
-      <h3 class="h5 fw-bold mb-3 card-title-text">{{ title }}</h3>
+      <h3 class="h5 fw-bold mb-2 card-title-text">{{ title }}</h3>
       <p class="card-desc-text mb-4">{{ description }}</p>
 
-      <ul v-if="features && features.length > 0" class="list-unstyled mb-0 pt-2">
+      <ul v-if="features && features.length > 0" class="list-unstyled mb-0 pt-1">
         <li
           class="d-flex align-items-center mb-2"
           v-for="(feature, idx) in features"
           :key="idx"
         >
-          <div class="feature-dot me-2 flex-shrink-0"></div>
+          <span class="feature-dot me-2 flex-shrink-0" aria-hidden="true"></span>
           <span class="feature-text">{{ feature }}</span>
         </li>
       </ul>
 
-      <div class="learn-more-box mt-auto pt-4">
+      <div class="learn-more-box mt-auto pt-3">
         <span class="learn-more-btn">
           {{ learnMoreLabel || $t('services.learnMore') }}
-          <i class="bi bi-arrow-right-short ms-1 learn-more-arrow" aria-hidden="true"></i>
+          <i class="bi bi-arrow-right ms-2 learn-more-arrow" aria-hidden="true"></i>
         </span>
       </div>
     </div>
   </NuxtLink>
 
-  <div v-else class="service-card h-100 p-4 rounded-5 border-0">
+  <div v-else class="service-card h-100">
     <div class="service-card-inner h-100 d-flex flex-column">
-      <div class="service-icon mb-4">
-        <div class="icon-orb" :class="gradientClass">
+      <div class="mb-4">
+        <div class="icon-orb">
           <component v-if="svgIcon" :is="svgIcon" />
-          <i v-else-if="icon" :class="icon" class="service-icon-i"></i>
-          <div class="orb-glow"></div>
+          <i v-else-if="icon" :class="icon" class="service-icon-i" aria-hidden="true"></i>
         </div>
       </div>
 
-      <h3 class="h5 fw-bold mb-3 card-title-text">{{ title }}</h3>
+      <h3 class="h5 fw-bold mb-2 card-title-text">{{ title }}</h3>
       <p class="card-desc-text mb-4">{{ description }}</p>
 
-      <ul v-if="features && features.length > 0" class="list-unstyled mb-0 pt-2">
+      <ul v-if="features && features.length > 0" class="list-unstyled mb-0 pt-1">
         <li
           class="d-flex align-items-center mb-2"
           v-for="(feature, idx) in features"
           :key="idx"
         >
-          <div class="feature-dot me-2 flex-shrink-0"></div>
+          <span class="feature-dot me-2 flex-shrink-0" aria-hidden="true"></span>
           <span class="feature-text">{{ feature }}</span>
         </li>
       </ul>
@@ -108,12 +107,13 @@ const onCardClick = () => {
 </script>
 
 <style scoped>
-/* Card Base — Glassmorphic Surface */
 .service-card {
-  background: #ffffff;
-  border: 1px solid #f1f5f9 !important;
-  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: var(--gn-shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
   cursor: default;
   display: flex;
   flex-direction: column;
@@ -124,144 +124,116 @@ const onCardClick = () => {
 }
 
 .service-card:hover {
-  transform: translateY(-10px);
-  background: #ffffff;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-  border-color: rgba(124, 58, 237, 0.15) !important;
+  transform: translateY(-2px);
+  border-color: var(--gn-border-accent);
+  box-shadow: var(--gn-shadow-card-hover);
 }
 
-/* Icon Orb — Professional Gradients & Glow */
 .icon-orb {
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  position: relative;
-  overflow: visible;
-  transition: transform 0.5s ease;
-  z-index: 1;
-}
-
-.service-icon-i {
-  font-size: 1.75rem;
-  line-height: 1;
-  z-index: 2;
-}
-
-.orb-glow {
-  position: absolute;
-  inset: -10px;
-  background: inherit;
-  border-radius: 50%;
-  filter: blur(20px);
-  opacity: 0.15;
-  transition: opacity 0.5s ease;
-  z-index: 0;
+  background: var(--gn-accent-soft-bg);
+  border: 1px solid var(--gn-accent-soft-border);
+  color: var(--gn-accent-text);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .service-card:hover .icon-orb {
-  transform: scale(1.1) rotate(5deg);
+  background: var(--gn-accent);
+  border-color: var(--gn-accent);
+  color: #ffffff;
 }
 
-.service-card:hover .orb-glow {
-  opacity: 0.35;
+.service-icon-i {
+  font-size: 1.25rem;
+  line-height: 1;
 }
 
-/* Gradients Matching Design Token */
-.bg-gradient-primary { background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%); }
-.bg-gradient-info    { background: linear-gradient(135deg, #0ea4e9 0%, #6366f1 100%); }
-.bg-gradient-success { background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); }
-.bg-gradient-danger  { background: linear-gradient(135deg, #ef4444 0%, #7c3aed 100%); }
-.bg-gradient-warning { background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); }
-.bg-gradient-purple  { background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); }
-.bg-gradient-dark    { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+.service-corner-arrow {
+  font-size: 1rem;
+  color: var(--gn-ink-subtle);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
 
-/* Typography & Content */
+.service-card:hover .service-corner-arrow {
+  color: var(--gn-accent-text);
+  transform: translate(2px, -2px);
+}
+
 .card-title-text {
-  color: #0f172a;
-  letter-spacing: -0.01em;
+  color: var(--gn-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
 .card-desc-text {
-  color: #64748b;
+  color: var(--gn-ink-muted);
   font-size: 0.925rem;
   line-height: 1.6;
 }
 
 .feature-dot {
-  width: 6px;
-  height: 6px;
-  background: #cbd5e1;
-  border-radius: 50%;
-  transition: background 0.3s ease;
+  width: 5px;
+  height: 5px;
+  background: var(--gn-border-strong);
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
 }
 
 .feature-text {
-  color: #475569;
-  font-size: 0.825rem;
+  color: var(--gn-ink-muted);
+  font-size: 0.84rem;
   font-weight: 500;
 }
 
 .service-card:hover .feature-dot {
-  background: #7c3aed;
+  background: var(--gn-accent);
 }
 
-/* Interaction: Learn More */
 .learn-more-box {
-  border-top: 1px solid #f1f5f9;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--gn-border);
 }
 
 .learn-more-btn {
-  color: #7c3aed;
-  font-weight: 700;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--gn-accent-text);
+  font-weight: 600;
+  font-size: 0.84rem;
   display: inline-flex;
   align-items: center;
-  transition: all 0.3s ease;
+  transition: color 0.2s ease;
 }
 
 .learn-more-arrow {
-  font-size: 1.25rem;
-  transition: transform 0.3s ease;
-}
-
-.service-card:hover .learn-more-btn {
-  color: #3b82f6;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
 }
 
 .service-card:hover .learn-more-arrow {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
-/* Dark Mode Sophistication */
-[data-bs-theme="dark"] .service-card {
-  background: rgba(15, 23, 42, 0.4);
-  border-color: rgba(255, 255, 255, 0.06) !important;
-  box-shadow: none;
+.service-card:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
 }
 
-[data-bs-theme="dark"] .service-card:hover {
-  background: rgba(15, 23, 42, 0.8);
-  border-color: rgba(124, 58, 237, 0.3) !important;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-}
-
-[data-bs-theme="dark"] .card-title-text { color: #ffffff; }
-[data-bs-theme="dark"] .card-desc-text { color: rgba(255, 255, 255, 0.7); }
-[data-bs-theme="dark"] .feature-text { color: rgba(255, 255, 255, 0.6); }
-[data-bs-theme="dark"] .learn-more-box { border-top-color: rgba(255, 255, 255, 0.08); }
-[data-bs-theme="dark"] .learn-more-btn { color: #a78bfa; }
-[data-bs-theme="dark"] .service-card:hover .learn-more-btn { color: #ffffff; }
-
-/* Reduced Motion Optimization */
 @media (prefers-reduced-motion: reduce) {
-  .service-card, .icon-orb, .orb-glow, .learn-more-btn, .learn-more-arrow {
+  .service-card,
+  .icon-orb,
+  .service-corner-arrow,
+  .feature-dot,
+  .learn-more-btn,
+  .learn-more-arrow {
     transition: none !important;
+  }
+
+  .service-card:hover {
+    transform: none !important;
   }
 }
 </style>

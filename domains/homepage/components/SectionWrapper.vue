@@ -105,10 +105,10 @@ const backgroundClass = computed(() => {
 
   const bgMap = {
     primary: 'bg-dark text-white',
-    secondary: 'bg-light',
-    light: 'bg-light',
+    secondary: 'gn-band-alt',
+    light: 'gn-band-alt',
     dark: 'bg-dark text-white',
-    transparent: ''
+    transparent: 'gn-band-page'
   }
 
   return bgMap[props.backgroundColor]

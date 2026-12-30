@@ -1,0 +1,456 @@
+/* ==========================================================================
+   Gamma Neutral Consulting: Shared Refero Editorial Elevation System
+   Primary Reference Lock: Lightdash (afd725f0-1182-48bc-be7a-7e643412f1a9)
+   Secondary Precision: Palantir (4bc05dc0-7d03-4cf9-9787-e827c503ee51)
+   Radii: 8px controls | 12px cards | 6px badges
+   ========================================================================== */
+
+:root {
+  --gn-surface-page: #ffffff;
+  --gn-surface-alt: #f8fafc;
+  --gn-surface-card: #ffffff;
+  --gn-surface-card-hover: #ffffff;
+  --gn-surface-dark: #0b0f19;
+  --gn-surface-dark-elevated: #101626;
+  --gn-surface-chrome: #080b12;
+
+  --gn-border: #e2e8f0;
+  --gn-border-strong: #cbd5e1;
+  --gn-border-accent: rgba(124, 58, 237, 0.45);
+  --gn-border-dark: rgba(255, 255, 255, 0.09);
+  --gn-border-dark-strong: rgba(255, 255, 255, 0.16);
+
+  --gn-ink: #0f172a;
+  --gn-ink-muted: #475569;
+  --gn-ink-subtle: #64748b;
+
+  --gn-accent: #7c3aed;
+  --gn-accent-hover: #6d28d9;
+  --gn-accent-soft-bg: rgba(124, 58, 237, 0.08);
+  --gn-accent-soft-border: rgba(124, 58, 237, 0.22);
+  --gn-accent-text: #6d28d9;
+  --gn-accent-text-hover: #5b21b6;
+
+  --gn-radius-control: 8px;
+  --gn-radius-card: 12px;
+  --gn-radius-badge: 6px;
+  --gn-radius-icon: 10px;
+
+  --gn-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --gn-shadow-card-hover: 0 10px 24px -8px rgba(15, 23, 42, 0.08);
+  --gn-shadow-accent-hover: 0 10px 24px -8px rgba(124, 58, 237, 0.22);
+}
+
+[data-bs-theme="dark"],
+.dark-mode {
+  --gn-surface-page: #0b0f19;
+  --gn-surface-alt: #0e1422;
+  --gn-surface-card: #121827;
+  --gn-surface-card-hover: #151d30;
+
+  --gn-border: rgba(255, 255, 255, 0.09);
+  --gn-border-strong: rgba(255, 255, 255, 0.16);
+  --gn-border-accent: rgba(139, 92, 246, 0.45);
+
+  --gn-ink: #f8fafc;
+  --gn-ink-muted: #cbd5e1;
+  --gn-ink-subtle: #94a3b8;
+
+  --gn-accent: #7c3aed;
+  --gn-accent-hover: #6d28d9;
+  --gn-accent-soft-bg: rgba(139, 92, 246, 0.14);
+  --gn-accent-soft-border: rgba(167, 139, 250, 0.3);
+  --gn-accent-text: #c4b5fd;
+  --gn-accent-text-hover: #ddd6fe;
+
+  --gn-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --gn-shadow-card-hover: 0 14px 30px -10px rgba(0, 0, 0, 0.5);
+  --gn-shadow-accent-hover: 0 14px 30px -10px rgba(124, 58, 237, 0.3);
+}
+
+/* ==========================================================================
+   Architectural Dark Hero Stage (flush under 76px fixed header, zero gap)
+   ========================================================================== */
+.gn-hero-stage {
+  position: relative;
+  margin-top: 0 !important;
+  padding-top: calc(76px + 3.75rem);
+  padding-bottom: 4.25rem;
+  background-color: var(--gn-surface-dark);
+  border-bottom: 1px solid var(--gn-border-dark);
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.gn-hero-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gn-hero-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.16) 0%, transparent 62%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gn-hero-stage > .container {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 767.98px) {
+  .gn-hero-stage {
+    padding-top: calc(76px + 2.5rem);
+    padding-bottom: 3rem;
+  }
+}
+
+/* ==========================================================================
+   Architectural Breadcrumb
+   ========================================================================== */
+.gn-breadcrumb {
+  background: transparent;
+  padding: 0;
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+}
+
+.gn-breadcrumb .breadcrumb-item a {
+  color: rgba(255, 255, 255, 0.72) !important;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.gn-breadcrumb .breadcrumb-item a:hover,
+.gn-breadcrumb .breadcrumb-item a:focus-visible {
+  color: #ffffff !important;
+}
+
+.gn-breadcrumb .breadcrumb-item.active {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+.gn-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  content: '/';
+  color: rgba(255, 255, 255, 0.42);
+  padding-right: 0.5rem;
+}
+
+/* ==========================================================================
+   Eyebrow Badges & Technical Chips (6px architectural radius)
+   ========================================================================== */
+.gn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--gn-radius-badge);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  background: var(--gn-accent-soft-bg);
+  border: 1px solid var(--gn-accent-soft-border);
+  color: var(--gn-accent-text);
+}
+
+.gn-eyebrow-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--gn-radius-badge);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  color: #e9d5ff;
+}
+
+.gn-mono-index {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.gn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 34px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--gn-radius-badge);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border);
+  color: var(--gn-ink-muted);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.gn-chip:hover {
+  border-color: var(--gn-border-accent);
+  color: var(--gn-ink);
+}
+
+.gn-chip-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--gn-radius-badge);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ==========================================================================
+   Uniform Architectural Buttons (8px radius, 44px/48px height)
+   ========================================================================== */
+.gn-btn-primary,
+.gn-btn-light,
+.gn-btn-ghost-light,
+.gn-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: var(--gn-radius-control) !important;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 575.98px) {
+  .gn-btn-primary,
+  .gn-btn-light,
+  .gn-btn-ghost-light,
+  .gn-btn-outline {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+  }
+}
+
+.gn-btn-sm {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  font-size: 0.875rem;
+}
+
+.gn-btn-primary {
+  background-color: var(--gn-accent);
+  border: 1px solid var(--gn-accent);
+  color: #ffffff !important;
+}
+
+.gn-btn-primary:hover,
+.gn-btn-primary:focus-visible {
+  background-color: var(--gn-accent-hover);
+  border-color: var(--gn-accent-hover);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: var(--gn-shadow-accent-hover);
+}
+
+.gn-btn-light {
+  background-color: #f8fafc;
+  border: 1px solid #f8fafc;
+  color: #0b0f19 !important;
+}
+
+.gn-btn-light:hover,
+.gn-btn-light:focus-visible {
+  background-color: #e2e8f0;
+  border-color: #e2e8f0;
+  color: #0b0f19 !important;
+  transform: translateY(-1px);
+}
+
+.gn-btn-ghost-light {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #ffffff !important;
+}
+
+.gn-btn-ghost-light:hover,
+.gn-btn-ghost-light:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.gn-btn-outline {
+  background-color: var(--gn-surface-card);
+  border: 1px solid var(--gn-border-strong);
+  color: var(--gn-ink) !important;
+}
+
+.gn-btn-outline:hover,
+.gn-btn-outline:focus-visible {
+  background-color: var(--gn-accent-soft-bg);
+  border-color: var(--gn-accent);
+  color: var(--gn-accent-text) !important;
+  transform: translateY(-1px);
+}
+
+.gn-btn-primary:focus-visible,
+.gn-btn-light:focus-visible,
+.gn-btn-ghost-light:focus-visible,
+.gn-btn-outline:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Architectural Cards & Icon Wells (12px cards, 10px icon wells)
+   ========================================================================== */
+.gn-card {
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border);
+  border-radius: var(--gn-radius-card);
+  box-shadow: var(--gn-shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.gn-card:hover {
+  border-color: var(--gn-border-accent);
+  box-shadow: var(--gn-shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.gn-card:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+.gn-card-static {
+  background: var(--gn-surface-card);
+  border: 1px solid var(--gn-border);
+  border-radius: var(--gn-radius-card);
+  box-shadow: var(--gn-shadow-card);
+}
+
+.gn-icon-well {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--gn-radius-icon);
+  background: var(--gn-accent-soft-bg);
+  border: 1px solid var(--gn-accent-soft-border);
+  color: var(--gn-accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.gn-icon-well-sm {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--gn-radius-control);
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   Dark Architectural CTA Stage
+   ========================================================================== */
+.gn-cta-stage {
+  position: relative;
+  background-color: var(--gn-surface-dark);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--gn-radius-card);
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.gn-cta-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gn-cta-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.18) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gn-cta-stage > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section band separation */
+.gn-band-page {
+  background-color: var(--gn-surface-page);
+}
+
+.gn-band-alt {
+  background-color: var(--gn-surface-alt);
+  border-top: 1px solid var(--gn-border);
+  border-bottom: 1px solid var(--gn-border);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .gn-btn-primary,
+  .gn-btn-light,
+  .gn-btn-ghost-light,
+  .gn-btn-outline,
+  .gn-card,
+  .gn-chip {
+    transition: none !important;
+  }
+
+  .gn-btn-primary:hover,
+  .gn-btn-light:hover,
+  .gn-btn-ghost-light:hover,
+  .gn-btn-outline:hover,
+  .gn-card:hover {
+    transform: none !important;
+  }
+}
